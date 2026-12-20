@@ -1,0 +1,356 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { SCHOOLS, DEADLINES, READ_ON, CYCLE } from "../lib/deadlines";
+
+const title = "Ivy League application deadlines, with a source on every row | testivy";
+const description =
+  "Early and regular application deadlines for all eight Ivy League schools, copied from each school's own admissions page on 21 December 2026, with the source linked on every row. Save the ones you care about in your browser. No sign-up.";
+
+const readOnLabel = new Date(`${READ_ON}T12:00:00Z`).toLocaleDateString("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const faq = [
+  {
+    q: "Are these deadlines official?",
+    a: "They are copied from each school's own admissions page, and every row links to the page it came from, so you can check it yourself in one click. This site is not affiliated with any of these universities, and a school can change a deadline: if the date matters, open the source link before you rely on it.",
+  },
+  {
+    q: "Why is the calendar year missing on some rows?",
+    a: "Because the school's page does not print one. Penn prints both the month, day and year; Dartmouth's page prints the month and day, and its own news release gives the year. The other six print the month and day only, so this page shows exactly that rather than inventing a year.",
+  },
+  {
+    q: "What is the difference between Early Decision and Early Action?",
+    a: "Early Decision is binding: if you are admitted, you agree to enroll and to withdraw your other applications. Early Action is not binding: you get an early answer and can still compare offers in the spring. Restrictive and single-choice early action add one rule: you may not apply early to another private US college at the same time.",
+  },
+  {
+    q: "Does this page tell me my chances?",
+    a: "No. It lists dates and nothing else. No page on this site estimates admission odds, and a deadline tells you when to apply, not whether you will get in.",
+  },
+  {
+    q: "Do my saved deadlines leave this device?",
+    a: "No. The save button stores the rows you pick in your own browser, with no account and no server. Clearing your browser data removes them.",
+  },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    url: "https://testivy.com/deadlines/",
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+
+const rows = DEADLINES.map((row) => ({
+  ...row,
+  dayLabel: `${row.printed}`,
+  knownYear: typeof row.year === "number",
+}));
+
+const earlyCount = DEADLINES.filter((row) => row.kind === "early").length;
+const regularCount = DEADLINES.filter((row) => row.kind === "regular").length;
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">Deadlines</span>
+    </nav>
+
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      Ivy League application deadlines
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      Early and regular deadlines for all eight schools, copied from each school's own admissions page on {readOnLabel},
+      with the source linked on every row. Save the ones you care about and they stay in this browser.
+    </p>
+
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted" data-reveal data-reveal-delay="0.08">
+      Listed for {CYCLE}, the cycle those pages describe. testivy is independent and not affiliated with any of these
+      universities.
+    </p>
+
+    <div class="mt-8" data-dl-app data-reveal data-reveal-delay="0.1">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="seg flex-wrap" data-filter role="group" aria-label="Filter deadlines by plan">
+          <button type="button" class="seg-btn" data-value="all" aria-pressed="true">
+            All {DEADLINES.length}
+          </button>
+          <button type="button" class="seg-btn" data-value="early" aria-pressed="false">Early {earlyCount}</button>
+          <button type="button" class="seg-btn" data-value="regular" aria-pressed="false">Regular {regularCount}</button>
+        </div>
+        <p class="text-xs text-muted">Saved in this browser only. No account.</p>
+      </div>
+
+      <p class="mt-3 text-xs leading-relaxed text-muted">
+        Twelve of these sixteen dates print no calendar year on the school's own page, so those rows show exactly what
+        the school printed: month and day. The four that do print a year show a countdown.
+      </p>
+
+      <div class="card mt-4 hidden p-4 sm:p-5" data-saved-panel aria-live="polite">
+        <div class="flex items-center justify-between gap-3">
+          <p class="text-sm font-semibold text-ink">Your saved deadlines</p>
+          <button type="button" class="text-xs font-medium text-muted underline" data-clear>Clear</button>
+        </div>
+        <ul class="mt-3 space-y-2 text-sm" data-saved-list></ul>
+        <p class="mt-3 text-xs leading-relaxed text-muted">
+          Days shown only where the school's page prints the year; otherwise the date is the one the school printed.
+        </p>
+      </div>
+
+      <ul class="mt-5 grid gap-3">
+        {
+          rows.map((row) => (
+            <li
+              class="card flex flex-col gap-3 p-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:p-5"
+              data-row
+              data-id={row.id}
+              data-kind={row.kind}
+              data-month={row.month}
+              data-day={row.day}
+              data-year={row.year ?? ""}
+            >
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-semibold text-brand">
+                    {row.short}
+                  </span>
+                  <span class="font-display text-lg font-semibold tracking-[-0.01em]">{row.school}</span>
+                </div>
+                <p class="mt-1 text-sm text-ink-soft">{row.label}</p>
+                {row.note && <p class="mt-1 text-xs leading-relaxed text-muted">{row.note}</p>}
+              </div>
+
+              <div class="flex items-center justify-between gap-3 border-t border-line pt-3 sm:border-0 sm:pt-0">
+                <div class="sm:text-right">
+                  <p class="num text-lg font-semibold text-ink">{row.dayLabel}</p>
+                  <p class="mt-0.5 text-[11px] text-muted" data-countdown></p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button type="button" class="btn btn-ghost text-xs" data-save aria-pressed="false">
+                    Save
+                  </button>
+                  <a
+                    href={row.sourceUrl}
+                    target="_blank"
+                    rel="noopener"
+                    class="text-xs font-medium text-muted underline decoration-line underline-offset-2 transition-colors hover:text-ink"
+                  >
+                    source
+                  </a>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <section class="mt-14 max-w-3xl" id="sources">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Where these numbers come from</h2>
+
+      <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">One page per school, read by hand</p>
+          <ol class="mt-3 list-decimal space-y-2 pl-5">
+            <li>Open the school's own admissions page, linked below and on every row.</li>
+            <li>Copy the deadline exactly as the page prints it, including the year when the page gives one.</li>
+            <li>Record the day the page was read, so you can tell how fresh the copy is.</li>
+          </ol>
+          <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+            school's own page → date as printed → linked row, read {readOnLabel}
+          </p>
+          <p class="mt-3">
+            Nothing on this page is inferred from a directory, an aggregator or last year's cycle. Where a school prints
+            only a month and day, that is all this page shows.
+          </p>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="border-b border-line px-5 py-4">
+            <p class="text-sm font-semibold text-ink">The pages used, and what each one printed</p>
+            <p class="mt-1 text-xs text-muted">All eight read on {readOnLabel}.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-paper/70 text-[11px] uppercase tracking-wide text-muted">
+                <tr>
+                  <th scope="col" class="px-5 py-2.5 font-semibold">School</th>
+                  <th scope="col" class="px-3 py-2.5 font-semibold">Early</th>
+                  <th scope="col" class="px-3 py-2.5 font-semibold">Regular</th>
+                  <th scope="col" class="px-5 py-2.5 font-semibold">Source</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                {
+                  SCHOOLS.map((school) => (
+                    <tr>
+                      <td class="px-5 py-2.5 font-semibold text-ink">{school.name}</td>
+                      <td class="px-3 py-2.5 text-ink-soft">{school.plans[0].printed}</td>
+                      <td class="px-3 py-2.5 text-ink-soft">{school.plans[1].printed}</td>
+                      <td class="px-5 py-2.5">
+                        <a
+                          href={school.sourceUrl}
+                          target="_blank"
+                          rel="noopener"
+                          class="text-xs font-medium underline decoration-line underline-offset-2 hover:text-ink"
+                        >
+                          {school.sourceTitle}
+                        </a>
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">What this page does not do</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>It does not guess a year a school did not print.</li>
+            <li>It does not carry deadlines for other rounds, portfolio or arts supplements, financial aid or testing.</li>
+            <li>It does not estimate admission chances. It lists dates, nothing more.</li>
+            <li>It does not replace the school's page: open the source link before you submit anything.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="Deadline questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/gpa-calculator/" class="btn btn-ghost">Calculate my GPA</a>
+        <a href="/grade-converter/" class="btn btn-ghost">Convert my grading scale</a>
+        <a href="/final-grade-calculator/" class="btn btn-ghost">What do I need on the final?</a>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    import { store, load } from "../lib/anim";
+
+    type Saved = string[];
+    const KEY = "testivy.deadlines.v1";
+
+    const app = document.querySelector<HTMLElement>("[data-dl-app]");
+    if (app) {
+      const rows = [...app.querySelectorAll<HTMLElement>("[data-row]")];
+      const filterRoot = app.querySelector<HTMLElement>("[data-filter]")!;
+      const panel = app.querySelector<HTMLElement>("[data-saved-panel]")!;
+      const savedList = app.querySelector<HTMLElement>("[data-saved-list]")!;
+      const clearButton = app.querySelector<HTMLButtonElement>("[data-clear]")!;
+
+      let saved: Saved = load<Saved>(KEY) ?? [];
+      if (!Array.isArray(saved)) saved = [];
+
+      const today = new Date();
+      const dayMs = 86_400_000;
+
+      function daysTo(year: number, month: number, day: number): number {
+        const target = Date.UTC(year, month - 1, day);
+        const start = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+        return Math.round((target - start) / dayMs);
+      }
+
+      function countdownText(row: HTMLElement): string {
+        const year = row.dataset.year;
+        if (!year) return "";
+        const days = daysTo(Number(year), Number(row.dataset.month), Number(row.dataset.day));
+        if (days === 0) return "today";
+        if (days > 0) return `in ${days} day${days === 1 ? "" : "s"}`;
+        const past = Math.abs(days);
+        return `${past} day${past === 1 ? "" : "s"} ago`;
+      }
+
+      function rowLabel(row: HTMLElement): string {
+        const school = row.querySelector(".font-display")?.textContent?.trim() ?? "";
+        const plan = row.querySelector("p.text-ink-soft")?.textContent?.trim() ?? "";
+        const date = row.querySelector(".num")?.textContent?.trim() ?? "";
+        return `${school} — ${plan}: ${date}`;
+      }
+
+      function paint() {
+        for (const row of rows) {
+          const id = row.dataset.id!;
+          const button = row.querySelector<HTMLButtonElement>("[data-save]")!;
+          const on = saved.includes(id);
+          button.setAttribute("aria-pressed", String(on));
+          button.textContent = on ? "Saved" : "Save";
+          button.classList.toggle("border-brand", on);
+          const countdown = row.querySelector<HTMLElement>("[data-countdown]");
+          if (countdown) countdown.textContent = countdownText(row);
+        }
+
+        const items = rows.filter((row) => saved.includes(row.dataset.id!));
+        panel.classList.toggle("hidden", items.length === 0);
+        savedList.innerHTML = "";
+        for (const row of items) {
+          const li = document.createElement("li");
+          li.className = "flex items-center justify-between gap-3";
+          const left = document.createElement("span");
+          left.textContent = rowLabel(row);
+          const right = document.createElement("span");
+          right.className = "text-xs text-muted";
+          right.textContent = row.dataset.year ? countdownText(row) : "date as printed";
+          li.append(left, right);
+          savedList.append(li);
+        }
+      }
+
+      function applyFilter(value: string) {
+        for (const row of rows) {
+          const show = value === "all" || row.dataset.kind === value;
+          row.classList.toggle("hidden", !show);
+        }
+      }
+
+      for (const button of filterRoot.querySelectorAll<HTMLButtonElement>("button[data-value]")) {
+        button.addEventListener("click", () => {
+          for (const other of filterRoot.querySelectorAll<HTMLButtonElement>("button[data-value]")) {
+            other.setAttribute("aria-pressed", String(other === button));
+          }
+          applyFilter(button.dataset.value ?? "all");
+        });
+      }
+
+      for (const row of rows) {
+        row.querySelector<HTMLButtonElement>("[data-save]")!.addEventListener("click", () => {
+          const id = row.dataset.id!;
+          saved = saved.includes(id) ? saved.filter((entry) => entry !== id) : [...saved, id];
+          store(KEY, saved);
+          paint();
+        });
+      }
+
+      clearButton.addEventListener("click", () => {
+        saved = [];
+        store(KEY, saved);
+        paint();
+      });
+
+      paint();
+    }
+  </script>
+</Base>
