@@ -1,6 +1,15 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { SCHOOLS_CDS, CDS_SOURCE_NOTE, type SchoolCds } from "../../lib/schools-cds";
+import Faq from "../../components/Faq.astro";
+import {
+  SCHOOLS_CDS,
+  CDS_YEAR,
+  METHOD_ACCEPTANCE,
+  CDS_SOURCE_NOTE,
+  acceptanceRate,
+  rangeText,
+  type SchoolCds,
+} from "../../lib/schools-cds";
 
 export function getStaticPaths() {
   return SCHOOLS_CDS.map((school) => ({ params: { slug: school.slug }, props: { school } }));
@@ -11,21 +20,61 @@ interface Props {
 }
 
 const { school } = Astro.props;
+const rate = acceptanceRate(school);
+const others = SCHOOLS_CDS.filter((entry) => entry.slug !== school.slug);
 
-const fmt = (value: number | null, digits = 0) =>
-  value === null ? "not published" : value.toFixed(digits);
-
-const rangeText = (range: { p25: number | null; p75: number | null }) =>
-  range.p25 === null || range.p75 === null ? "not published" : `${range.p25}–${range.p75}`;
-
-const title = `${school.name} acceptance rate and admitted-student grades (CDS ${school.cdsYear}) | testivy`;
-const description = `${school.name}'s acceptance rate, average high school GPA and middle-50% SAT and ACT scores, taken from ${school.name}'s own Common Data Set for ${school.cdsYear}, with the source linked.`;
+const title = `${school.name} acceptance rate, GPA and test scores (CDS ${school.cdsYear}) | testivy`;
+const description = `${school.name}'s acceptance rate (${rate.toFixed(2)}%), average high school GPA and middle-50% SAT and ACT scores, taken from ${school.name}'s own Common Data Set for ${school.cdsYear}, with the file linked on the page.`;
 
 const stats = [
-  { label: "Acceptance rate", value: school.acceptanceRate === null ? "not published" : `${fmt(school.acceptanceRate, 1)}%`, note: "of applicants admitted" },
-  { label: "Average high school GPA", value: school.gpaAverage === null ? "not published" : fmt(school.gpaAverage, 2), note: "as reported to the CDS" },
-  { label: "SAT middle 50%", value: rangeText(school.sat), note: "Evidence-Based Reading and Writing + Math" },
-  { label: "ACT middle 50%", value: rangeText(school.act), note: "composite" },
+  { label: "Acceptance rate", value: `${rate.toFixed(2)}%`, note: `${school.admitted.toLocaleString("en-US")} admitted of ${school.applied.toLocaleString("en-US")} applicants` },
+  {
+    label: "Average high school GPA",
+    value: school.gpaAverage === null ? "not published" : school.gpaAverage.toFixed(2),
+    note: school.gpaAverage === null ? "the school reports no figure" : "of enrolled first-years",
+  },
+  {
+    label: "Entered with a 4.0",
+    value: school.gpaFourZero === null ? "not published" : `${school.gpaFourZero}%`,
+    note: "of enrolled first-years",
+  },
+  {
+    label: "SAT middle 50%",
+    value: school.satComposite ? rangeText(school.satComposite) : school.satEbrw ? `${school.satEbrw.low}–${school.satEbrw.high} EBRW` : "not published",
+    note: school.satComposite ? "total score" : school.satMath ? `Math ${rangeText(school.satMath)}` : "no figure reported",
+  },
+  {
+    label: "ACT middle 50%",
+    value: rangeText(school.act),
+    note: "composite",
+  },
+  {
+    label: "Top tenth of class",
+    value: school.topTenth === null ? "not published" : `${school.topTenth}%`,
+    note: "of enrolled first-years",
+  },
+];
+
+const faq = [
+  {
+    q: `What GPA do you need for ${school.name}?`,
+    a:
+      school.gpaAverage === null
+        ? `${school.name} does not publish an average or a minimum high school GPA in its Common Data Set, so this page shows no GPA figure rather than a guess. What the same file does report is the middle 50% of admitted students' test scores and the share of the entering class in the top tenth of their high school class, and those are on this page with the file linked.`
+        : `${school.name} publishes no minimum GPA, and no US university promises admission above a cutoff. What the school's Common Data Set reports is the average high school GPA of the students who enrolled: ${school.gpaAverage.toFixed(2)}, with ${school.gpaFourZero}% of them entering with a 4.0. That describes the class that arrived, not a bar you clear.`,
+  },
+  {
+    q: `How hard is it to get into ${school.name}?`,
+    a: `In the ${school.cdsYear} Common Data Set, ${school.admitted.toLocaleString("en-US")} of ${school.applied.toLocaleString("en-US")} first-year applicants were admitted, which is ${rate.toFixed(2)}%. That is a fact about one year's applicant pool. This site does not estimate your own chances, and no page on it will.`,
+  },
+  {
+    q: "What does middle 50% mean?",
+    a: "It is the range from the 25th percentile to the 75th percentile of reported scores among enrolled students: a quarter scored below the low number and a quarter above the high number. It is not a minimum, and when a school is test-optional the reported scores describe only the students who chose to send them.",
+  },
+  {
+    q: `Where do these ${school.name} numbers come from?`,
+    a: `From ${school.name}'s own Common Data Set for ${school.cdsYear}, the statistical report the school publishes about its applicants and entering class. The file is linked on this page so you can check every figure against it. Nothing here comes from a ranking site, an aggregator or an earlier year.`,
+  },
 ];
 
 const jsonld = [
@@ -36,6 +85,15 @@ const jsonld = [
     url: `https://testivy.com/schools/${school.slug}/`,
     description,
   },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
 ];
 ---
 
@@ -44,24 +102,26 @@ const jsonld = [
     <nav class="text-xs text-muted" aria-label="Breadcrumb">
       <a href="/" class="transition-colors hover:text-ink">testivy</a>
       <span class="mx-2">/</span>
+      <a href="/schools/" class="transition-colors hover:text-ink">Schools</a>
+      <span class="mx-2">/</span>
       <span class="text-ink-soft">{school.name}</span>
     </nav>
 
     <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
-      {school.name}: acceptance rate and admitted-student grades
+      {school.name}: acceptance rate, GPA and test scores
     </h1>
     <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
-      Every figure below comes from {school.name}'s own Common Data Set for {school.cdsYear}, linked on this page. It
-      describes students who were admitted and enrolled. It says nothing about your own chances, and this site does not
-      estimate them.
+      Every figure on this page is from {school.name}'s own Common Data Set for {school.cdsYear}, which reports the Fall
+      2025 entering class. The file is linked below. It describes students who were admitted and enrolled, and it says
+      nothing about your own chances.
     </p>
 
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal data-reveal-delay="0.08">
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal data-reveal-delay="0.08">
       {
         stats.map((stat) => (
           <div class="card p-5">
             <p class="text-xs font-semibold uppercase tracking-wide text-muted">{stat.label}</p>
-            <p class="num mt-2 text-3xl font-semibold text-ink">{stat.value}</p>
+            <p class="num mt-2 text-[1.7rem] font-semibold leading-tight text-ink">{stat.value}</p>
             <p class="mt-1 text-xs text-muted">{stat.note}</p>
           </div>
         ))
@@ -69,61 +129,85 @@ const jsonld = [
     </div>
 
     <section class="mt-14 max-w-3xl" id="sources">
-      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Where these numbers come from</h2>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">How this is calculated, and where the numbers come from</h2>
 
       <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
         <div class="card p-5 sm:p-6">
-          <p class="text-sm font-semibold text-ink">One file, one year</p>
-          <p class="mt-3">
-            {CDS_SOURCE_NOTE}
-          </p>
+          <p class="text-sm font-semibold text-ink">Acceptance rate</p>
+          <p class="mt-3">{METHOD_ACCEPTANCE}</p>
           <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
-            {school.name} Common Data Set {school.cdsYear} → figures copied → shown here with the year and the link
+            {school.admitted.toLocaleString("en-US")} admitted ÷ {school.applied.toLocaleString("en-US")} applied ={" "}
+            {rate.toFixed(2)}%
           </p>
-          <p class="mt-3">
-            <a href={school.cdsUrl} target="_blank" rel="noopener" class="font-medium underline decoration-line underline-offset-2 hover:text-ink">
-              {school.name} Common Data Set {school.cdsYear}
-            </a>
-          </p>
-          {school.note && <p class="mt-3 text-sm">{school.note}</p>}
         </div>
 
         <div class="card p-5 sm:p-6">
-          <p class="text-sm font-semibold text-ink">How to read the numbers</p>
+          <p class="text-sm font-semibold text-ink">The rest of the figures</p>
           <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
             <li>
-              <span class="font-medium text-ink">Acceptance rate</span> is admitted students divided by applicants for the
-              year the CDS covers. It is a fact about that year's pool, not a bar you clear.
+              <span class="font-medium text-ink">Average high school GPA</span> and the share who entered with a 4.0 are
+              copied from the school's high school GPA items in the same file.
             </li>
             <li>
-              <span class="font-medium text-ink">Average high school GPA</span> is the figure the school reports for its
-              enrolled first-years. Schools compute GPA differently, and some report on a weighted scale, so compare it
-              with care.
+              <span class="font-medium text-ink">Middle 50%</span> is the 25th to 75th percentile of reported scores among
+              enrolled first-years. It is not a minimum.
             </li>
             <li>
-              <span class="font-medium text-ink">Middle 50%</span> means a quarter of reported scores were below the low
-              number and a quarter above the high number. It is not a minimum.
+              <span class="font-medium text-ink">Top tenth of class</span> is the share of enrolled first-years who ranked
+              in the top tenth of their high school class, as the school reports it.
             </li>
             <li>
-              <span class="font-medium text-ink">Test-optional years</span> change what the test figures mean: when a
-              school is test-optional, the reported scores describe only students who chose to send them.
+              <span class="font-medium text-ink">No figure is estimated.</span> Where a school leaves an item blank, this
+              page says "not published" and shows nothing else.
             </li>
           </ul>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">The source</p>
+          <p class="mt-3">{CDS_SOURCE_NOTE}</p>
+          <p class="mt-3">
+            <a
+              href={school.sourceUrl}
+              target="_blank"
+              rel="noopener"
+              class="font-medium underline decoration-line underline-offset-2 hover:text-ink"
+            >
+              {school.sourceLabel}
+            </a>
+          </p>
+          <p class="mt-2 text-sm">Edition: {school.cdsYear}, reporting the Fall 2025 entering class.</p>
+          {school.note && <p class="mt-3 text-sm">{school.note}</p>}
         </div>
 
         <div class="card p-5 sm:p-6">
           <p class="text-sm font-semibold text-ink">What this page does not do</p>
           <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
             <li>It does not estimate your chance of admission, and no page on this site will.</li>
-            <li>It does not mix years: every figure is from the edition named above.</li>
-            <li>It does not fill a gap: a figure the school did not publish says "not published".</li>
+            <li>It does not give a "required" GPA: {school.name} publishes no minimum.</li>
+            <li>It does not mix years. Every figure is from the {school.cdsYear} edition.</li>
             <li>It does not claim any affiliation with {school.name}.</li>
           </ul>
         </div>
       </div>
     </section>
 
+    <Faq items={faq} heading={`${school.name} questions`} />
+
     <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">The other seven</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        {
+          others.map((entry) => (
+            <a href={`/schools/${entry.slug}/`} class="btn btn-ghost">
+              {entry.name}
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="mt-10">
       <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
       <div class="mt-4 flex flex-wrap gap-3">
         <a href="/compare/" class="btn btn-ghost">Your GPA next to all eight</a>

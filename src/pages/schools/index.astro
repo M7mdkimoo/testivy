@@ -1,0 +1,185 @@
+---
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+import { SCHOOLS_CDS, CDS_YEAR, METHOD_ACCEPTANCE, CDS_SOURCE_NOTE, acceptanceRate, rangeText } from "../../lib/schools-cds";
+
+const title = "The eight Ivy League schools: acceptance rates, GPA and test scores | testivy";
+const description =
+  "One table of all eight Ivy League schools with acceptance rate, average high school GPA where the school publishes it, and middle-50% SAT and ACT scores, each from that school's own Common Data Set for 2025-26, with every file linked.";
+
+const rows = SCHOOLS_CDS.map((school) => ({
+  ...school,
+  rate: acceptanceRate(school),
+  gpa: school.gpaAverage === null ? "not published" : school.gpaAverage.toFixed(2),
+  four: school.gpaFourZero === null ? "—" : `${school.gpaFourZero}%`,
+  sat: school.satComposite ? rangeText(school.satComposite) : school.satEbrw ? `${school.satEbrw.low}–${school.satEbrw.high} (EBRW)` : "not published",
+  actText: rangeText(school.act),
+  top: school.topTenth === null ? "—" : `${school.topTenth}%`,
+}));
+
+const faq = [
+  {
+    q: "What is the average GPA for Ivy League schools?",
+    a: "Four of the eight publish an average high school GPA for their entering class in the 2025-26 Common Data Set: Harvard 4.22, Princeton 3.96, Columbia 4.25 and Penn 3.90. Yale, Brown, Dartmouth and Cornell leave those items blank, so no average can be quoted for them without making one up. The averages that exist describe students who enrolled, not a cutoff.",
+  },
+  {
+    q: "What GPA do you need for an Ivy League school?",
+    a: "None of the eight publishes a minimum GPA, and none promises admission above a number. What the Common Data Sets do publish is the shape of the class that arrived: the share who entered with a 4.0, the middle 50% of test scores, and the share in the top tenth of their high school class. Those figures are in the table on this page, with each school's file linked.",
+  },
+  {
+    q: "Why do four schools show no GPA?",
+    a: "Because their own Common Data Set leaves the high school GPA items blank. This site does not fill a blank with an estimate, an older year or another school's number, so those cells say not published and the rest of that school's row still comes from the same file.",
+  },
+  {
+    q: "Which year do these numbers cover?",
+    a: `All of them come from each school's Common Data Set for ${CDS_YEAR}, which reports the Fall 2025 entering class. The year is printed on every school page along with the link to the file.`,
+  },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    url: "https://testivy.com/schools/",
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">Schools</span>
+    </nav>
+
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      The eight Ivy League schools, by the numbers
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      Acceptance rate, average high school GPA and middle-50% test scores for all eight, each from that school's own
+      Common Data Set for {CDS_YEAR}. Where a school publishes no figure, the cell says so.
+    </p>
+
+    <div class="mt-8 grid gap-3 sm:hidden" data-reveal data-reveal-delay="0.08">
+      {
+        rows.map((row) => (
+          <a href={`/schools/${row.slug}/`} class="card card-hover p-4">
+            <div class="flex items-baseline justify-between gap-3">
+              <span class="font-display text-lg font-semibold tracking-[-0.01em]">{row.name}</span>
+              <span class="num text-sm font-semibold text-brand">{row.rate.toFixed(2)}%</span>
+            </div>
+            <dl class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-muted">
+              <div class="flex justify-between"><dt>Avg GPA</dt><dd class="num text-ink-soft">{row.gpa}</dd></div>
+              <div class="flex justify-between"><dt>4.0</dt><dd class="num text-ink-soft">{row.four}</dd></div>
+              <div class="flex justify-between"><dt>SAT</dt><dd class="num text-ink-soft">{row.sat}</dd></div>
+              <div class="flex justify-between"><dt>ACT</dt><dd class="num text-ink-soft">{row.actText}</dd></div>
+            </dl>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="card mt-8 hidden overflow-hidden sm:block" data-reveal data-reveal-delay="0.08">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-paper/70 text-[11px] uppercase tracking-wide text-muted">
+            <tr>
+              <th scope="col" class="px-5 py-3 font-semibold">School</th>
+              <th scope="col" class="px-3 py-3 font-semibold">Acceptance</th>
+              <th scope="col" class="px-3 py-3 font-semibold">Avg GPA</th>
+              <th scope="col" class="px-3 py-3 font-semibold">Entered with 4.0</th>
+              <th scope="col" class="px-3 py-3 font-semibold">SAT middle 50%</th>
+              <th scope="col" class="px-3 py-3 font-semibold">ACT</th>
+              <th scope="col" class="px-5 py-3 font-semibold">Top 10%</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {
+              rows.map((row) => (
+                <tr class="align-top">
+                  <td class="px-5 py-3">
+                    <a href={`/schools/${row.slug}/`} class="font-semibold text-ink hover:text-brand">
+                      {row.name}
+                    </a>
+                  </td>
+                  <td class="num px-3 py-3 text-ink-soft">{row.rate.toFixed(2)}%</td>
+                  <td class="num px-3 py-3 text-ink-soft">{row.gpa}</td>
+                  <td class="num px-3 py-3 text-ink-soft">{row.four}</td>
+                  <td class="num px-3 py-3 text-ink-soft">{row.sat}</td>
+                  <td class="num px-3 py-3 text-ink-soft">{row.actText}</td>
+                  <td class="num px-5 py-3 text-ink-soft">{row.top}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="mt-3 text-xs leading-relaxed text-muted">
+      "Not published" means the school's own file leaves the item blank. This site does not fill the gap with an estimate,
+      an earlier year or another school's number. Columbia's figures cover Columbia College and Columbia Engineering only.
+    </p>
+
+    <section class="mt-14 max-w-3xl" id="sources">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">How this is calculated, and where the numbers come from</h2>
+      <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">One row, one file</p>
+          <p class="mt-3">{METHOD_ACCEPTANCE}</p>
+          <p class="mt-3">{CDS_SOURCE_NOTE}</p>
+          <ul class="mt-3 space-y-2 text-sm">
+            {
+              SCHOOLS_CDS.map((school) => (
+                <li class="flex flex-wrap items-baseline gap-x-2">
+                  <span class="font-medium text-ink">{school.name}:</span>
+                  <a
+                    href={school.sourceUrl}
+                    target="_blank"
+                    rel="noopener"
+                    class="underline decoration-line underline-offset-2 hover:text-ink"
+                  >
+                    Common Data Set {school.cdsYear}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">What this page does not do</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>It does not rank the schools.</li>
+            <li>It does not estimate your chance of admission, and no page on this site will.</li>
+            <li>It does not give a "required" GPA: none of the eight publishes one.</li>
+            <li>It does not claim any affiliation with any of these universities.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="Questions about these numbers" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/compare/" class="btn btn-ghost">Your GPA next to all eight</a>
+        <a href="/deadlines/" class="btn btn-ghost">Application deadlines</a>
+        <a href="/gpa-calculator/" class="btn btn-ghost">Calculate my GPA</a>
+      </div>
+    </section>
+  </section>
+</Base>
