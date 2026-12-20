@@ -124,6 +124,18 @@ const jsonld = [
             Clear all
           </button>
         </div>
+
+        <div class="mt-4 border-t border-line pt-4">
+          <p class="text-sm font-semibold">Keep this term</p>
+          <p class="mt-1 text-xs leading-relaxed text-muted">
+            Saves these courses and this result in your browser only. Next term you start from your own history instead of a blank page.
+          </p>
+          <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+            <input class="field flex-1" data-term-name placeholder="Term name (e.g. Fall 2026)" aria-label="Term name" />
+            <button type="button" class="btn btn-primary h-11 min-h-11 px-5 text-sm" data-save-term>Save term</button>
+          </div>
+          <p class="mt-2 hidden text-xs font-medium text-mint" data-save-note role="status"></p>
+        </div>
       </div>
 
       <!-- Result -->
@@ -158,6 +170,27 @@ const jsonld = [
         </dl>
       </div>
     </div>
+
+    <!-- Saved terms -->
+    <section class="mt-10" data-terms-section style="display:none">
+      <div class="card p-5 sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="font-display text-xl font-semibold tracking-[-0.02em]">Your saved terms</h2>
+            <p class="mt-1 text-xs text-muted">Stored in this browser. Nothing is uploaded, and there is nothing to sign up for.</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[11px] uppercase tracking-wide text-muted">Cumulative GPA</p>
+            <p class="num text-2xl font-semibold" data-cumulative>--</p>
+            <p class="text-[11px] text-muted" data-cumulative-note></p>
+          </div>
+        </div>
+        <ul class="mt-4 divide-y divide-line" data-terms-list></ul>
+        <button type="button" class="mt-3 rounded-full px-3 py-2 text-xs font-medium text-muted transition-colors hover:text-ink" data-clear-terms>
+          Delete all saved terms
+        </button>
+      </div>
+    </section>
 
     <!-- Formula -->
     <section class="mt-14 max-w-3xl" id="method">
@@ -437,6 +470,117 @@ const jsonld = [
         for (let i = 0; i < 3; i++) rowsEl.appendChild(makeRow({ name: "", credits: "", grade: "", score: "" }));
         render();
       }
+
+      /* Saved terms: a small local history, no account, no server. */
+      const TERMS_KEY = "testivy.terms.v1";
+      const termNameEl = app.querySelector<HTMLInputElement>("[data-term-name]")!;
+      const saveBtn = app.querySelector<HTMLButtonElement>("[data-save-term]")!;
+      const saveNote = app.querySelector<HTMLElement>("[data-save-note]")!;
+      // These live outside the calculator card, so query the document.
+      const termsSection = document.querySelector<HTMLElement>("[data-terms-section]")!;
+      const termsList = document.querySelector<HTMLElement>("[data-terms-list]")!;
+      const cumulativeEl = document.querySelector<HTMLElement>("[data-cumulative]")!;
+      const cumulativeNote = document.querySelector<HTMLElement>("[data-cumulative-note]")!;
+
+      interface Term {
+        id: string;
+        name: string;
+        savedAt: string;
+        scale: ScaleId;
+        mode: "weighted" | "unweighted";
+        gpa: number;
+        credits: number;
+        courses: number;
+      }
+
+      const readTerms = (): Term[] => load<Term[]>(TERMS_KEY) ?? [];
+      const writeTerms = (list: Term[]) => store(TERMS_KEY, list);
+
+      function renderTerms() {
+        const terms = readTerms();
+        if (!terms.length) {
+          termsSection.style.display = "none";
+          return;
+        }
+        termsSection.style.display = "";
+
+        termsList.innerHTML = terms
+          .slice()
+          .reverse()
+          .map(
+            (term) => `<li class="flex items-center justify-between gap-3 py-3">
+              <div class="min-w-0">
+                <p class="truncate text-sm font-semibold">${term.name}</p>
+                <p class="mt-0.5 text-xs text-muted">${term.mode === "weighted" ? `${term.credits} credits` : `${term.courses} courses`} · ${term.scale} scale · ${new Date(term.savedAt).toLocaleDateString()}</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="num text-lg font-semibold">${term.gpa.toFixed(term.scale === "100" ? 1 : 2)}</span>
+                <button type="button" data-delete-term="${term.id}" aria-label="Delete ${term.name}" class="grid h-7 w-7 place-items-center rounded-full text-muted transition-colors hover:bg-black/5 hover:text-ink">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+            </li>`,
+          )
+          .join("");
+
+        try {
+        const weighted = terms.filter((t) => t.mode === "weighted" && t.credits > 0);
+        if (weighted.length) {
+          const total = weighted.reduce((sum, t) => sum + t.gpa * t.credits, 0);
+          const credits = weighted.reduce((sum, t) => sum + t.credits, 0);
+          tweenNumber(cumulativeEl, total / credits, terms[0].scale === "100" ? 1 : 2);
+          cumulativeNote.textContent = `${weighted.length} weighted ${weighted.length === 1 ? "term" : "terms"}, ${credits} credits`;
+        } else {
+          const avg = terms.reduce((sum, t) => sum + t.gpa, 0) / terms.length;
+          tweenNumber(cumulativeEl, avg, 2);
+          cumulativeNote.textContent = `${terms.length} ${terms.length === 1 ? "term" : "terms"}, unweighted average`;
+        }
+        } catch (error) {
+          cumulativeNote.textContent = "Saved terms are listed below.";
+        }
+      }
+
+      saveBtn.addEventListener("click", () => {
+        const value = Number(outValue.dataset.value ?? "NaN");
+        if (!Number.isFinite(value)) {
+          saveNote.textContent = "Add a grade first, then save the term.";
+          saveNote.classList.remove("hidden");
+          saveNote.classList.add("text-amber");
+          return;
+        }
+        const terms = readTerms();
+        const name = termNameEl.value.trim() || `Term ${terms.length + 1}`;
+        terms.push({
+          id: `t${Date.now()}`,
+          name,
+          savedAt: new Date().toISOString(),
+          scale,
+          mode,
+          gpa: value,
+          credits: Number(outCredits.textContent) || 0,
+          courses: Number(outCount.textContent) || 0,
+        });
+        writeTerms(terms);
+        termNameEl.value = "";
+        saveNote.textContent = `Saved "${name}". It is below, in your terms.`;
+        saveNote.classList.remove("hidden", "text-amber");
+        saveNote.classList.add("text-mint");
+        renderTerms();
+      });
+
+      termsList.addEventListener("click", (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-delete-term]");
+        if (!button) return;
+        writeTerms(readTerms().filter((term) => term.id !== button.dataset.deleteTerm));
+        renderTerms();
+      });
+
+      document.querySelector<HTMLButtonElement>("[data-clear-terms]")!.addEventListener("click", () => {
+        writeTerms([]);
+        renderTerms();
+      });
+
+      renderTerms();
     }
   </script>
 </Base>
