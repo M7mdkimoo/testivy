@@ -1,0 +1,135 @@
+---
+import Base from "../../layouts/Base.astro";
+import { SCHOOLS_CDS, CDS_SOURCE_NOTE, type SchoolCds } from "../../lib/schools-cds";
+
+export function getStaticPaths() {
+  return SCHOOLS_CDS.map((school) => ({ params: { slug: school.slug }, props: { school } }));
+}
+
+interface Props {
+  school: SchoolCds;
+}
+
+const { school } = Astro.props;
+
+const fmt = (value: number | null, digits = 0) =>
+  value === null ? "not published" : value.toFixed(digits);
+
+const rangeText = (range: { p25: number | null; p75: number | null }) =>
+  range.p25 === null || range.p75 === null ? "not published" : `${range.p25}–${range.p75}`;
+
+const title = `${school.name} acceptance rate and admitted-student grades (CDS ${school.cdsYear}) | testivy`;
+const description = `${school.name}'s acceptance rate, average high school GPA and middle-50% SAT and ACT scores, taken from ${school.name}'s own Common Data Set for ${school.cdsYear}, with the source linked.`;
+
+const stats = [
+  { label: "Acceptance rate", value: school.acceptanceRate === null ? "not published" : `${fmt(school.acceptanceRate, 1)}%`, note: "of applicants admitted" },
+  { label: "Average high school GPA", value: school.gpaAverage === null ? "not published" : fmt(school.gpaAverage, 2), note: "as reported to the CDS" },
+  { label: "SAT middle 50%", value: rangeText(school.sat), note: "Evidence-Based Reading and Writing + Math" },
+  { label: "ACT middle 50%", value: rangeText(school.act), note: "composite" },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    url: `https://testivy.com/schools/${school.slug}/`,
+    description,
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">{school.name}</span>
+    </nav>
+
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      {school.name}: acceptance rate and admitted-student grades
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      Every figure below comes from {school.name}'s own Common Data Set for {school.cdsYear}, linked on this page. It
+      describes students who were admitted and enrolled. It says nothing about your own chances, and this site does not
+      estimate them.
+    </p>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal data-reveal-delay="0.08">
+      {
+        stats.map((stat) => (
+          <div class="card p-5">
+            <p class="text-xs font-semibold uppercase tracking-wide text-muted">{stat.label}</p>
+            <p class="num mt-2 text-3xl font-semibold text-ink">{stat.value}</p>
+            <p class="mt-1 text-xs text-muted">{stat.note}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <section class="mt-14 max-w-3xl" id="sources">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Where these numbers come from</h2>
+
+      <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">One file, one year</p>
+          <p class="mt-3">
+            {CDS_SOURCE_NOTE}
+          </p>
+          <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+            {school.name} Common Data Set {school.cdsYear} → figures copied → shown here with the year and the link
+          </p>
+          <p class="mt-3">
+            <a href={school.cdsUrl} target="_blank" rel="noopener" class="font-medium underline decoration-line underline-offset-2 hover:text-ink">
+              {school.name} Common Data Set {school.cdsYear}
+            </a>
+          </p>
+          {school.note && <p class="mt-3 text-sm">{school.note}</p>}
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">How to read the numbers</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>
+              <span class="font-medium text-ink">Acceptance rate</span> is admitted students divided by applicants for the
+              year the CDS covers. It is a fact about that year's pool, not a bar you clear.
+            </li>
+            <li>
+              <span class="font-medium text-ink">Average high school GPA</span> is the figure the school reports for its
+              enrolled first-years. Schools compute GPA differently, and some report on a weighted scale, so compare it
+              with care.
+            </li>
+            <li>
+              <span class="font-medium text-ink">Middle 50%</span> means a quarter of reported scores were below the low
+              number and a quarter above the high number. It is not a minimum.
+            </li>
+            <li>
+              <span class="font-medium text-ink">Test-optional years</span> change what the test figures mean: when a
+              school is test-optional, the reported scores describe only students who chose to send them.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">What this page does not do</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>It does not estimate your chance of admission, and no page on this site will.</li>
+            <li>It does not mix years: every figure is from the edition named above.</li>
+            <li>It does not fill a gap: a figure the school did not publish says "not published".</li>
+            <li>It does not claim any affiliation with {school.name}.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/compare/" class="btn btn-ghost">Your GPA next to all eight</a>
+        <a href="/deadlines/" class="btn btn-ghost">Application deadlines</a>
+        <a href="/gpa-calculator/" class="btn btn-ghost">Calculate my GPA</a>
+      </div>
+    </section>
+  </section>
+</Base>

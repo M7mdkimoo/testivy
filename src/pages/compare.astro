@@ -1,0 +1,231 @@
+---
+import Base from "../layouts/Base.astro";
+import { SCHOOLS_CDS, CDS_SOURCE_NOTE } from "../lib/schools-cds";
+
+const title = "Your GPA next to all eight Ivy League schools | testivy";
+const description =
+  "Enter your GPA and see it next to the average high school GPA each Ivy League school reports in its own Common Data Set, with the year and source on every row. A comparison of numbers, not a prediction of admission.";
+
+const rows = SCHOOLS_CDS.filter((school) => school.gpaAverage !== null);
+const empty = rows.length === 0;
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Your GPA next to all eight",
+    url: "https://testivy.com/compare/",
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Any",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description,
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">Your GPA next to all eight</span>
+    </nav>
+
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      Your GPA next to all eight
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      Enter your GPA on the scale your school uses. Each row places it next to the average high school GPA that school
+      reports in its own Common Data Set, on a 4.0 scale.
+    </p>
+
+    <p class="mt-4 max-w-2xl rounded-2xl border border-line bg-paper px-4 py-3 text-sm leading-relaxed text-ink">
+      This page compares numbers. It does not predict admission, and no page on this site will.
+    </p>
+
+    {
+      empty ? (
+        <div class="card mt-8 p-6">
+          <p class="text-sm font-semibold text-ink">The figures are still being checked</p>
+          <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+            Each school's average GPA has to come from its own Common Data Set with the year attached. This page opens
+            when that is done, and nothing is shown here until then.
+          </p>
+        </div>
+      ) : (
+        <div class="mt-8" data-compare-app>
+          <div class="card p-5 sm:p-7">
+            <label class="block">
+              <span class="text-sm font-semibold">Your GPA</span>
+              <input
+                class="field mt-2 text-lg"
+                data-gpa
+                type="number"
+                inputmode="decimal"
+                step="0.01"
+                min="0"
+                value="3.8"
+              />
+            </label>
+
+            <p class="mt-5 text-sm font-semibold">On which scale?</p>
+            <div class="seg mt-2 flex-wrap" data-scale role="group" aria-label="Scale of your GPA">
+              <button type="button" class="seg-btn" data-value="4.0" aria-pressed="true">4.0</button>
+              <button type="button" class="seg-btn" data-value="4.3" aria-pressed="false">4.3</button>
+              <button type="button" class="seg-btn" data-value="5.0" aria-pressed="false">5.0</button>
+              <button type="button" class="seg-btn" data-value="100" aria-pressed="false">100</button>
+            </div>
+
+            <p class="mt-4 rounded-xl bg-paper px-4 py-3 text-xs leading-relaxed text-muted">
+              Your GPA on a 4.0 scale:
+              <span class="num font-semibold text-ink" data-normalized>—</span>
+              <span data-normalized-note class="block">Converted through the letter-grade midpoints, so it is an estimate.</span>
+            </p>
+          </div>
+
+          <ul class="mt-6 grid gap-3">
+            {rows.map((school) => (
+              <li class="card p-4 sm:p-5" data-school data-average={school.gpaAverage}>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <div>
+                    <a href={`/schools/${school.slug}/`} class="font-display text-lg font-semibold tracking-[-0.01em] hover:text-brand">
+                      {school.name}
+                    </a>
+                    <p class="mt-0.5 text-xs text-muted">Common Data Set {school.cdsYear}</p>
+                  </div>
+                  <p class="text-sm text-ink-soft">
+                    reported average
+                    <span class="num font-semibold text-ink">{school.gpaAverage!.toFixed(2)}</span>
+                  </p>
+                </div>
+
+                <div class="relative mt-4 h-2 rounded-full bg-paper">
+                  <span
+                    class="absolute -top-1 h-4 w-0.5 rounded-full bg-ink/30"
+                    style={`left: ${(school.gpaAverage! / 4) * 100}%`}
+                    aria-hidden="true"
+                  ></span>
+                  <span class="absolute -top-1.5 h-5 w-1 rounded-full bg-brand" data-marker style="left: 0%"></span>
+                </div>
+                <p class="mt-2 text-xs text-muted" data-verdict>Enter your GPA to place it.</p>
+              </li>
+            ))}
+          </ul>
+
+          <p class="mt-4 text-xs leading-relaxed text-muted">
+            The thin grey line is the school's reported average. The blue marker is you. Both sit on a 4.0 scale, and your
+            marker is converted through the letter-grade midpoints, so treat the gap as approximate.
+          </p>
+        </div>
+      )
+    }
+
+    <section class="mt-14 max-w-3xl" id="sources">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Where these numbers come from</h2>
+      <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">One source per row</p>
+          <p class="mt-3">{CDS_SOURCE_NOTE}</p>
+          <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+            your GPA → 4.0 scale (estimate) → placed beside the school's own reported average
+          </p>
+        </div>
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">What this page does not do</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>It does not estimate your chance of admission.</li>
+            <li>It does not rank the schools or tell you where to apply.</li>
+            <li>It does not compare your course rigor, your tests or your activities, which schools weigh heavily.</li>
+            <li>It does not mix years: every row names its Common Data Set edition.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/deadlines/" class="btn btn-ghost">Application deadlines</a>
+        <a href="/gpa-calculator/" class="btn btn-ghost">Calculate my GPA</a>
+        <a href="/grade-converter/" class="btn btn-ghost">Convert my grading scale</a>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    import { convert, SCALE_META, type ScaleId } from "../lib/grades";
+    import { tweenNumber, segmented, store, load } from "../lib/anim";
+
+    type State = { value: string; from: ScaleId };
+    const KEY = "testivy.compare.v1";
+
+    const app = document.querySelector<HTMLElement>("[data-compare-app]");
+    if (app) {
+      const input = app.querySelector<HTMLInputElement>("[data-gpa]")!;
+      const scaleRoot = app.querySelector<HTMLElement>("[data-scale]")!;
+      const normalized = app.querySelector<HTMLElement>("[data-normalized]")!;
+      const rows = [...app.querySelectorAll<HTMLElement>("[data-school]")];
+
+      let from: ScaleId = "4.0";
+
+      const setScaleVisual = segmented(scaleRoot, (value) => {
+        from = value as ScaleId;
+        const max = SCALE_META[from].max;
+        if (Number(input.value) > max) input.value = String(max);
+        render();
+      });
+
+      function render() {
+        const raw = Number(input.value);
+        const max = SCALE_META[from].max;
+        const clamped = Number.isFinite(raw) ? Math.min(Math.max(raw, 0), max) : Number.NaN;
+
+        if (!Number.isFinite(clamped)) {
+          normalized.textContent = "—";
+          for (const row of rows) {
+            row.querySelector<HTMLElement>("[data-marker]")!.style.left = "0%";
+            row.querySelector<HTMLElement>("[data-verdict]")!.textContent = "Enter your GPA to place it.";
+          }
+          return;
+        }
+
+        const mine = convert(clamped, from, "4.0");
+        tweenNumber(normalized, mine, 2);
+
+        for (const row of rows) {
+          const average = Number(row.dataset.average);
+          const marker = row.querySelector<HTMLElement>("[data-marker]")!;
+          const verdict = row.querySelector<HTMLElement>("[data-verdict]")!;
+          const pct = Math.max(0, Math.min(100, (mine / 4) * 100));
+          marker.style.left = `${pct}%`;
+          const gap = mine - average;
+          const word =
+            Math.abs(gap) < 0.05
+              ? "about level with"
+              : gap > 0
+                ? `${gap.toFixed(2)} above`
+                : `${Math.abs(gap).toFixed(2)} below`;
+          verdict.textContent =
+            Math.abs(gap) < 0.05
+              ? "Your GPA is about level with this school's reported average."
+              : `Your GPA is ${word} this school's reported average. That is arithmetic, not a forecast.`;
+        }
+
+        const state: State = { value: input.value, from };
+        store(KEY, state);
+      }
+
+      input.addEventListener("input", render);
+      input.addEventListener("change", render);
+
+      const saved = load<State>(KEY);
+      if (saved) {
+        from = (["4.0", "4.3", "5.0", "100"] as ScaleId[]).includes(saved.from) ? saved.from : "4.0";
+        setScaleVisual(from);
+        if (saved.value) input.value = saved.value;
+      }
+
+      render();
+    }
+  </script>
+</Base>
