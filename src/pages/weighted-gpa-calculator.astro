@@ -1,0 +1,394 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { LETTERS, LETTER_SCALES, ANCHORS } from "../lib/grades";
+
+const title = "Weighted GPA calculator — honors and AP weighting, 4.0 base | testivy";
+const description =
+  "Free weighted GPA calculator: enter each course's grade, credit hours and level (regular, honors, AP or IB) and see the weighted and unweighted GPA side by side, with the rule it used printed on the page. No sign-up.";
+
+const faq = [
+  {
+    q: "How is a weighted GPA calculated?",
+    a: "Start with the unweighted grade points (A = 4.0, B = 3.0 and so on), add the school's bonus for the course level (this page uses +0.5 for honors and +1.0 for AP or IB), multiply by the course's credit hours, and divide by the total credit hours. The bonus is what makes a weighted GPA higher than the unweighted one.",
+  },
+  {
+    q: "What bonus should I use?",
+    a: "Whatever your school uses. +0.5 for honors and +1.0 for AP or IB is the most common US rule, which is why it is the default here, but districts differ: some give +1.0 for honors too, some cap the weighted GPA at 5.0, some do not weight at all. Your transcript and your counselor's school profile are the authority.",
+  },
+  {
+    q: "Why is my weighted GPA different from the one my school prints?",
+    a: "Because the weighting rule is local. If your school gives a different bonus, caps the result, or weights only some courses, the number will differ. Change the bonus on this page to match your school's rule and the result will follow.",
+  },
+  {
+    q: "Do colleges use the weighted or the unweighted GPA?",
+    a: "Many colleges recalculate a GPA of their own, often unweighted and often counting only core academic courses. A weighted 4.6 means different things at different high schools, which is why a recalculated unweighted number is easier for an admissions office to compare.",
+  },
+  {
+    q: "Does a weighted GPA above 4.0 mean anything?",
+    a: "It means the school gave extra credit for harder courses, nothing more. On a 5.0 scale a 4.6 is strong; on a 4.0 scale the same student might print 3.7. Always say which scale the number is on when you write it on a form.",
+  },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Weighted GPA calculator",
+    url: "https://testivy.com/weighted-gpa-calculator/",
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Any",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">Weighted GPA calculator</span>
+    </nav>
+
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      Weighted GPA calculator
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      Enter each course's grade, credit hours and level. You get the weighted and the unweighted GPA side by side, and the
+      exact rule used is printed underneath, because the weighting rule is your school's and not a national standard.
+    </p>
+
+    <div class="mt-8 grid items-start gap-5 lg:grid-cols-[1.1fr_0.9fr]" data-wgpa-app>
+      <div class="card p-5 sm:p-7" data-reveal>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="text-sm font-semibold">Your courses</p>
+          <div class="flex items-center gap-2 text-xs text-muted">
+            <label class="flex items-center gap-1.5">
+              Honors bonus
+              <input class="field h-9 w-16 px-2 py-1 text-sm" data-bonus-honors type="number" step="0.1" min="0" max="2" value="0.5" aria-label="Honors bonus" />
+            </label>
+            <label class="flex items-center gap-1.5">
+              AP/IB bonus
+              <input class="field h-9 w-16 px-2 py-1 text-sm" data-bonus-ap type="number" step="0.1" min="0" max="2" value="1" aria-label="AP and IB bonus" />
+            </label>
+          </div>
+        </div>
+
+        <div class="mt-4 hidden grid-cols-[1fr_5rem_6rem_7rem] gap-2 px-3 text-[11px] font-semibold uppercase tracking-wide text-muted sm:grid">
+          <span>Course</span>
+          <span>Credits</span>
+          <span>Grade</span>
+          <span>Level</span>
+        </div>
+
+        <div class="mt-2 space-y-2" data-rows></div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <button type="button" class="btn btn-ghost h-10 min-h-10 px-4 text-sm" data-add>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            Add course
+          </button>
+          <button type="button" class="rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink" data-clear>
+            Clear all
+          </button>
+        </div>
+      </div>
+
+      <div class="grid gap-4" data-reveal data-reveal-delay="0.08">
+        <div class="card p-5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">Weighted GPA</p>
+          <div class="mt-2 flex items-end gap-1.5">
+            <span class="num text-[2.6rem] font-semibold leading-none text-brand" data-out-weighted aria-live="polite">—</span>
+            <span class="pb-1 text-sm text-muted" data-out-max>/ 5.00</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-muted">
+            Grade points plus the level bonus, weighted by credit hours.
+          </p>
+        </div>
+
+        <div class="card p-5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">Unweighted GPA</p>
+          <div class="mt-2 flex items-end gap-1.5">
+            <span class="num text-[2.6rem] font-semibold leading-none text-ink" data-out-unweighted aria-live="polite">—</span>
+            <span class="pb-1 text-sm text-muted">/ 4.00</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-muted">
+            The same grades with no bonus: the number most applications compare.
+          </p>
+        </div>
+
+        <div class="card p-5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">The difference</p>
+          <p class="mt-2 text-sm leading-relaxed text-ink-soft" data-out-diff>
+            Add a course to see the two numbers.
+          </p>
+          <p class="mt-3 text-xs text-muted">
+            <span data-out-credits>0</span> credit hours counted · <span data-out-count>0</span> graded courses
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-14 max-w-3xl" id="method">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">How this is calculated</h2>
+
+      <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">Two formulas, one table of grades</p>
+          <ol class="mt-3 list-decimal space-y-2 pl-5">
+            <li>Each letter grade becomes grade points on a 4.0 scale: A = 4.0, A− = 3.7, B+ = 3.3, and so on.</li>
+            <li>
+              <span class="font-medium text-ink">Unweighted</span> = sum of grade points ÷ number of graded courses.
+            </li>
+            <li>
+              <span class="font-medium text-ink">Weighted</span> = sum of (grade points + level bonus) × credit hours ÷ total
+              credit hours.
+            </li>
+          </ol>
+          <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+            weighted = Σ (points + bonus) × credits / Σ credits<br />
+            unweighted = Σ points / count
+          </p>
+          <p class="mt-3">
+            Defaults: honors +0.5, AP and IB +1.0, and the weighted result is capped at 5.00. Change either bonus at the
+            top of the calculator to match your school's rule; the formula stays the same.
+          </p>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="border-b border-line px-5 py-4">
+            <p class="text-sm font-semibold text-ink">The grade points it uses</p>
+            <p class="mt-1 text-xs text-muted">4.0 scale, before any level bonus.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-paper/70 text-[11px] uppercase tracking-wide text-muted">
+                <tr>
+                  <th scope="col" class="px-5 py-2.5 font-semibold">Letter</th>
+                  <th scope="col" class="px-3 py-2.5 font-semibold">Points</th>
+                  <th scope="col" class="px-3 py-2.5 font-semibold">Honors</th>
+                  <th scope="col" class="px-5 py-2.5 font-semibold">AP / IB</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                {
+                  LETTERS.map((letter) => (
+                    <tr>
+                      <td class="px-5 py-2 font-semibold text-ink">{letter}</td>
+                      <td class="px-3 py-2 text-ink-soft">{LETTER_SCALES["4.0"].points[letter].toFixed(1)}</td>
+                      <td class="px-3 py-2 text-ink-soft">{(LETTER_SCALES["4.0"].points[letter] + 0.5).toFixed(1)}</td>
+                      <td class="px-5 py-2 text-ink-soft">{(LETTER_SCALES["4.0"].points[letter] + 1).toFixed(1)}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">Where these rules come from</p>
+          <p class="mt-3">
+            Nowhere national. US high schools set their own weighting rules, and there is no body that publishes a
+            standard. The bonuses here are the most common pattern, chosen so the page can show its work; they are not a
+            claim about your school. Your transcript and your counselor's school profile carry the rule that counts, and
+            this page prints the one it applied so you can check it against them.
+          </p>
+          <p class="mt-3 text-sm">
+            Percent midpoints for the letters, used by the converter on this site, are in the same table as the grade
+            points: {LETTERS.map((l) => `${l} ${ANCHORS[l]}%`).join(", ")}.
+          </p>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">What this page does not do</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>It does not know your school's rule; it applies the one printed above.</li>
+            <li>It does not decide which courses count as honors or AP for your school.</li>
+            <li>It does not estimate admission chances.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="Weighted GPA questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/gpa-calculator/" class="btn btn-ghost">GPA calculator</a>
+        <a href="/grade-converter/" class="btn btn-ghost">Convert a grading scale</a>
+        <a href="/compare/" class="btn btn-ghost">Your GPA next to all eight</a>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    import { LETTERS, LETTER_SCALES, computeGpa, type Letter } from "../lib/grades";
+    import { tweenNumber, store, load } from "../lib/anim";
+
+    interface RowState {
+      name: string;
+      credits: string;
+      grade: string;
+      level: "regular" | "honors" | "ap";
+    }
+
+    const KEY = "testivy.wgpa.v1";
+    const app = document.querySelector<HTMLElement>("[data-wgpa-app]");
+
+    if (app) {
+      const rowsEl = app.querySelector<HTMLElement>("[data-rows]")!;
+      const addButton = app.querySelector<HTMLButtonElement>("[data-add]")!;
+      const clearButton = app.querySelector<HTMLButtonElement>("[data-clear]")!;
+      const honorsBonus = app.querySelector<HTMLInputElement>("[data-bonus-honors]")!;
+      const apBonus = app.querySelector<HTMLInputElement>("[data-bonus-ap]")!;
+      const outWeighted = app.querySelector<HTMLElement>("[data-out-weighted]")!;
+      const outUnweighted = app.querySelector<HTMLElement>("[data-out-unweighted]")!;
+      const outDiff = app.querySelector<HTMLElement>("[data-out-diff]")!;
+      const outCredits = app.querySelector<HTMLElement>("[data-out-credits]")!;
+      const outCount = app.querySelector<HTMLElement>("[data-out-count]")!;
+
+      const options = LETTERS.map((letter) => `<option value="${letter}">${letter}</option>`).join("");
+
+      function makeRow(state: RowState): HTMLElement {
+        const row = document.createElement("div");
+        row.className = "relative rounded-2xl border border-line bg-white p-2.5 pr-2.5 sm:p-3";
+        row.dataset.row = "";
+        row.innerHTML = `
+          <button type="button" data-remove
+            class="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full text-muted transition-colors hover:bg-black/5 hover:text-ink"
+            aria-label="Remove course">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="grid grid-cols-2 gap-2 pr-7 sm:grid-cols-[1fr_5rem_6rem_7rem] sm:pr-8">
+            <input class="field col-span-2 sm:col-span-1" data-name placeholder="Course name (optional)"
+              aria-label="Course name" value="${state.name.replace(/"/g, "&quot;")}" />
+            <input class="field" data-credits type="number" inputmode="decimal" min="0" step="0.5"
+              placeholder="Credits" aria-label="Credit hours" value="${state.credits}" />
+            <select class="field" data-grade aria-label="Course grade">
+              <option value=""${state.grade ? "" : " selected"}>Grade</option>${options}
+            </select>
+            <select class="field" data-level aria-label="Course level">
+              <option value="regular"${state.level === "regular" ? " selected" : ""}>Regular</option>
+              <option value="honors"${state.level === "honors" ? " selected" : ""}>Honors</option>
+              <option value="ap"${state.level === "ap" ? " selected" : ""}>AP / IB</option>
+            </select>
+          </div>`;
+
+        row.querySelector<HTMLSelectElement>("[data-grade]")!.value = state.grade;
+        row.querySelector<HTMLSelectElement>("[data-level]")!.value = state.level;
+
+        row.querySelector<HTMLButtonElement>("[data-remove]")!.addEventListener("click", () => {
+          if (rowsEl.children.length <= 1) {
+            row.querySelectorAll<HTMLInputElement>("input").forEach((input) => (input.value = ""));
+            row.querySelectorAll<HTMLSelectElement>("select").forEach((select) => (select.value = ""));
+            render();
+            return;
+          }
+          row.remove();
+          render();
+        });
+
+        row.addEventListener("input", render);
+        row.addEventListener("change", render);
+        return row;
+      }
+
+      function readRows(): RowState[] {
+        return [...rowsEl.querySelectorAll<HTMLElement>("[data-row]")].map((row) => ({
+          name: row.querySelector<HTMLInputElement>("[data-name]")?.value ?? "",
+          credits: row.querySelector<HTMLInputElement>("[data-credits]")?.value ?? "",
+          grade: row.querySelector<HTMLSelectElement>("[data-grade]")?.value ?? "",
+          level: (row.querySelector<HTMLSelectElement>("[data-level]")?.value ?? "regular") as RowState["level"],
+        }));
+      }
+
+      function bonusFor(level: RowState["level"]): number {
+        const honors = Number(honorsBonus.value) || 0;
+        const ap = Number(apBonus.value) || 0;
+        if (level === "honors") return honors;
+        if (level === "ap") return ap;
+        return 0;
+      }
+
+      function render() {
+        const rows = readRows();
+        const base = rows.map((row) => ({
+          credits: Number(row.credits) || 0,
+          points: row.grade ? LETTER_SCALES["4.0"].points[row.grade as Letter] : null,
+        }));
+        const weightedPoints = rows.map((row, index) => {
+          const points = base[index].points;
+          if (points === null) return { credits: base[index].credits, points: null };
+          return { credits: base[index].credits, points: Math.min(5, points + bonusFor(row.level)) };
+        });
+
+        const weighted = computeGpa(weightedPoints, true);
+        const unweighted = computeGpa(base, false);
+
+        if (!Number.isFinite(weighted.value) || !Number.isFinite(unweighted.value)) {
+          outWeighted.textContent = "—";
+          outUnweighted.textContent = "—";
+          outDiff.textContent = "Add a grade and a credit value to see the two numbers.";
+          outCredits.textContent = "0";
+          outCount.textContent = "0";
+          store(KEY, { rows, honors: honorsBonus.value, ap: apBonus.value });
+          return;
+        }
+
+        tweenNumber(outWeighted, weighted.value, 2);
+        tweenNumber(outUnweighted, unweighted.value, 2);
+        const gap = weighted.value - unweighted.value;
+        outDiff.textContent = `Weighting adds ${gap.toFixed(2)} to your unweighted GPA with these courses, using honors +${(Number(honorsBonus.value) || 0).toFixed(1)} and AP/IB +${(Number(apBonus.value) || 0).toFixed(1)}.`;
+        outCredits.textContent = String(weighted.credits);
+        outCount.textContent = String(unweighted.count);
+
+        store(KEY, { rows, honors: honorsBonus.value, ap: apBonus.value });
+      }
+
+      addButton.addEventListener("click", () => {
+        rowsEl.appendChild(makeRow({ name: "", credits: "", grade: "", level: "regular" }));
+      });
+
+      clearButton.addEventListener("click", () => {
+        rowsEl.innerHTML = "";
+        rowsEl.appendChild(makeRow({ name: "", credits: "1", grade: "", level: "regular" }));
+        render();
+      });
+
+      honorsBonus.addEventListener("input", render);
+      apBonus.addEventListener("input", render);
+
+      const saved = load<{ rows: RowState[]; honors: string; ap: string }>(KEY);
+      if (saved && Array.isArray(saved.rows) && saved.rows.length) {
+        honorsBonus.value = saved.honors || "0.5";
+        apBonus.value = saved.ap || "1";
+        saved.rows.forEach((state) => rowsEl.appendChild(makeRow(state)));
+      } else {
+        [
+          { name: "AP Biology", credits: "4", grade: "A-", level: "ap" as const },
+          { name: "English", credits: "3", grade: "B+", level: "honors" as const },
+          { name: "Algebra II", credits: "3", grade: "A", level: "regular" as const },
+        ].forEach((state) => rowsEl.appendChild(makeRow(state)));
+      }
+
+      render();
+    }
+  </script>
+</Base>
