@@ -1,0 +1,299 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { LETTERS, LETTER_SCALES, ANCHORS } from "../lib/grades";
+
+const title = "School grading scales, converted to the scale colleges read | testivy";
+const description =
+  "US high schools report grades in different ways: letters with a 4.0 GPA, a 100-point average, a 4.3 scale, or a weighted 5.0 for honors and AP. See what your school's grade looks like on the others, and what colleges actually recalculate.";
+
+const faq = [
+  {
+    q: "Do colleges use the GPA my high school prints?",
+    a: "Sometimes, but many do not. A large number of US colleges recalculate GPA from your transcript using their own formula, often unweighted and often counting only core academic courses. That is why two students with the same printed GPA can be read differently, and why the printed number is not the only one that matters.",
+  },
+  {
+    q: "What is a weighted GPA on a 5.0 scale?",
+    a: "It is a school's own way of giving extra credit for harder courses, usually by adding a point for honors or AP classes. Because each district sets its own rule, a 5.0 scale is not comparable between schools: one school's 4.6 can be another school's 4.1. Colleges that recalculate usually strip the weighting out first.",
+  },
+  {
+    q: "My school reports a 100-point average. How does that convert?",
+    a: "There is no official national conversion, so any number is an estimate. The converter on this page maps your average through the letter-grade midpoints in the table below, which is a transparent and repeatable method, and labels the result an estimate.",
+  },
+  {
+    q: "Where do colleges see my grades?",
+    a: "Through your transcript and, for most US applications, the Common App or the college's own form, which ask for your courses and the grades you earned in them, year by year. Your counselor's school report includes the school's grading scale so admissions officers can read your transcript in context.",
+  },
+];
+
+const anchorRows = LETTERS.map((letter) => ({
+  letter,
+  pct: ANCHORS[letter],
+  s40: LETTER_SCALES["4.0"].points[letter].toFixed(1),
+  s43: LETTER_SCALES["4.3"].points[letter].toFixed(1),
+  s50: LETTER_SCALES["5.0"].points[letter].toFixed(1),
+}));
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "School grading scale converter",
+    url: "https://testivy.com/school-grading-scale/",
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Any",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.name ?? item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">School grading scale</span>
+    </nav>
+
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      Your school's grading scale, in the form colleges read
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      High schools report grades in at least four different ways. Enter a grade on the scale your school uses and see
+      what it looks like on the others, with the method printed underneath.
+    </p>
+
+    <div class="mt-8 grid items-start gap-5 lg:grid-cols-[0.9fr_1.1fr]" data-scale-app>
+      <div class="card p-5 sm:p-7" data-reveal>
+        <label class="block">
+          <span class="text-sm font-semibold">A grade from your transcript</span>
+          <input class="field mt-2 text-lg" data-value type="number" inputmode="decimal" step="0.01" min="0" value="92" />
+        </label>
+
+        <p class="mt-5 text-sm font-semibold">How your school reports it</p>
+        <div class="seg mt-2 flex-wrap" data-from-scale role="group" aria-label="Your school's grading scale">
+          <button type="button" class="seg-btn" data-value="100" aria-pressed="true">100-point</button>
+          <button type="button" class="seg-btn" data-value="4.0" aria-pressed="false">4.0</button>
+          <button type="button" class="seg-btn" data-value="4.3" aria-pressed="false">4.3</button>
+          <button type="button" class="seg-btn" data-value="5.0" aria-pressed="false">5.0 weighted</button>
+        </div>
+        <p class="mt-4 text-xs leading-relaxed text-muted" data-range-hint>
+          On a 100-point scale the grade runs from 0 to 100.
+        </p>
+
+        <div class="mt-6 rounded-2xl bg-paper p-4">
+          <p class="text-sm font-semibold text-ink">Equivalent letter</p>
+          <div class="mt-1 flex items-end gap-2">
+            <span class="num text-4xl font-semibold" data-letter aria-live="polite">A-</span>
+            <span class="pb-1.5 text-xs text-muted">estimate</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-muted">
+            From the midpoint table below. Your school's cutoffs may sit at different numbers.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2" data-reveal data-reveal-delay="0.08">
+        {
+          [
+            { id: "4.0", label: "Unweighted 4.0", note: "the scale most colleges recalculate on", tone: "text-brand" },
+            { id: "4.3", label: "4.3 scale", note: "A+ counts above an A", tone: "text-violet-600" },
+            { id: "5.0", label: "Weighted 5.0", note: "school-specific, not comparable", tone: "text-mint" },
+            { id: "100", label: "100-point", note: "average mark", tone: "text-amber" },
+          ].map((card) => (
+            <div class="card p-5" data-card={card.id}>
+              <p class="text-xs font-semibold uppercase tracking-wide text-muted">{card.label}</p>
+              <p class:list={["num mt-3 text-[2.6rem] font-semibold", card.tone]} data-card-value={card.id}>
+                —
+              </p>
+              <p class="mt-1 text-xs text-muted">{card.note}</p>
+            </div>
+          ))
+        }
+        <p class="text-xs leading-relaxed text-muted sm:col-span-2">
+          Every number comes from the same percentage, so converting back to your own scale returns your grade.
+        </p>
+      </div>
+    </div>
+
+    <section class="mt-14 max-w-3xl" id="method">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
+        Where these numbers come from
+      </h2>
+
+      <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">One shared percentage, two steps</p>
+          <ol class="mt-3 list-decimal space-y-2 pl-5">
+            <li>Your grade becomes an estimated percentage by interpolating between the letter midpoints below.</li>
+            <li>That percentage becomes the target scale the same way, in reverse.</li>
+          </ol>
+          <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+            value → percentage → value on the other scale
+          </p>
+          <p class="mt-3">
+            This is an estimate, not an official conversion. No national body publishes a table that turns a US high
+            school's 100-point average into a 4.0 GPA, because schools set their own cutoffs. What this page can do is
+            apply one stated method consistently and show its work.
+          </p>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="border-b border-line px-5 py-4">
+            <p class="text-sm font-semibold text-ink">The anchor table</p>
+            <p class="mt-1 text-xs text-muted">The percentage midpoint each letter maps to, and its grade points per scale.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-paper/70 text-[11px] uppercase tracking-wide text-muted">
+                <tr>
+                  <th scope="col" class="px-5 py-2.5 font-semibold">Letter</th>
+                  <th scope="col" class="px-3 py-2.5 font-semibold">Midpoint %</th>
+                  <th scope="col" class="px-3 py-2.5 font-semibold">4.0</th>
+                  <th scope="col" class="px-3 py-2.5 font-semibold">4.3</th>
+                  <th scope="col" class="px-5 py-2.5 font-semibold">5.0</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                {anchorRows.map((row) => (
+                  <tr>
+                    <td class="px-5 py-2 font-semibold text-ink">{row.letter}</td>
+                    <td class="px-3 py-2 text-ink-soft">{row.pct}</td>
+                    <td class="px-3 py-2 text-ink-soft">{row.s40}</td>
+                    <td class="px-3 py-2 text-ink-soft">{row.s43}</td>
+                    <td class="px-5 py-2 text-ink-soft">{row.s50}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">What colleges actually do with it</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>
+              Most US applications ask for your courses and grades year by year, and your counselor sends a school
+              report that includes the grading scale. Admissions officers read your transcript in that context.
+            </li>
+            <li>
+              Many colleges then recalculate a GPA of their own, often unweighted and often only from core academic
+              courses. A weighted 5.0 number is usually not the number they compare.
+            </li>
+            <li>
+              Because weighting rules are local, comparing a weighted GPA across schools tells you very little. Compare
+              unweighted grades and course rigor instead.
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl border border-amber/25 bg-amber/[0.06] p-5">
+          <p class="text-sm font-semibold text-ink">What this page does not do</p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
+            <li>It does not know your school's grade cutoffs, so it cannot reproduce your school's own GPA.</li>
+            <li>It does not add honors or AP weighting for you; that rule belongs to your school.</li>
+            <li>It says nothing about admission chances, and no page on this site will.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="Grading scale questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/grade-converter/" class="btn btn-ghost">Convert between grade scales</a>
+        <a href="/gpa-calculator/" class="btn btn-ghost">Calculate my GPA</a>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    import { convert, SCALE_META, toPercent, fromPercent, ANCHORS, LETTERS, type ScaleId } from "../lib/grades";
+    import { tweenNumber, segmented, store, load } from "../lib/anim";
+
+    type State = { value: string; from: ScaleId };
+    const KEY = "testivy.schoolscale.v1";
+    const app = document.querySelector<HTMLElement>("[data-scale-app]");
+
+    if (app) {
+      const valueEl = app.querySelector<HTMLInputElement>("[data-value]")!;
+      const scaleRoot = app.querySelector<HTMLElement>("[data-from-scale]")!;
+      const letterEl = app.querySelector<HTMLElement>("[data-letter]")!;
+      const hintEl = app.querySelector<HTMLElement>("[data-range-hint]")!;
+      const cards = ["4.0", "4.3", "5.0", "100"] as ScaleId[];
+
+      let from: ScaleId = "100";
+
+      const setScaleVisual = segmented(scaleRoot, (value) => {
+        from = value as ScaleId;
+        const max = SCALE_META[from].max;
+        if (Number(valueEl.value) > max) valueEl.value = String(max);
+        render();
+      });
+
+      function nearestLetter(pct: number): string {
+        let best = LETTERS[0];
+        let gap = Infinity;
+        for (const letter of LETTERS) {
+          const d = Math.abs(ANCHORS[letter] - pct);
+          if (d < gap) {
+            gap = d;
+            best = letter;
+          }
+        }
+        return best;
+      }
+
+      function render() {
+        const raw = Number(valueEl.value);
+        const max = SCALE_META[from].max;
+        const clamped = Number.isFinite(raw) ? Math.min(Math.max(raw, 0), max) : Number.NaN;
+        hintEl.textContent = `On a ${SCALE_META[from].short} scale the grade runs from 0 to ${max}.`;
+
+        if (!Number.isFinite(clamped)) {
+          letterEl.textContent = "—";
+          cards.forEach((id) => {
+            const el = app!.querySelector<HTMLElement>(`[data-card-value="${id}"]`);
+            if (el) el.textContent = "—";
+          });
+          return;
+        }
+
+        const pct = toPercent(clamped, from);
+        letterEl.textContent = nearestLetter(pct);
+
+        cards.forEach((id) => {
+          const el = app!.querySelector<HTMLElement>(`[data-card-value="${id}"]`);
+          if (!el) return;
+          tweenNumber(el, convert(clamped, from, id), id === "100" ? 1 : 2);
+        });
+
+        const state: State = { value: valueEl.value, from };
+        store(KEY, state);
+      }
+
+      valueEl.addEventListener("input", render);
+      valueEl.addEventListener("change", render);
+
+      const saved = load<State>(KEY);
+      if (saved) {
+        from = (["4.0", "4.3", "5.0", "100"] as ScaleId[]).includes(saved.from) ? saved.from : "100";
+        setScaleVisual(from);
+        if (saved.value) valueEl.value = saved.value;
+      }
+      render();
+    }
+  </script>
+</Base>
