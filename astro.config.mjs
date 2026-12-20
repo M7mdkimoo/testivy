@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://testivy.pages.dev",
+  site: "https://testivy.muhammedswilam.workers.dev",
   output: "static",
   integrations: [sitemap()],
   compressHTML: true,
