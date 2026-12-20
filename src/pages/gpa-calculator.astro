@@ -1,0 +1,442 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { LETTERS, LETTER_SCALES, ANCHORS } from "../lib/grades";
+
+const title = "GPA calculator — weighted and unweighted, 4.0 / 4.3 / 5.0 / 100-point | testivy";
+const description =
+  "Free GPA calculator with weighted and unweighted modes and a grade scale selector: 4.0, 4.3, 5.0 or 100-point. Enter credit hours and letter grades, see the formula it used. No sign-up.";
+
+const gradeRows = LETTERS.map((letter) => ({
+  letter,
+  s40: LETTER_SCALES["4.0"].points[letter].toFixed(1),
+  s43: LETTER_SCALES["4.3"].points[letter].toFixed(1),
+  s50: LETTER_SCALES["5.0"].points[letter].toFixed(1),
+  pct: ANCHORS[letter],
+}));
+
+const faq = [
+  {
+    q: "How is a weighted GPA calculated?",
+    a: "Each course grade is turned into grade points (A = 4.0 on a 4.0 scale, B = 3.0, and so on), multiplied by the course's credit hours, and the total is divided by the total credit hours. A 4-credit A and a 2-credit C therefore do not average out evenly: the A counts twice as much.",
+  },
+  {
+    q: "How is an unweighted GPA calculated?",
+    a: "Every graded course counts the same. Add the grade points and divide by the number of courses, ignoring credit hours entirely.",
+  },
+  {
+    q: "Is A+ worth more than A?",
+    a: "On a 4.0 scale, no: both are 4.0. On a 4.3 scale, A+ is 4.3. On a 5.0 scale, A and A+ are both 5.0. Pick the scale your transcript uses; that is the one your school will check against.",
+  },
+  {
+    q: "Do pass/fail or withdrawn courses count?",
+    a: "They carry no grade points, so leave them out. If your school awards points for a pass, add the course with the grade your registrar assigns to it.",
+  },
+  {
+    q: "How many decimal places should I report?",
+    a: "Most schools report two decimals (3.72) and truncate rather than round. The calculator shows two decimals for letter scales and one for a 100-point average; check your registrar's rule before you write the number on a form.",
+  },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "GPA calculator",
+    url: "https://testivy.pages.dev/gpa-calculator/",
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Any",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "testivy", item: "https://testivy.pages.dev/" },
+      { "@type": "ListItem", position: 2, name: "GPA calculator", item: "https://testivy.pages.dev/gpa-calculator/" },
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">GPA calculator</span>
+    </nav>
+
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      GPA calculator
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      Enter your courses, credit hours and grades. Choose weighted or unweighted, and pick the scale your school uses.
+      The result updates as you type, and the formula is written out below.
+    </p>
+
+    <div class="mt-8 grid items-start gap-5 lg:grid-cols-[1.15fr_0.85fr]" data-gpa-app>
+      <!-- Calculator -->
+      <div class="card p-4 sm:p-6" data-reveal>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="seg" data-mode role="group" aria-label="Weighting">
+            <button type="button" class="seg-btn" data-value="weighted" aria-pressed="true">Weighted</button>
+            <button type="button" class="seg-btn" data-value="unweighted" aria-pressed="false">Unweighted</button>
+          </div>
+          <div class="seg" data-scale role="group" aria-label="Grade scale">
+            <button type="button" class="seg-btn" data-value="4.0" aria-pressed="true">4.0</button>
+            <button type="button" class="seg-btn" data-value="4.3" aria-pressed="false">4.3</button>
+            <button type="button" class="seg-btn" data-value="5.0" aria-pressed="false">5.0</button>
+            <button type="button" class="seg-btn" data-value="100" aria-pressed="false">100</button>
+          </div>
+        </div>
+
+        <p class="mt-3 text-xs text-muted" data-mode-hint>
+          Weighted multiplies each grade by the course credit hours.
+        </p>
+
+        <div class="mt-4 hidden grid-cols-[1fr_6rem_7rem] gap-2 px-3 text-[11px] font-semibold uppercase tracking-wide text-muted sm:grid">
+          <span>Course</span>
+          <span>Credits</span>
+          <span>Grade</span>
+        </div>
+
+        <div class="mt-2 space-y-2" data-rows></div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <button type="button" class="btn btn-ghost h-10 min-h-10 px-4 text-sm" data-add>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            Add course
+          </button>
+          <button type="button" class="rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink" data-clear>
+            Clear all
+          </button>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="result-card p-6 sm:p-7 lg:sticky lg:top-24" data-reveal data-reveal-delay="0.08">
+        <div class="flex items-center justify-between text-xs font-medium text-white/60">
+          <span data-out-title>Weighted GPA</span>
+          <span class="rounded-full border border-white/15 px-2.5 py-1" data-out-scale>4.00 scale</span>
+        </div>
+
+        <div class="mt-4 flex items-end gap-2">
+          <span class="num text-[4.25rem] font-semibold" data-out-value aria-live="polite">--</span>
+          <span class="pb-2.5 text-sm text-white/50" data-out-max>/ 4.00</span>
+        </div>
+
+        <div class="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+          <div class="h-full w-0 rounded-full bg-gradient-to-r from-indigo-400 via-violet-400 to-emerald-300 transition-[width] duration-500" data-bar></div>
+        </div>
+
+        <p class="mt-4 min-h-10 text-sm leading-relaxed text-white/65" data-out-note>
+          Add a course and a grade to see your GPA.
+        </p>
+
+        <dl class="mt-5 grid grid-cols-2 gap-3 border-t border-white/10 pt-5 text-sm">
+          <div>
+            <dt class="text-[11px] uppercase tracking-wide text-white/45">Courses counted</dt>
+            <dd class="mt-1 font-display text-lg font-semibold" data-out-count>0</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] uppercase tracking-wide text-white/45">Total credits</dt>
+            <dd class="mt-1 font-display text-lg font-semibold" data-out-credits>0</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Formula -->
+    <section class="mt-14 max-w-3xl" id="method">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">How this is calculated</h2>
+
+      <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">Weighted GPA</p>
+          <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+            GPA = Σ (grade points × credit hours) ÷ Σ credit hours
+          </p>
+          <p class="mt-3">
+            Example: an A (4.0) in a 4-credit course, a B+ (3.3) in a 3-credit course and an A− (3.7) in a 2-credit
+            course gives (4.0×4 + 3.3×3 + 3.7×2) ÷ (4+3+2) = 33.3 ÷ 9 = <strong class="text-ink">3.70</strong>.
+          </p>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">Unweighted GPA</p>
+          <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+            GPA = Σ grade points ÷ number of graded courses
+          </p>
+          <p class="mt-3">
+            The same three grades unweighted give (4.0 + 3.3 + 3.7) ÷ 3 = <strong class="text-ink">3.67</strong>, because
+            credit hours are ignored.
+          </p>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">100-point scale</p>
+          <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+            Average = Σ (score × credit hours) ÷ Σ credit hours
+          </p>
+          <p class="mt-3">
+            On the 100-point scale you enter the score itself, so the result is your weighted average mark. Two decimals
+            are shown for GPA scales, one for an average out of 100.
+          </p>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="border-b border-line px-5 py-4">
+            <p class="text-sm font-semibold text-ink">The grade table used above</p>
+            <p class="mt-1 text-xs text-muted">Grade points per scale, and the percentage midpoint each letter maps to.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-paper/70 text-[11px] uppercase tracking-wide text-muted">
+                <tr>
+                  <th scope="col" class="px-5 py-2.5 font-semibold">Letter</th>
+                  <th scope="col" class="px-3 py-2.5 font-semibold">4.0</th>
+                  <th scope="col" class="px-3 py-2.5 font-semibold">4.3</th>
+                  <th scope="col" class="px-3 py-2.5 font-semibold">5.0</th>
+                  <th scope="col" class="px-5 py-2.5 font-semibold">Midpoint %</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                {gradeRows.map((row) => (
+                  <tr>
+                    <td class="px-5 py-2 font-semibold text-ink">{row.letter}</td>
+                    <td class="px-3 py-2 text-ink-soft">{row.s40}</td>
+                    <td class="px-3 py-2 text-ink-soft">{row.s43}</td>
+                    <td class="px-3 py-2 text-ink-soft">{row.s50}</td>
+                    <td class="px-5 py-2 text-ink-soft">{row.pct}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-amber/25 bg-amber/[0.06] p-5">
+          <p class="text-sm font-semibold text-ink">What this calculator does not do</p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
+            <li>It does not apply your school's rounding or truncation rule, or its policy on retakes and replaced grades.</li>
+            <li>It does not add extra weight for honours, AP, IB or dual-enrolment courses unless you enter the weighted grade points yourself.</li>
+            <li>It is not an official transcript. If a form asks for your GPA, use the number your registrar prints.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="GPA questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/final-grade-calculator/" class="btn btn-ghost">What do I need on the final?</a>
+        <a href="/grade-converter/" class="btn btn-ghost">Convert a grade between scales</a>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    import {
+      LETTERS,
+      LETTER_SCALES,
+      SCALE_META,
+      computeGpa,
+      type Letter,
+      type ScaleId,
+    } from "../lib/grades";
+    import { tweenNumber, segmented, store, load } from "../lib/anim";
+
+    type RowState = { name: string; credits: string; grade: string; score: string };
+    type State = { mode: "weighted" | "unweighted"; scale: ScaleId; rows: RowState[] };
+
+    const KEY = "testivy.gpa.v1";
+    const app = document.querySelector<HTMLElement>("[data-gpa-app]");
+
+    if (app) {
+      const modeRoot = app.querySelector<HTMLElement>("[data-mode]")!;
+      const scaleRoot = app.querySelector<HTMLElement>("[data-scale]")!;
+      const rowsEl = app.querySelector<HTMLElement>("[data-rows]")!;
+      const modeHint = app.querySelector<HTMLElement>("[data-mode-hint]")!;
+      const outValue = app.querySelector<HTMLElement>("[data-out-value]")!;
+      const outMax = app.querySelector<HTMLElement>("[data-out-max]")!;
+      const outScale = app.querySelector<HTMLElement>("[data-out-scale]")!;
+      const outTitle = app.querySelector<HTMLElement>("[data-out-title]")!;
+      const outNote = app.querySelector<HTMLElement>("[data-out-note]")!;
+      const outCount = app.querySelector<HTMLElement>("[data-out-count]")!;
+      const outCredits = app.querySelector<HTMLElement>("[data-out-credits]")!;
+      const bar = app.querySelector<HTMLElement>("[data-bar]")!;
+
+      let mode: "weighted" | "unweighted" = "weighted";
+      let scale: ScaleId = "4.0";
+
+      const setModeVisual = segmented(modeRoot, (value) => {
+        mode = value as "weighted" | "unweighted";
+        render();
+      });
+
+      const setScaleVisual = segmented(scaleRoot, (value) => {
+        scale = value as ScaleId;
+        rebuildGradeControls();
+        render();
+      });
+
+      function gradeControl(letter: string, score: string): string {
+        if (SCALE_META[scale].numeric) {
+          return `<input class="field" type="number" inputmode="decimal" min="0" max="100" step="0.1"
+            placeholder="Score %" data-score value="${score}" aria-label="Course score out of 100" />`;
+        }
+        const options = LETTERS.map(
+          (l) => `<option value="${l}"${l === letter ? " selected" : ""}>${l}</option>`,
+        ).join("");
+        return `<select class="field" data-grade aria-label="Course grade">
+          <option value=""${letter ? "" : " selected"}>Grade</option>${options}</select>`;
+      }
+
+      function makeRow(state: RowState): HTMLElement {
+        const row = document.createElement("div");
+        row.className = "relative rounded-2xl border border-line bg-white p-2.5 pr-2.5 sm:p-3";
+        row.dataset.row = "";
+        row.innerHTML = `
+          <button type="button" data-remove
+            class="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full text-muted transition-colors hover:bg-black/5 hover:text-ink"
+            aria-label="Remove course">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="grid grid-cols-2 gap-2 pr-7 sm:grid-cols-[1fr_6rem_7rem] sm:pr-8">
+            <input class="field col-span-2 sm:col-span-1" data-name placeholder="Course name (optional)"
+              aria-label="Course name" value="${state.name.replace(/"/g, "&quot;")}" />
+            <input class="field" data-credits type="number" inputmode="decimal" min="0" step="0.5"
+              placeholder="Credits" aria-label="Credit hours" value="${state.credits}" />
+            <div data-grade-slot>${gradeControl(state.grade, state.score)}</div>
+          </div>`;
+
+        row.querySelector<HTMLButtonElement>("[data-remove]")!.addEventListener("click", () => {
+          if (rowsEl.children.length <= 1) {
+            row.querySelectorAll<HTMLInputElement>("input").forEach((input) => (input.value = ""));
+            row.querySelectorAll<HTMLSelectElement>("select").forEach((select) => (select.value = ""));
+            render();
+            return;
+          }
+          row.remove();
+          render();
+        });
+
+        row.addEventListener("input", render);
+        row.addEventListener("change", render);
+        return row;
+      }
+
+      function rebuildGradeControls() {
+        const states = readRows();
+        rowsEl.innerHTML = "";
+        states.forEach((state) => rowsEl.appendChild(makeRow(state)));
+      }
+
+      function readRows(): RowState[] {
+        return [...rowsEl.querySelectorAll<HTMLElement>("[data-row]")].map((row) => ({
+          name: row.querySelector<HTMLInputElement>("[data-name]")?.value ?? "",
+          credits: row.querySelector<HTMLInputElement>("[data-credits]")?.value ?? "",
+          grade: row.querySelector<HTMLSelectElement>("[data-grade]")?.value ?? "",
+          score: row.querySelector<HTMLInputElement>("[data-score]")?.value ?? "",
+        }));
+      }
+
+      function render() {
+        const rows = readRows();
+        const numeric = SCALE_META[scale].numeric;
+
+        const courses = rows.map((row) => {
+          if (numeric) {
+            const score = row.score.trim() === "" ? null : Number(row.score);
+            return {
+              credits: Number(row.credits) || 0,
+              points: score !== null && Number.isFinite(score) ? Math.min(Math.max(score, 0), 100) : null,
+            };
+          }
+          const points = row.grade
+            ? LETTER_SCALES[scale as Exclude<ScaleId, "100">].points[row.grade as Letter]
+            : null;
+          return { credits: Number(row.credits) || 0, points: points ?? null };
+        });
+
+        const result = computeGpa(courses, mode === "weighted");
+        const max = SCALE_META[scale].max;
+        const decimals = numeric ? 1 : 2;
+
+        outTitle.textContent = `${mode === "weighted" ? "Weighted" : "Unweighted"} ${numeric ? "average" : "GPA"}`;
+        outScale.textContent = `${max.toFixed(2)} scale`;
+        outMax.textContent = `/ ${max.toFixed(2)}`;
+        outCount.textContent = String(result.count);
+        outCredits.textContent = mode === "weighted" ? String(result.credits) : "—";
+
+        const valid = Number.isFinite(result.value);
+        tweenNumber(outValue, valid ? result.value : Number.NaN, decimals);
+        bar.style.width = valid ? `${Math.min(100, Math.max(0, (result.value / max) * 100))}%` : "0%";
+
+        modeHint.textContent =
+          mode === "weighted"
+            ? "Weighted multiplies each grade by the course credit hours."
+            : "Unweighted treats every graded course the same, whatever its credits.";
+
+        if (!valid) {
+          outNote.textContent =
+            mode === "weighted" && result.count > 0
+              ? "Add credit hours to at least one course, or switch to unweighted."
+              : "Add a course and a grade to see your GPA.";
+        } else if (mode === "weighted") {
+          outNote.textContent = `${result.count} graded ${result.count === 1 ? "course" : "courses"}, ${result.credits} credit ${result.credits === 1 ? "hour" : "hours"} in total.`;
+        } else {
+          outNote.textContent = `${result.count} graded ${result.count === 1 ? "course" : "courses"}, credit hours ignored.`;
+        }
+
+        const state: State = { mode, scale, rows };
+        store(KEY, state);
+      }
+
+      app.querySelector<HTMLButtonElement>("[data-add]")!.addEventListener("click", () => {
+        rowsEl.appendChild(makeRow({ name: "", credits: "", grade: "", score: "" }));
+        render();
+        const inputs = rowsEl.querySelectorAll<HTMLInputElement>("[data-name]");
+        inputs[inputs.length - 1]?.focus();
+      });
+
+      app.querySelector<HTMLButtonElement>("[data-clear]")!.addEventListener("click", () => {
+        rowsEl.innerHTML = "";
+        for (let i = 0; i < 3; i++) rowsEl.appendChild(makeRow({ name: "", credits: "", grade: "", score: "" }));
+        render();
+      });
+
+      // Restore saved state
+      const saved = load<State>(KEY);
+      if (saved && Array.isArray(saved.rows) && saved.rows.length) {
+        mode = saved.mode === "unweighted" ? "unweighted" : "weighted";
+        scale = (["4.0", "4.3", "5.0", "100"] as ScaleId[]).includes(saved.scale) ? saved.scale : "4.0";
+        setModeVisual(mode);
+        setScaleVisual(scale);
+        rowsEl.innerHTML = "";
+        saved.rows.forEach((row) => rowsEl.appendChild(makeRow(row)));
+        render();
+      } else {
+        for (let i = 0; i < 3; i++) rowsEl.appendChild(makeRow({ name: "", credits: "", grade: "", score: "" }));
+        render();
+      }
+    }
+  </script>
+</Base>

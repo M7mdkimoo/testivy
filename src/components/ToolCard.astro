@@ -1,0 +1,62 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  meta: string;
+  icon: "gpa" | "final" | "convert";
+  accent: string;
+}
+
+const { href, title, description, meta, icon, accent } = Astro.props;
+---
+
+<a
+  href={href}
+  class="card card-hover ring-glow group relative flex flex-col p-6 sm:p-7"
+  data-reveal
+>
+  <div class="flex items-start justify-between gap-4">
+    <span class:list={["grid h-11 w-11 place-items-center rounded-[14px]", accent]}>
+      {
+        icon === "gpa" && (
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 19V9m5 10V5m5 14v-7m5 7V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        )
+      }
+      {
+        icon === "final" && (
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v18M5 10l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        )
+      }
+      {
+        icon === "convert" && (
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 8h13l-3-3m6 11H7l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        )
+      }
+    </span>
+    <span class="rounded-full border border-line px-2.5 py-1 text-[11px] font-medium text-muted">{meta}</span>
+  </div>
+
+  <h3 class="mt-5 font-display text-xl font-semibold tracking-[-0.02em]">{title}</h3>
+  <p class="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-ink-soft">{description}</p>
+
+  <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
+    Open tool
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      class="transition-transform duration-300 group-hover:translate-x-1"
+    >
+      <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </span>
+</a>

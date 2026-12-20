@@ -1,0 +1,57 @@
+---
+import Base from "../layouts/Base.astro";
+
+const title = "Privacy — testivy";
+const description =
+  "What testivy stores: your calculator entries in your own browser, nothing on a server, no account, no tracking cookies today.";
+---
+
+<Base title={title} description={description}>
+  <section class="container-x max-w-3xl pt-10 sm:pt-16">
+    <h1 class="font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>Privacy</h1>
+    <p class="mt-3 text-sm text-muted" data-reveal>Last updated 20 December 2026.</p>
+
+    <div class="mt-8 space-y-6 text-[0.9375rem] leading-relaxed text-ink-soft" data-reveal>
+      <div class="card p-5 sm:p-6">
+        <h2 class="font-display text-lg font-semibold text-ink">What is stored</h2>
+        <p class="mt-2">
+          Your calculator entries (courses, credits, grades, and the scale you picked) are saved in your own browser's
+          local storage so the page can remember them next time. They stay on your device. Nothing is sent to a server,
+          and there is no account to sign into.
+        </p>
+        <p class="mt-2">
+          You can delete this at any time with the “Clear all” button in the GPA calculator, or by clearing site data in
+          your browser settings.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6">
+        <h2 class="font-display text-lg font-semibold text-ink">Cookies and tracking</h2>
+        <p class="mt-2">
+          The site sets no tracking or advertising cookies today and runs no analytics. The fonts are served from this
+          domain rather than from a third party.
+        </p>
+        <p class="mt-2">
+          If advertising is added later, this page will list what it sets before it goes live, and non-essential cookies
+          will be opt-in.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6">
+        <h2 class="font-display text-lg font-semibold text-ink">Hosting</h2>
+        <p class="mt-2">
+          The site is served as static files by Cloudflare Pages. Like any web host, Cloudflare processes the request
+          data needed to deliver a page (such as your IP address) in its server logs.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6">
+        <h2 class="font-display text-lg font-semibold text-ink">Your grades are yours</h2>
+        <p class="mt-2">
+          Nothing you type here is published, shared or sold. The calculators do not need to know who you are, and they
+          are built so they never ask.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

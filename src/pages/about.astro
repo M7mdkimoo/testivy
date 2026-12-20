@@ -1,0 +1,53 @@
+---
+import Base from "../layouts/Base.astro";
+
+const title = "About testivy";
+const description =
+  "testivy is a small set of free grade and exam calculators. What it does, what it will not do, and how the numbers are worked out.";
+---
+
+<Base title={title} description={description}>
+  <section class="container-x max-w-3xl pt-10 sm:pt-16">
+    <h1 class="font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>About</h1>
+
+    <div class="mt-6 space-y-5 text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      <p>
+        testivy is a set of free calculators for the grade questions students actually get stuck on: what my GPA is on
+        the scale my school uses, what I need on the final, and what a grade in one system means in another.
+      </p>
+      <p>
+        The rule here is simple. Every tool shows the formula it used, and every number that is an estimate says so. No
+        tool pretends to know your school's policy, and none of them claim to be an official transcript.
+      </p>
+      <p>
+        There is no account, no email and no paywall. The site will be funded by advertising rather than by selling your
+        data, and the privacy page states exactly what the site stores.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-4 sm:grid-cols-2" data-reveal>
+      <div class="card p-5">
+        <p class="text-sm font-semibold">What it does</p>
+        <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
+          <li>Weighted and unweighted GPA on four scales</li>
+          <li>The score needed on a final exam</li>
+          <li>Estimates when converting between grade systems</li>
+          <li>Remembers your courses in your own browser</li>
+        </ul>
+      </div>
+      <div class="card p-5">
+        <p class="text-sm font-semibold">What it will not do</p>
+        <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm text-ink-soft">
+          <li>Invent an official conversion table that does not exist</li>
+          <li>Guess your school's rounding or retake rules</li>
+          <li>Ask for an account to show you a result</li>
+          <li>Store your grades on a server</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="mt-10 text-sm text-muted" data-reveal>
+      More tools are on the way: IB, IGCSE and A-level helpers, a semester planner, and an Arabic interface.
+    </p>
+  </section>
+</Base>

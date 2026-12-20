@@ -1,0 +1,312 @@
+---
+import Base from "../layouts/Base.astro";
+import ToolCard from "../components/ToolCard.astro";
+import Faq from "../components/Faq.astro";
+
+const title = "testivy — free GPA, final grade and grade conversion calculators";
+const description =
+  "Free grade calculators that show their formula. Work out weighted or unweighted GPA on a 4.0, 4.3, 5.0 or 100-point scale, the score you need on the final, and conversions between grade systems. No sign-up.";
+
+const faq = [
+  {
+    q: "Is testivy free?",
+    a: "Yes. Every calculator is free and there is no account, no email and no paywall. The site is funded by advertising later on, which never changes what a result says.",
+  },
+  {
+    q: "Are the results official?",
+    a: "No. They are calculated from the numbers you enter and the scale you pick. Schools differ on rounding, on how they treat retakes, and on whether they count every course, so your registrar's own calculation is the one that counts.",
+  },
+  {
+    q: "What is the difference between weighted and unweighted GPA?",
+    a: "Unweighted GPA gives every course the same weight. Weighted GPA multiplies each course grade by its credit hours (or by a weighting factor for honours and AP courses), so a five-credit course moves the average more than a two-credit one. The GPA calculator has both modes.",
+  },
+  {
+    q: "Which GPA scale should I choose?",
+    a: "Use the one your school prints on its transcript. Most US schools use 4.0, some use 4.3 with an A+ worth more than an A, and many universities in Egypt, Saudi Arabia and the Gulf use 5.0 or a 100-point average. If you are filling in an application, the form usually names the scale.",
+  },
+  {
+    q: "Does the site keep my grades?",
+    a: "Your entries are saved in your own browser so you can come back to them, and they never leave your device. There is no account and no server storing your courses.",
+  },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "testivy",
+    url: "https://testivy.pages.dev/",
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Grade and exam tools",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "GPA calculator", url: "https://testivy.pages.dev/gpa-calculator/" },
+      { "@type": "ListItem", position: 2, name: "Final grade calculator", url: "https://testivy.pages.dev/final-grade-calculator/" },
+      { "@type": "ListItem", position: 3, name: "Grade scale converter", url: "https://testivy.pages.dev/grade-converter/" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-12 pb-4 sm:pt-20">
+    <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div>
+        <span class="eyebrow" data-reveal>
+          <span class="h-1.5 w-1.5 rounded-full bg-mint"></span>
+          Free · no account · formula shown
+        </span>
+
+        <h1
+          class="mt-6 font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[4.1rem]"
+          data-reveal
+          data-reveal-delay="0.05"
+        >
+          The grade math,<br class="hidden sm:block" />
+          <span class="gradient-text">out in the open.</span>
+        </h1>
+
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.1">
+          Work out your GPA on the scale your school actually uses, the score you need on the final, and what a
+          grade in one system means in another. Every answer comes with the formula behind it.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3" data-reveal data-reveal-delay="0.15">
+          <a href="/gpa-calculator/" class="btn btn-primary">
+            Calculate my GPA
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="/grade-converter/" class="btn btn-ghost">Convert a grade</a>
+        </div>
+
+        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted" data-reveal data-reveal-delay="0.2">
+          <li class="flex items-center gap-2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-mint">
+              <path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            No sign-up
+          </li>
+          <li class="flex items-center gap-2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-mint">
+              <path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Entries stay on your device
+          </li>
+          <li class="flex items-center gap-2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-mint">
+              <path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Built for phones
+          </li>
+        </ul>
+      </div>
+
+      <!-- Hero visual: a live-looking result card -->
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none" data-reveal data-reveal-delay="0.12">
+        <div class="result-card p-6 sm:p-8">
+          <div class="flex items-center justify-between text-xs font-medium text-white/60">
+            <span>Semester GPA</span>
+            <span class="rounded-full border border-white/15 px-2.5 py-1">Weighted</span>
+          </div>
+
+          <div class="mt-5 flex items-end gap-2">
+            <span class="num text-[4.5rem] font-semibold sm:text-[5rem]" data-hero-gpa>3.72</span>
+            <span class="pb-3 text-sm text-white/50">/ 4.00</span>
+          </div>
+
+          <div class="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+            <div class="h-full rounded-full bg-gradient-to-r from-indigo-400 via-violet-400 to-emerald-300" style="width: 93%"></div>
+          </div>
+
+          <div class="mt-6 space-y-2.5">
+            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm">
+              <span class="text-white/75">Calculus II</span>
+              <span class="flex items-center gap-2">
+                <span class="rounded-md bg-white/10 px-2 py-0.5 text-xs text-white/80">4 cr</span>
+                <span class="font-semibold">A−</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm">
+              <span class="text-white/75">Organic chemistry</span>
+              <span class="flex items-center gap-2">
+                <span class="rounded-md bg-white/10 px-2 py-0.5 text-xs text-white/80">3 cr</span>
+                <span class="font-semibold">B+</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm">
+              <span class="text-white/75">Academic writing</span>
+              <span class="flex items-center gap-2">
+                <span class="rounded-md bg-white/10 px-2 py-0.5 text-xs text-white/80">2 cr</span>
+                <span class="font-semibold">A</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="card absolute -bottom-6 -left-2 flex items-center gap-3 rounded-2xl px-4 py-3 sm:-left-6"
+          data-reveal
+          data-reveal-delay="0.35"
+        >
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-mint/10 text-mint">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v18M5 10l7-7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-[11px] uppercase tracking-wide text-muted">Final exam</p>
+            <p class="font-display text-base font-semibold tracking-[-0.02em]">Need 87.5% for an A−</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x mt-20 sm:mt-28">
+    <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+      <div>
+        <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Three tools, no detours</h2>
+        <p class="mt-2 max-w-lg text-[0.9375rem] text-ink-soft">
+          Each one opens straight into the calculator, with the method written underneath.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ToolCard
+        href="/gpa-calculator/"
+        title="GPA calculator"
+        description="Weighted or unweighted, with credit hours and a grade scale you choose: 4.0, 4.3, 5.0 or 100-point."
+        meta="4 scales"
+        icon="gpa"
+        accent="bg-brand/10 text-brand"
+      />
+      <ToolCard
+        href="/final-grade-calculator/"
+        title="Final grade calculator"
+        description="The score you need on the final exam to land the grade you are aiming for, plus what every outcome would give you."
+        meta="What-if"
+        icon="final"
+        accent="bg-violet-500/10 text-violet-600"
+      />
+      <ToolCard
+        href="/grade-converter/"
+        title="Grade converter"
+        description="Move a grade between 4.0, 4.3, 5.0 and 100-point systems, with the estimate labelled as an estimate."
+        meta="Estimate"
+        icon="convert"
+        accent="bg-mint/10 text-mint"
+      />
+    </div>
+  </section>
+
+  <section class="container-x mt-20 sm:mt-28">
+    <div class="rounded-[2rem] border border-line bg-white/70 p-6 sm:p-10" data-reveal>
+      <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div>
+          <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
+            Built for the questions that trip people up
+          </h2>
+          <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">
+            A calculator is only useful if you can see where the number came from. Everything here is checked against
+            the arithmetic on the page, and nothing pretends to be an official transcript.
+          </p>
+        </div>
+
+        <dl class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <dt class="flex items-center gap-2 text-sm font-semibold">
+              <span class="grid h-6 w-6 place-items-center rounded-lg bg-brand/10 text-[11px] font-bold text-brand">1</span>
+              The formula is on the page
+            </dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">
+              Every tool ends with a short “How this is calculated” section stating the exact formula and the grade
+              table it used.
+            </dd>
+          </div>
+          <div>
+            <dt class="flex items-center gap-2 text-sm font-semibold">
+              <span class="grid h-6 w-6 place-items-center rounded-lg bg-brand/10 text-[11px] font-bold text-brand">2</span>
+              Weighted means weighted
+            </dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">
+              Credit hours multiply the grade, so a 4-credit course counts twice as much as a 2-credit one. You can see
+              the totals it used.
+            </dd>
+          </div>
+          <div>
+            <dt class="flex items-center gap-2 text-sm font-semibold">
+              <span class="grid h-6 w-6 place-items-center rounded-lg bg-brand/10 text-[11px] font-bold text-brand">3</span>
+              Estimates are labelled
+            </dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">
+              No one publishes an official GPA conversion table for IB, IGCSE or A-levels. Where a number is an
+              estimate, it says so.
+            </dd>
+          </div>
+          <div>
+            <dt class="flex items-center gap-2 text-sm font-semibold">
+              <span class="grid h-6 w-6 place-items-center rounded-lg bg-brand/10 text-[11px] font-bold text-brand">4</span>
+              Nothing to sign up for
+            </dt>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-soft">
+              No email, no account, no paywall. Your courses are remembered in your browser so a term does not have to
+              be typed twice.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="container-x">
+    <Faq items={faq} />
+  </div>
+
+  <section class="container-x mt-16">
+    <div class="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-12 text-center sm:px-12 sm:py-16" data-reveal>
+      <div
+        class="pointer-events-none absolute inset-0 opacity-70"
+        style="background: radial-gradient(60% 80% at 20% 0%, rgba(79,70,229,0.55), transparent 60%), radial-gradient(50% 70% at 85% 20%, rgba(124,58,237,0.45), transparent 60%);"
+      >
+      </div>
+      <div class="relative">
+        <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] text-white sm:text-4xl">
+          Find out where you stand in under a minute
+        </h2>
+        <p class="mx-auto mt-3 max-w-md text-[0.9375rem] text-white/70">
+          No account needed. Start with your GPA, then work out what the final has to be.
+        </p>
+        <div class="mt-7 flex flex-wrap justify-center gap-3">
+          <a href="/gpa-calculator/" class="btn bg-white text-ink hover:bg-white/90">Open the GPA calculator</a>
+          <a href="/final-grade-calculator/" class="btn border border-white/20 text-white hover:bg-white/10">
+            Final grade calculator
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { tweenNumber } from "../lib/anim";
+    const hero = document.querySelector<HTMLElement>("[data-hero-gpa]");
+    if (hero) {
+      hero.dataset.value = "2.9";
+      window.setTimeout(() => tweenNumber(hero, 3.72, 2, 900), 350);
+    }
+  </script>
+</Base>
