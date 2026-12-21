@@ -1,0 +1,118 @@
+---
+import Base from "../layouts/Base.astro";
+
+const title = "Easy grader \u2014 percentage and letter grade for any quiz | testivy";
+const description = "Grade a quiz or test in one step: enter the number of questions and how many were wrong, and get the percentage, the letter grade and the full grade scale.";
+const jsonld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Easy grader", "url": "https://testivy.com/easy-grader/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Grade a quiz or test in one step: enter the number of questions and how many were wrong, and get the percentage, the letter grade and the full grade scale."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I grade a quiz out of 20?", "acceptedAnswer": {"@type": "Answer", "text": "Every question is worth 5 points, so each wrong answer costs 5 percentage points: 3 wrong on 20 questions is 17 right, which is 85%, a B on the 10-point scale."}}, {"@type": "Question", "name": "What if I count right answers instead of wrong ones?", "acceptedAnswer": {"@type": "Answer", "text": "Switch the second input to right answers. The result is the same: the percentage is right answers divided by total questions, times 100."}}, {"@type": "Question", "name": "Can I change the grade scale?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The four cut-offs at the top of the tool are editable and start at the common 10-point scale (A 90, B 80, C 70, D 60). The scale table and the quick chart update with whatever you enter, so the page always shows the scale it used."}}, {"@type": "Question", "name": "Does it round the percentage up?", "acceptedAnswer": {"@type": "Answer", "text": "No. The letter comes from the exact percentage, and the percentage is shown to one decimal. On a 90 cut-off, 89.5% is a B unless your own scale says otherwise."}}, {"@type": "Question", "name": "Is anything saved or sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page runs entirely in your browser: no account, no email, nothing stored, and no answers leave the device."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "testivy", "item": "https://testivy.com/"}, {"@type": "ListItem", "position": 2, "name": "Easy grader", "item": "https://testivy.com/easy-grader/"}]}];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+<section class="container-x pt-8 sm:pt-12"> <nav class="text-xs text-muted" aria-label="Breadcrumb"> <a href="/" class="transition-colors hover:text-ink">testivy</a> <span class="mx-2">/</span> <span class="text-ink-soft">Easy grader</span> </nav> <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+Easy grader
+</h1> <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+Grade a stack of papers without a calculator in your head: set the number of questions and how many were wrong, and
+      read the percentage and the letter off the same page. The scale below is the one being used, and you can change it.
+</p> <div class="mt-8 grid items-start gap-5 lg:grid-cols-[1fr_1fr]" data-grader-app> <div class="card p-5 sm:p-7" data-reveal> <div class="grid gap-4 sm:grid-cols-2"> <label class="block"> <span class="text-sm font-semibold">Questions on the quiz</span> <span class="mt-1 block text-xs text-muted">Total points possible</span> <span class="relative mt-2 block"> <input class="field" data-questions type="number" inputmode="numeric" min="1" max="500" step="1" value="20"> </span> </label> <label class="block"> <span class="text-sm font-semibold">Wrong answers</span> <span class="mt-1 block text-xs text-muted">Or switch to right answers below</span> <span class="relative mt-2 block"> <input class="field" data-wrong type="number" inputmode="numeric" min="0" max="500" step="1" value="3"> </span> </label> </div> <div class="mt-4 flex flex-wrap gap-2"> <button type="button" class="btn btn-ghost" data-mode="wrong" aria-pressed="true">Count wrong</button> <button type="button" class="btn btn-ghost" data-mode="right" aria-pressed="false">Count right</button> </div> <div class="mt-6 rounded-xl border border-line bg-paper p-4"> <p class="text-[11px] uppercase tracking-wide text-muted">Grade scale cut-offs</p> <p class="mt-1 text-xs text-muted">A letter is awarded at or above its cut-off. Defaults are the common 10-point scale.</p> <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4"> <label class="block"> <span class="text-xs font-semibold">A at least</span> <input class="field mt-1" data-cut="A" type="number" inputmode="decimal" min="0" max="100" step="1" value="90"> </label> <label class="block"> <span class="text-xs font-semibold">B at least</span> <input class="field mt-1" data-cut="B" type="number" inputmode="decimal" min="0" max="100" step="1" value="80"> </label> <label class="block"> <span class="text-xs font-semibold">C at least</span> <input class="field mt-1" data-cut="C" type="number" inputmode="decimal" min="0" max="100" step="1" value="70"> </label> <label class="block"> <span class="text-xs font-semibold">D at least</span> <input class="field mt-1" data-cut="D" type="number" inputmode="decimal" min="0" max="100" step="1" value="60"> </label> </div> </div> </div> <div class="card p-5 sm:p-7" data-reveal data-reveal-delay="0.08"> <div class="grid grid-cols-2 gap-4"> <div> <p class="text-[11px] uppercase tracking-wide text-muted">Percentage</p> <p class="num text-4xl font-semibold" data-percent>85.0%</p> <p class="mt-1 text-xs text-muted" data-counts>17 of 20 correct</p> </div> <div> <p class="text-[11px] uppercase tracking-wide text-muted">Letter grade</p> <p class="num text-4xl font-semibold" data-letter>B</p> <p class="mt-1 text-xs text-muted" data-letter-note>B is 80–89 on this scale</p> </div> </div> <div class="mt-6"> <p class="text-[11px] uppercase tracking-wide text-muted">The scale in use</p> <ul class="mt-2 divide-y divide-line text-sm" data-scale-list></ul> </div> <p class="mt-4 text-xs text-muted">Nothing is stored: the numbers stay in this tab.</p> </div> </div> </section> <!-- Method --> <section class="mt-14 max-w-3xl" id="method"> <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">How this is calculated</h2> <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft"> <div class="card p-5 sm:p-6"> <p class="text-sm font-semibold text-ink">Percentage</p> <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+Percentage = (questions − wrong answers) ÷ questions × 100
+</p> <p class="mt-3">
+If you count right answers instead, it is the same thing: right answers ÷ questions × 100. The percentage is shown to
+            one decimal and the letter uses the exact value, not the rounded one.
+</p> </div> <div class="card p-5 sm:p-6"> <p class="text-sm font-semibold text-ink">Letter grade</p> <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+letter = the highest cut-off the percentage reaches (A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60 by default)
+</p> <p class="mt-3">
+Example: 20 questions with 3 wrong is 17 ÷ 20 = <strong class="text-ink">85.0%</strong>, which reaches the B cut-off
+            of 80 but not the A cut-off of 90, so the letter is <strong class="text-ink">B</strong>. On the same scale, 2 wrong
+            is 90.0% and an A, and 5 wrong is 75.0% and a C.
+</p> </div> <div class="card p-5 sm:p-6"> <p class="text-sm font-semibold text-ink">The grading scale on this page</p> <div class="mt-3 overflow-hidden rounded-xl border border-line"> <table class="w-full text-sm"> <thead class="bg-paper text-left text-xs uppercase tracking-wide text-muted"> <tr> <th class="px-4 py-2 font-medium">Letter</th> <th class="px-4 py-2 font-medium">Percentage</th> </tr> </thead> <tbody class="divide-y divide-line" data-scale-table> <tr><td class="px-4 py-2 font-semibold">A</td><td class="px-4 py-2">90–100</td></tr> <tr><td class="px-4 py-2 font-semibold">B</td><td class="px-4 py-2">80–89.9</td></tr> <tr><td class="px-4 py-2 font-semibold">C</td><td class="px-4 py-2">70–79.9</td></tr> <tr><td class="px-4 py-2 font-semibold">D</td><td class="px-4 py-2">60–69.9</td></tr> <tr><td class="px-4 py-2 font-semibold">F</td><td class="px-4 py-2">below 60</td></tr> </tbody> </table> </div> <p class="mt-3">
+That is the 10-point scale, which is what the tool starts with. Schools that use 93/90/87 or plus and minus grades
+            set their own cut-offs; change the four numbers above and the table, the letter and the quick chart all follow.
+</p> </div> </div> </section> <!-- Quick chart --> <section class="mt-14" id="chart"> <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Quick grade chart, 1 to 50 questions</h2> <p class="mt-3 max-w-3xl text-[0.9375rem] leading-relaxed text-ink-soft">
+Find your number of questions down the left, then read across for the letter at 0 to 10 wrong answers. Hover a cell for
+      the exact percentage. The letters follow the cut-offs set above.
+</p> <div class="mt-5 overflow-x-auto rounded-xl border border-line"> <table class="w-full min-w-[640px] text-sm" data-quick-table> <thead class="bg-paper text-left text-xs uppercase tracking-wide text-muted"> <tr> <th class="px-3 py-2 font-medium">Questions</th> <th class="px-3 py-2 font-medium">0</th> <th class="px-3 py-2 font-medium">1</th> <th class="px-3 py-2 font-medium">2</th> <th class="px-3 py-2 font-medium">3</th> <th class="px-3 py-2 font-medium">4</th> <th class="px-3 py-2 font-medium">5</th> <th class="px-3 py-2 font-medium">6</th> <th class="px-3 py-2 font-medium">7</th> <th class="px-3 py-2 font-medium">8</th> <th class="px-3 py-2 font-medium">9</th> <th class="px-3 py-2 font-medium">10</th> </tr> </thead> <tbody class="divide-y divide-line" data-quick-body></tbody> </table> </div> <p class="mt-3 text-xs text-muted">Wrong answers across the top. A dash means that many wrong is impossible for that row.</p> </section> <!-- FAQ --> <section class="mt-14 max-w-3xl"> <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Questions teachers ask</h2> <div class="mt-5 card divide-y divide-line"><details class="group px-5 py-1 sm:px-7"> <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[0.9375rem] font-semibold text-ink marker:hidden"> <span>How do I grade a quiz out of 20?</span> <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform duration-300 group-open:rotate-45"> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path> </svg> </span> </summary> <p class="pb-5 pr-8 text-[0.9375rem] leading-relaxed text-ink-soft">Every question is worth 5 points, so each wrong answer costs 5 percentage points: 3 wrong on 20 questions is 17 right, which is 85%, a B on the 10-point scale.</p> </details><details class="group px-5 py-1 sm:px-7"> <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[0.9375rem] font-semibold text-ink marker:hidden"> <span>What if I count right answers instead of wrong ones?</span> <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform duration-300 group-open:rotate-45"> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path> </svg> </span> </summary> <p class="pb-5 pr-8 text-[0.9375rem] leading-relaxed text-ink-soft">Switch the second input to right answers. The result is the same: the percentage is right answers divided by total questions, times 100.</p> </details><details class="group px-5 py-1 sm:px-7"> <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[0.9375rem] font-semibold text-ink marker:hidden"> <span>Can I change the grade scale?</span> <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform duration-300 group-open:rotate-45"> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path> </svg> </span> </summary> <p class="pb-5 pr-8 text-[0.9375rem] leading-relaxed text-ink-soft">Yes. The four cut-offs at the top of the tool are editable and start at the common 10-point scale (A 90, B 80, C 70, D 60). The scale table and the quick chart update with whatever you enter, so the page always shows the scale it used.</p> </details><details class="group px-5 py-1 sm:px-7"> <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[0.9375rem] font-semibold text-ink marker:hidden"> <span>Does it round the percentage up?</span> <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform duration-300 group-open:rotate-45"> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path> </svg> </span> </summary> <p class="pb-5 pr-8 text-[0.9375rem] leading-relaxed text-ink-soft">No. The letter comes from the exact percentage, and the percentage is shown to one decimal. On a 90 cut-off, 89.5% is a B unless your own scale says otherwise.</p> </details><details class="group px-5 py-1 sm:px-7"> <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[0.9375rem] font-semibold text-ink marker:hidden"> <span>Is anything saved or sent anywhere?</span> <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-muted transition-transform duration-300 group-open:rotate-45"> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path> </svg> </span> </summary> <p class="pb-5 pr-8 text-[0.9375rem] leading-relaxed text-ink-soft">No. The page runs entirely in your browser: no account, no email, nothing stored, and no answers leave the device.</p> </details> </div> </section> <section class="mt-12"> <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2> <div class="mt-4 flex flex-wrap gap-3"> <a href="/gpa-calculator/" class="btn btn-ghost">Calculate a GPA</a> <a href="/grade-converter/" class="btn btn-ghost">Convert a grade between scales</a> <a href="/final-grade-calculator/" class="btn btn-ghost">Work out a final grade</a> </div> </section> </section> <script type="module" is:inline>
+  const app = document.querySelector('[data-grader-app]');
+  if (app) {
+    const qEl = app.querySelector('[data-questions]');
+    const wEl = app.querySelector('[data-wrong]');
+    const cuts = {};
+    app.querySelectorAll('[data-cut]').forEach((el) => { cuts[el.dataset.cut] = el; });
+    const pctOut = app.querySelector('[data-percent]');
+    const letterOut = app.querySelector('[data-letter]');
+    const noteOut = app.querySelector('[data-letter-note]');
+    const countsOut = app.querySelector('[data-counts]');
+    const scaleList = app.querySelector('[data-scale-list]');
+    const scaleTable = document.querySelector('[data-scale-table]');
+    const quickBody = document.querySelector('[data-quick-body]');
+    let mode = 'wrong';
+
+    const num = (el, fallback) => {
+      const v = parseFloat(el && el.value);
+      return Number.isFinite(v) ? v : fallback;
+    };
+    const cutoffs = () => ['A', 'B', 'C', 'D'].map((k) => ({ letter: k, min: num(cuts[k], 0) }));
+
+    const letterFor = (pct, list) => {
+      for (const row of list) if (pct >= row.min) return row.letter;
+      return 'F';
+    };
+
+    const render = () => {
+      const q = Math.max(1, Math.round(num(qEl, 20)));
+      let wrong = Math.round(num(wEl, 0));
+      if (mode === 'right') wrong = q - wrong;
+      wrong = Math.min(Math.max(wrong, 0), q);
+      const right = q - wrong;
+      const pct = (right / q) * 100;
+      const list = cutoffs();
+      const letter = letterFor(pct, list);
+      pctOut.textContent = pct.toFixed(1) + '%';
+      letterOut.textContent = letter;
+      countsOut.textContent = right + ' of ' + q + ' correct, ' + wrong + ' wrong';
+      const sorted = [...list].sort((a, b) => b.min - a.min);
+      const idx = sorted.findIndex((r) => r.letter === letter);
+      if (idx > -1) {
+        const top = idx === 0 ? 100 : sorted[idx - 1].min;
+        noteOut.textContent = letter + ' is ' + sorted[idx].min + '–' + (idx === 0 ? 100 : top) + ' on this scale';
+      } else {
+        noteOut.textContent = 'Below the lowest cut-off on this scale';
+      }
+      scaleList.innerHTML = sorted
+        .map((r) => '<li class="flex items-center justify-between py-2"><span class="font-semibold">' + r.letter +
+          '</span><span class="text-ink-soft">' + r.min + ' and above</span></li>')
+        .join('') + '<li class="flex items-center justify-between py-2"><span class="font-semibold">F</span><span class="text-ink-soft">below ' + sorted[sorted.length - 1].min + '</span></li>';
+      if (scaleTable) {
+        const rows = sorted.map((r, i) => {
+          const upper = i === 0 ? 100 : sorted[i - 1].min;
+          return '<tr><td class="px-4 py-2 font-semibold">' + r.letter + '</td><td class="px-4 py-2">' + r.min + '–' + upper + '</td></tr>';
+        }).join('');
+        scaleTable.innerHTML = rows + '<tr><td class="px-4 py-2 font-semibold">F</td><td class="px-4 py-2">below ' + sorted[sorted.length - 1].min + '</td></tr>';
+      }
+      if (quickBody) {
+        const head = '<tr><td class="px-3 py-2 font-semibold">';
+        let html = '';
+        for (let n = 1; n <= 50; n++) {
+          html += head + n + '</td>';
+          for (let w = 0; w <= 10; w++) {
+            if (w >= n && !(n === 1 && w === 0)) { html += '<td class="px-3 py-2 text-muted">–</td>'; continue; }
+            const p = ((n - w) / n) * 100;
+            html += '<td class="px-3 py-2" title="' + p.toFixed(1) + '%">' + letterFor(p, list) + '</td>';
+          }
+          html += '</tr>';
+        }
+        quickBody.innerHTML = html;
+      }
+    };
+
+    app.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mode = btn.dataset.mode;
+        app.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        wEl.value = mode === 'right' ? String(Math.max(0, Math.round(num(qEl, 20)) - 3)) : '3';
+        render();
+      });
+    });
+    [qEl, wEl, ...Object.values(cuts)].forEach((el) => el.addEventListener('input', render));
+    render();
+  }
+</script>
+</Base>
