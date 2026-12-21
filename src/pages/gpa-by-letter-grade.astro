@@ -1,0 +1,124 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { LETTERS, LETTER_SCALES, ANCHORS } from "../lib/grades";
+
+const title = "GPA by letter grade — what each grade is worth on 4.0, 4.3 and 5.0 | testivy";
+const description =
+  "Every letter grade with its grade points on the 4.0, 4.3 and 5.0 scales, the percentage midpoint each one maps to on this site, and what a 0.3 difference is worth in GPA terms.";
+
+const rows = LETTERS.map((letter) => ({
+  letter,
+  pct: ANCHORS[letter],
+  s40: LETTER_SCALES["4.0"].points[letter],
+  s43: LETTER_SCALES["4.3"].points[letter],
+  s50: LETTER_SCALES["5.0"].points[letter],
+}));
+
+const faq = [
+  {
+    q: "What is a B worth in GPA?",
+    a: "On a 4.0 scale, a B is 3.0. A B+ is 3.3 and a B− is 2.7, so the plus and minus are worth 0.3 each. On a 4.3 scale a B is still 3.0, and on a 5.0 weighted scale a B is 4.0 if the course is weighted.",
+  },
+  {
+    q: "Is an A+ worth more than an A?",
+    a: "On a 4.0 scale, no: both are 4.0. On a 4.3 scale, A+ is 4.3. On a 5.0 scale both are 5.0. Whether your school awards the extra 0.3 for an A+ is a school rule, and it is worth checking on your transcript rather than assuming.",
+  },
+  {
+    q: "What does one letter grade cost my GPA?",
+    a: "About 0.3 per course on a 4.0 scale, divided by the number of courses. In a five-course term, one grade slipping from A to A− moves that term's GPA by 0.06; in a twenty-course cumulative record it moves it by 0.015. The credit weighting decides the rest.",
+  },
+  {
+    q: "Why do the percentage midpoints not match my school's cutoffs?",
+    a: "Because your school sets its own cutoffs. The percentages here are the midpoints this site uses to convert between scales, chosen so the conversion is reproducible and shown on the page. They are not a claim about where your school draws the line between an A and an A−.",
+  },
+];
+
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "Article", headline: "GPA by letter grade", url: "https://testivy.com/gpa-by-letter-grade/", description },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">GPA by letter grade</span>
+    </nav>
+
+    <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      What each letter grade is worth
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      Every letter on the three letter scales, plus the percentage midpoint this site uses when converting between them.
+      The scale on your transcript decides which column applies to you.
+    </p>
+
+    <div class="card mt-8 overflow-hidden" data-reveal>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-paper/70 text-[11px] uppercase tracking-wide text-muted">
+            <tr>
+              <th scope="col" class="px-5 py-3 font-semibold">Letter</th>
+              <th scope="col" class="px-3 py-3 font-semibold">4.0 scale</th>
+              <th scope="col" class="px-3 py-3 font-semibold">4.3 scale</th>
+              <th scope="col" class="px-3 py-3 font-semibold">5.0 weighted</th>
+              <th scope="col" class="px-5 py-3 font-semibold">Midpoint %</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {
+              rows.map((row) => (
+                <tr>
+                  <td class="px-5 py-2.5 font-semibold text-ink">{row.letter}</td>
+                  <td class="num px-3 py-2.5 text-ink-soft">{row.s40.toFixed(1)}</td>
+                  <td class="num px-3 py-2.5 text-ink-soft">{row.s43.toFixed(1)}</td>
+                  <td class="num px-3 py-2.5 text-ink-soft">{row.s50.toFixed(1)}</td>
+                  <td class="num px-5 py-2.5 text-ink-soft">{row.pct}%</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <section class="mt-10 max-w-3xl space-y-5">
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">How this table is built, and where it comes from</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          The grade points are the common US letter tables: 0.3 between adjacent letters on the 4.0 and 4.3 scales, with A+
+          earning 4.3 only on the 4.3 scale. The 5.0 column shows a weighted scale where a top grade is 5.0, which is how
+          many US high schools report honors and AP courses. The midpoint percentages are this site's conversion anchors,
+          not a school's cutoffs: they exist so a conversion between a letter, a 4.0 number and a percentage is reproducible
+          and can be checked.
+        </p>
+        <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+          grade points → weighted by credits → divided by total credits
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">What this page does not do</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+          <li>It does not decide your school's cutoffs between letters.</li>
+          <li>It does not claim a 5.0 scale is standard; your school sets its weighting.</li>
+          <li>It does not estimate admission chances.</li>
+        </ul>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="Letter grade questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/gpa-calculator/" class="btn btn-ghost">GPA calculator</a>
+        <a href="/grade-converter/" class="btn btn-ghost">Convert between scales</a>
+        <a href="/how-to-calculate-gpa/" class="btn btn-ghost">How GPA is calculated</a>
+      </div>
+    </section>
+  </section>
+</Base>
