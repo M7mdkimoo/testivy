@@ -3,9 +3,8 @@ import Base from "../layouts/Base.astro";
 import Faq from "../components/Faq.astro";
 import { ANCHORS, LETTERS } from "../lib/grades";
 
-const title = "Percentage to GPA converter — 100-point average to a 4.0 scale | testivy";
-const description =
-  "Turn a 100-point average into a 4.0, 4.3 or 5.0 GPA using one stated method, see the letter grade it lands on, and read why the result is an estimate rather than an official conversion.";
+const title = "Percentage to GPA — 100-point average converted | testivy";
+const description = "Turn a 100-point average into a 4.0, 4.3 or 5.0 GPA by one stated method, see the letter it lands on, and read why the result is an estimate.";
 
 const table = LETTERS.map((letter) => ({ letter, pct: ANCHORS[letter] }));
 

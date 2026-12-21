@@ -25,6 +25,13 @@ const canonical = new URL(Astro.url.pathname, site).href;
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#fbfaf7" />
+    <!-- Cloudflare Web Analytics: privacy-first, no cookies. Token belongs to the testivy.com site in Web Analytics. -->
+    <script
+      is:inline
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "120dfbd963444c429166bb4a205daa25"}'
+    ></script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />

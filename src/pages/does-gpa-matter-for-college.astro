@@ -3,9 +3,8 @@ import Base from "../layouts/Base.astro";
 import Faq from "../components/Faq.astro";
 import { SCHOOLS_CDS, CDS_YEAR, CDS_SOURCE_NOTE, acceptanceRate } from "../lib/schools-cds";
 
-const title = "Does your GPA matter for college? Where it counts, and where it stops | testivy";
-const description =
-  "Where a GPA actually enters a college application: the transcript and school profile, the recalculated GPA many colleges make, scholarship and program rules, and what the published admitted-class figures do and do not tell you.";
+const title = "Does GPA matter for college? Where it counts | testivy";
+const description = "Where a GPA enters a college application: the transcript and school profile, the recalculated GPA many colleges make, and the rules programs set.";
 
 const harvard = SCHOOLS_CDS.find((school) => school.slug === "harvard")!;
 const cornell = SCHOOLS_CDS.find((school) => school.slug === "cornell")!;

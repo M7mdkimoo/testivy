@@ -3,9 +3,8 @@ import Base from "../../layouts/Base.astro";
 import Faq from "../../components/Faq.astro";
 import { SCHOOLS_CDS, CDS_YEAR, METHOD_ACCEPTANCE, CDS_SOURCE_NOTE, acceptanceRate, rangeText } from "../../lib/schools-cds";
 
-const title = "The eight Ivy League schools: acceptance rates, GPA and test scores | testivy";
-const description =
-  "One table of all eight Ivy League schools with acceptance rate, average high school GPA where the school publishes it, and middle-50% SAT and ACT scores, each from that school's own Common Data Set for 2025-26, with every file linked.";
+const title = "The eight Ivy League schools, by the numbers | testivy";
+const description = "All eight Ivy League schools in one table: acceptance rate, average high school GPA where published, and middle-50% SAT and ACT scores, files linked.";
 
 const rows = SCHOOLS_CDS.map((school) => ({
   ...school,

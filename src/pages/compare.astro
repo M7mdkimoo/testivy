@@ -3,8 +3,7 @@ import Base from "../layouts/Base.astro";
 import { SCHOOLS_CDS, CDS_YEAR, CDS_SOURCE_NOTE, acceptanceRate, rangeText } from "../lib/schools-cds";
 
 const title = "Your GPA next to all eight Ivy League schools | testivy";
-const description =
-  "Enter your GPA and see it beside the average high school GPA each Ivy League school publishes in its own Common Data Set, plus the acceptance rate and middle-50% test scores for the schools that publish no GPA. A comparison of numbers, not a prediction of admission.";
+const description = "See your GPA beside the average high school GPA each Ivy League school publishes, plus acceptance rates and test scores for the schools with none.";
 
 const rows = SCHOOLS_CDS.map((school) => ({
   ...school,

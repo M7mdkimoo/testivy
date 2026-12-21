@@ -14,9 +14,9 @@ interface Props {
 const { school, lede, extraFaq = [] } = Astro.props;
 const rate = acceptanceRate(school);
 
-const title = `${school.name} GPA requirements — what ${school.name} actually publishes | testivy`;
-const description = `${school.name} publishes no minimum GPA. Here is what its own ${school.cdsYear} Common Data Set reports: ${
-  school.gpaAverage === null ? "no average GPA, plus the test scores and class rank it does publish" : `an average high school GPA of ${school.gpaAverage.toFixed(2)} and ${school.gpaFourZero}% entering with a 4.0`
+const title = `${school.name} GPA requirements: what it publishes | testivy`;
+const description = `${school.name} publishes no minimum GPA. What its own ${school.cdsYear} Common Data Set reports: ${
+  school.gpaAverage === null ? "no average GPA, plus the test scores it does publish" : `average GPA ${school.gpaAverage.toFixed(2)}, ${school.gpaFourZero}% with a 4.0`
 }, with the file linked.`;
 
 const stats = [

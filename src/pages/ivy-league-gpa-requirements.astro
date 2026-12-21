@@ -3,9 +3,8 @@ import Base from "../layouts/Base.astro";
 import Faq from "../components/Faq.astro";
 import { SCHOOLS_CDS, CDS_YEAR, CDS_SOURCE_NOTE, acceptanceRate, rangeText } from "../lib/schools-cds";
 
-const title = "Ivy League GPA requirements — what the eight schools actually publish | testivy";
-const description =
-  "None of the eight Ivy League schools publishes a minimum GPA. Here is what they do publish: the average high school GPA and the share who entered with a 4.0, from each school's own 2025-26 Common Data Set, with every file linked.";
+const title = "Ivy League GPA requirements — what they publish | testivy";
+const description = "None of the eight publishes a minimum GPA. What they do publish: the average high school GPA and the share who entered with a 4.0, files linked.";
 
 const rows = SCHOOLS_CDS.map((school) => ({
   ...school,

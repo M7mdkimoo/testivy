@@ -3,9 +3,8 @@ import Base from "../layouts/Base.astro";
 import Faq from "../components/Faq.astro";
 import { LETTERS, LETTER_SCALES, ANCHORS } from "../lib/grades";
 
-const title = "GPA calculator — weighted and unweighted, 4.0 / 4.3 / 5.0 / 100-point | testivy";
-const description =
-  "Free GPA calculator with weighted and unweighted modes and a grade scale selector: 4.0, 4.3, 5.0 or 100-point. Enter credit hours and letter grades, see the formula it used. No sign-up.";
+const title = "GPA calculator — weighted and unweighted, 4 scales | testivy";
+const description = "Free GPA calculator with weighted and unweighted modes and a 4.0, 4.3, 5.0 or 100-point scale. Enter credits and grades, see the formula it used.";
 
 const gradeRows = LETTERS.map((letter) => ({
   letter,

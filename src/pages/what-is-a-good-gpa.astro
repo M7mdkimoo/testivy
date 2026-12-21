@@ -4,8 +4,7 @@ import Faq from "../components/Faq.astro";
 import { SCHOOLS_CDS, CDS_YEAR, acceptanceRate } from "../lib/schools-cds";
 
 const title = "What is a good GPA? Good compared to what | testivy";
-const description =
-  "A good GPA is only meaningful against three things: the scale your school uses, the schools you are applying to, and the program. Here is how to read your own number with the published figures from each school's Common Data Set.";
+const description = "A good GPA is only meaningful against three things: your school's scale, the colleges you apply to, and the program. How to read your own number.";
 
 const withGpa = SCHOOLS_CDS.filter((school) => school.gpaAverage !== null);
 const sorted = [...withGpa].sort((a, b) => (b.gpaAverage as number) - (a.gpaAverage as number));

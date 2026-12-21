@@ -3,9 +3,8 @@ import Base from "../layouts/Base.astro";
 import Faq from "../components/Faq.astro";
 import { SCHOOLS_CDS, CDS_YEAR, METHOD_ACCEPTANCE, acceptanceRate } from "../lib/schools-cds";
 
-const title = "Ivy League acceptance rates 2025-26, from each school's own data | testivy";
-const description =
-  "Acceptance rates for all eight Ivy League schools, computed from the applicants and admits each school reports in item C1 of its own 2025-26 Common Data Set, with every file linked and the arithmetic shown.";
+const title = "Ivy League acceptance rates 2025-26 | testivy";
+const description = "Acceptance rates for all eight Ivy League schools, computed from the applicants and admits in each school's own 2025-26 Common Data Set, files linked.";
 
 const rows = SCHOOLS_CDS.map((school) => ({
   ...school,
