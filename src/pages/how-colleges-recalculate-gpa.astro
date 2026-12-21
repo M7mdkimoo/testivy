@@ -1,0 +1,112 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+
+const title = "How colleges recalculate your GPA | testivy";
+const description =
+  "Why the GPA a college works with can differ from the one your school prints: unweighted recalculation, core courses only, the school profile, and what you can check before you apply.";
+
+const faq = [
+  {
+    q: "Do colleges recalculate your GPA?",
+    a: "Many do, and the ones that do usually say so in their own admissions materials. The common version is unweighted and limited to core academic courses, because weighting rules and course names differ from school to school, which makes a printed weighted GPA hard to compare across applicants.",
+  },
+  {
+    q: "Which courses count in a recalculated GPA?",
+    a: "That is the college's rule, not a national one. The usual pattern is core academic subjects (English, math, science, social studies, foreign language) with electives, physical education and some arts courses left out. Where a college publishes its method, that method is the answer.",
+  },
+  {
+    q: "Why does the school profile matter?",
+    a: "Because your transcript is read in context. Your counselor sends a profile describing your school's grading scale, its weighting rules and what courses it offers, so an admissions office can tell whether a 3.8 came from the hardest available schedule or an easier one.",
+  },
+  {
+    q: "Can I work out my recalculated GPA myself?",
+    a: "You can get close: list your core academic courses with credits and grades, set any honors or AP bonus to zero, and run the credit-weighted calculation. The weighted GPA calculator does that when you set both bonuses to zero. The result is your estimate, not the college's number, because their course list may differ from yours.",
+  },
+];
+
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "Article", headline: "How colleges recalculate your GPA", url: "https://testivy.com/how-colleges-recalculate-gpa/", description },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">How colleges recalculate GPA</span>
+    </nav>
+
+    <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      How colleges recalculate your GPA
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      The number your school prints is not always the number a college uses. Here is what a recalculation usually does,
+      why it exists, and how to estimate yours without pretending it is official.
+    </p>
+
+    <section class="mt-10 max-w-3xl space-y-5">
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">Why recalculate at all</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          Because a GPA only means something next to its scale. One district adds a point for every honors course, another
+          adds half, another adds nothing, and a fourth reports a 100-point average. Recalculating on one unweighted scale
+          gives admissions offices a number they can compare across thousands of schools they do not know.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">What a recalculation usually changes</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-ink-soft">
+          <li><span class="font-medium text-ink">The bonus goes.</span> Honors and AP weighting is stripped, so the number is unweighted.</li>
+          <li><span class="font-medium text-ink">The course list narrows.</span> Core academic courses usually count; electives and PE often do not.</li>
+          <li><span class="font-medium text-ink">The scale is fixed.</span> One 4.0 table, so a 100-point average has to be mapped first.</li>
+          <li><span class="font-medium text-ink">Repeats follow their rule.</span> Replaced, averaged or excluded, depending on the college.</li>
+        </ul>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">How to estimate yours</p>
+        <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+          recalculated ≈ Σ (points × credits) ÷ Σ credits, core courses only, no bonus
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          In the weighted GPA calculator, set both bonuses to zero and enter only your core academic courses. The result is
+          your estimate of the unweighted, core-only number. It is not the college's figure: their list of core courses and
+          their repeat rule may differ, and only their admissions office can confirm it.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">Where these rules come from</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          From each college's own admissions materials, which is where a recalculation method belongs. This page describes
+          the common pattern and quotes no college's rule and no benchmark; the Common Data Set pages on this site report
+          what schools publish about the classes they admitted, and those figures come from the schools' own files.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">What this page does not do</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+          <li>It does not know any college's exact course list or repeat rule.</li>
+          <li>It does not claim a recalculated GPA is what you will be judged on.</li>
+          <li>It does not estimate admission chances.</li>
+        </ul>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="Recalculation questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/weighted-gpa-calculator/" class="btn btn-ghost">Weighted GPA calculator</a>
+        <a href="/weighted-vs-unweighted-gpa/" class="btn btn-ghost">Weighted vs unweighted GPA</a>
+        <a href="/does-gpa-matter-for-college/" class="btn btn-ghost">Does GPA matter for college?</a>
+      </div>
+    </section>
+  </section>
+</Base>

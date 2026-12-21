@@ -1,0 +1,115 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+
+const title = "Transfer GPA — what counts when you apply to transfer | testivy";
+const description =
+  "Which courses usually go into a transfer GPA, why the number a college computes can differ from the one on your current transcript, and how to work out where you stand before you apply.";
+
+const faq = [
+  {
+    q: "What is a transfer GPA?",
+    a: "It is the GPA a college computes from your college coursework when you apply as a transfer student. It is often not the same as the cumulative GPA printed on your current transcript: colleges commonly count only courses they consider transferable, and they may leave out developmental, remedial or repeated courses.",
+  },
+  {
+    q: "Do high school grades count in a transfer GPA?",
+    a: "Usually not, once you have college credit to show. Some colleges still ask for your high school record and test scores if you are early in your college career, and their own transfer pages state the rule. That rule is the one to follow rather than a general assumption.",
+  },
+  {
+    q: "How do I estimate my transfer GPA?",
+    a: "List the courses you expect to transfer, with their credits and grades, and run the credit-weighted calculation: points × credits divided by total credits. The cumulative GPA calculator on this site does that from a list of courses; the difference from your printed GPA is usually the courses the receiving college will not count.",
+  },
+  {
+    q: "Why does the receiving college's number differ from mine?",
+    a: "Because it applies its own rules: which courses transfer, how repeats are treated, whether plus and minus grades carry their own points, and how transfer credit from other institutions is recorded. Those rules are published by the receiving college, and its transfer page is the authority.",
+  },
+];
+
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "Article", headline: "Transfer GPA", url: "https://testivy.com/transfer-gpa/", description },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">Transfer GPA</span>
+    </nav>
+
+    <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      Transfer GPA: what counts, and why it may not match your transcript
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      When you apply as a transfer, the college computes its own GPA from your college work. It is credit-weighted like any
+      other, but the course list is theirs, not your transcript's.
+    </p>
+
+    <section class="mt-10 max-w-3xl space-y-5">
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">What usually goes in</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-ink-soft">
+          <li>College courses the receiving institution accepts as transferable.</li>
+          <li>Grades for those courses, weighted by their credits.</li>
+          <li>Repeated courses under whatever rule the receiving college applies.</li>
+        </ul>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          What usually stays out: developmental or remedial coursework, courses that do not transfer, and, at many colleges,
+          high school work once you have college credit. Each college publishes its own version of that list.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">How the arithmetic works</p>
+        <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+          transfer GPA = Σ (grade points × credits) ÷ Σ credits, over transferable courses only
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          The formula is the same one every GPA uses; the only difference is which courses are on the list. That is why two
+          colleges can report different transfer GPAs for the same applicant without either being wrong.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">How to check yours before you apply</p>
+        <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm text-ink-soft">
+          <li>Get the receiving college's transfer credit policy and its list of what counts.</li>
+          <li>Run the credit-weighted calculation over only those courses, using the cumulative GPA calculator.</li>
+          <li>Compare it with your printed GPA; the gap is the courses that will not travel.</li>
+          <li>Ask the transfer admissions office about anything the policy leaves open, before the deadline.</li>
+        </ol>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">Where these rules come from</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          From the receiving college. This page states the common pattern and nothing more: it does not quote a specific
+          college's transfer policy, and no number on it is a benchmark. When a college publishes its rule, that rule is the
+          answer for your application.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">What this page does not do</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+          <li>It does not decide which of your courses transfer.</li>
+          <li>It does not estimate admission chances at any college.</li>
+          <li>It does not quote a transfer GPA requirement, because those are set college by college.</li>
+        </ul>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="Transfer GPA questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/cumulative-gpa-calculator/" class="btn btn-ghost">Cumulative GPA calculator</a>
+        <a href="/college-gpa-calculator/" class="btn btn-ghost">College GPA calculator</a>
+        <a href="/how-colleges-recalculate-gpa/" class="btn btn-ghost">How colleges recalculate GPA</a>
+      </div>
+    </section>
+  </section>
+</Base>

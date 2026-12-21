@@ -1,0 +1,211 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { ANCHORS, LETTERS } from "../lib/grades";
+
+const title = "Percentage to GPA converter — 100-point average to a 4.0 scale | testivy";
+const description =
+  "Turn a 100-point average into a 4.0, 4.3 or 5.0 GPA using one stated method, see the letter grade it lands on, and read why the result is an estimate rather than an official conversion.";
+
+const table = LETTERS.map((letter) => ({ letter, pct: ANCHORS[letter] }));
+
+const faq = [
+  {
+    q: "How do I convert a percentage to a GPA?",
+    a: "There is no official conversion, because schools draw their letter-grade cutoffs in different places. This page uses one stated method: your percentage is placed between the letter midpoints in the table below, and the grade points of the letters on either side are interpolated. That makes the result reproducible and checkable, and it is still an estimate.",
+  },
+  {
+    q: "Why is 90% not simply 4.0?",
+    a: "Because a 90 is an A− at many US schools, not an A. A straight division would pretend the 100-point scale and the 4.0 scale have the same shape, and they do not: the 4.0 scale has 13 letter steps and the 100-point scale has a hundred.",
+  },
+  {
+    q: "What if my school's cutoffs differ?",
+    a: "Then this conversion will differ from your school's own GPA, and your school's is the one that counts on your transcript. If a college asks for a GPA, use the number your school reports; if it asks for your percentage, give the percentage.",
+  },
+  {
+    q: "Which scale should I choose?",
+    a: "The one the form or the transcript names. Nearly all US high schools report on a 4.0 scale, some private schools use 4.3, and weighted transcripts can run to 5.0. Converting into a scale nobody asked for only creates a number you then have to explain.",
+  },
+];
+
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebApplication", name: "Percentage to GPA converter", url: "https://testivy.com/percentage-to-gpa/", applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, description },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">Percentage to GPA</span>
+    </nav>
+
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      Percentage to GPA
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      A 100-point average into a 4.0, 4.3 or 5.0 GPA, using one method printed on this page. It is an estimate: no official
+      table exists, because schools set their own letter cutoffs.
+    </p>
+
+    <div class="mt-8 grid items-start gap-5 lg:grid-cols-[0.9fr_1.1fr]" data-pct-app>
+      <div class="card p-5 sm:p-7" data-reveal>
+        <label class="block">
+          <span class="text-sm font-semibold">Your average, out of 100</span>
+          <input class="field mt-2 text-lg" data-pct type="number" inputmode="decimal" min="0" max="100" step="0.1" value="88" />
+        </label>
+
+        <p class="mt-5 text-sm font-semibold">Convert to</p>
+        <div class="seg mt-2 flex-wrap" data-scale role="group" aria-label="Target scale">
+          <button type="button" class="seg-btn" data-value="4.0" aria-pressed="true">4.0</button>
+          <button type="button" class="seg-btn" data-value="4.3" aria-pressed="false">4.3</button>
+          <button type="button" class="seg-btn" data-value="5.0" aria-pressed="false">5.0</button>
+        </div>
+
+        <p class="mt-5 rounded-xl bg-paper px-4 py-3 text-xs leading-relaxed text-muted">
+          Interpolated between the letter midpoints in the table below. An estimate, not an official conversion.
+        </p>
+      </div>
+
+      <div class="grid gap-4" data-reveal data-reveal-delay="0.08">
+        <div class="card p-5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">Estimated GPA</p>
+          <div class="mt-2 flex items-end gap-1.5">
+            <span class="num text-[2.6rem] font-semibold leading-none text-brand" data-out-gpa aria-live="polite">—</span>
+            <span class="pb-1 text-sm text-muted" data-out-max>/ 4.00</span>
+          </div>
+          <p class="mt-2 text-xs text-muted" data-out-letter>Nearest letter: —</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">How this is calculated</p>
+          <p class="mt-2 rounded-lg bg-paper px-3 py-2 font-mono text-[0.75rem] leading-relaxed text-ink">
+            % → between two letter midpoints → interpolate points
+          </p>
+          <p class="mt-2 text-xs leading-relaxed text-muted">
+            Example: 88% is the midpoint for a B+ on this table, so it lands on 3.3 on a 4.0 scale.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-14 max-w-3xl" id="method">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">How this is calculated</h2>
+      <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <div class="card overflow-hidden">
+          <div class="border-b border-line px-5 py-4">
+            <p class="text-sm font-semibold text-ink">The anchors</p>
+            <p class="mt-1 text-xs text-muted">The percentage each letter is treated as, for conversion only.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-paper/70 text-[11px] uppercase tracking-wide text-muted">
+                <tr>
+                  <th scope="col" class="px-5 py-2.5 font-semibold">Letter</th>
+                  <th scope="col" class="px-5 py-2.5 font-semibold">Midpoint %</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line">
+                {table.map((row) => (
+                  <tr>
+                    <td class="px-5 py-2 font-semibold text-ink">{row.letter}</td>
+                    <td class="num px-5 py-2 text-ink-soft">{row.pct}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">Where these numbers come from</p>
+          <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+            They are this site's conversion anchors, not any school's cutoffs. They exist so a conversion between a
+            percentage, a letter and a grade-point number is reproducible and can be checked on the page. Your school's own
+            scale is the authority for your transcript, and the result here is labelled an estimate for that reason.
+          </p>
+        </div>
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">What this page does not do</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>It does not reproduce your school's GPA.</li>
+            <li>It does not apply a country-specific equivalence.</li>
+            <li>It does not estimate admission chances.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="Percentage to GPA questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/grade-converter/" class="btn btn-ghost">Grade converter</a>
+        <a href="/gpa-by-letter-grade/" class="btn btn-ghost">GPA by letter grade</a>
+        <a href="/gpa-calculator/" class="btn btn-ghost">GPA calculator</a>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    import { convert, ANCHORS, LETTERS, type ScaleId } from "../lib/grades";
+    import { tweenNumber, segmented, store, load } from "../lib/anim";
+
+    const KEY = "testivy.pctgpa.v1";
+    const app = document.querySelector<HTMLElement>("[data-pct-app]");
+
+    if (app) {
+      const input = app.querySelector<HTMLInputElement>("[data-pct]")!;
+      const scaleRoot = app.querySelector<HTMLElement>("[data-scale]")!;
+      const outGpa = app.querySelector<HTMLElement>("[data-out-gpa]")!;
+      const outMax = app.querySelector<HTMLElement>("[data-out-max]")!;
+      const outLetter = app.querySelector<HTMLElement>("[data-out-letter]")!;
+
+      let scale: ScaleId = "4.0";
+      const maxFor = (id: ScaleId) => (id === "100" ? 100 : Number(id));
+
+      const setScaleVisual = segmented(scaleRoot, (value) => {
+        scale = value as ScaleId;
+        render();
+      });
+
+      function render() {
+        const pct = Number(input.value);
+        outMax.textContent = `/ ${maxFor(scale).toFixed(2)}`;
+
+        if (!Number.isFinite(pct)) {
+          outGpa.textContent = "—";
+          outLetter.textContent = "Nearest letter: —";
+          return;
+        }
+
+        const clamped = Math.min(Math.max(pct, 0), 100);
+        const value = convert(clamped, "100", scale);
+        tweenNumber(outGpa, value, 2);
+
+        let nearest = LETTERS[0];
+        let best = Infinity;
+        for (const letter of LETTERS) {
+          const distance = Math.abs(ANCHORS[letter] - clamped);
+          if (distance < best) {
+            best = distance;
+            nearest = letter;
+          }
+        }
+        outLetter.textContent = `Nearest letter: ${nearest} (midpoint ${ANCHORS[nearest]}%)`;
+
+        store(KEY, { pct: input.value, scale });
+      }
+
+      input.addEventListener("input", render);
+      const saved = load<{ pct: string; scale: ScaleId }>(KEY);
+      if (saved) {
+        if (saved.pct) input.value = saved.pct;
+        scale = (["4.0", "4.3", "5.0"] as ScaleId[]).includes(saved.scale) ? saved.scale : "4.0";
+        setScaleVisual(scale);
+      }
+      render();
+    }
+  </script>
+</Base>

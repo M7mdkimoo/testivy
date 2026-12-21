@@ -1,0 +1,116 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+
+const title = "IB grades to GPA — what converts, and what does not | testivy";
+const description =
+  "How the IB Diploma's 1–7 subject grades and diploma score relate to a US GPA: there is no official conversion, here is why, and what universities that accept IB applicants actually ask for.";
+
+const faq = [
+  {
+    q: "Is there an official IB to GPA conversion?",
+    a: "No. The IB reports subject grades on its own scale and issues an official transcript of those grades; it does not publish a table that turns them into a US 4.0 GPA. Universities that accept IB applicants handle the comparison themselves, and many publish how they do it on their own admissions pages.",
+  },
+  {
+    q: "How should I report IB grades on a US application?",
+    a: "Report them as IB grades, subject by subject, and send the IB transcript. If a form demands a GPA and your school does not print one, ask your counselor what your school reports: many IB schools also keep an internal US-style GPA, and that number is the one to use rather than a conversion you calculated.",
+  },
+  {
+    q: "Do universities convert IB scores themselves?",
+    a: "Many do, and their published equivalences differ, which is exactly why a single conversion table cannot be right for all of them. Where a university publishes its own IB requirement or equivalence, that published rule is the one that applies to your application.",
+  },
+  {
+    q: "What does the IB itself publish?",
+    a: "Its curriculum structure, assessment approach and results services: the DP has six subject groups and a core of three required components, work is assessed against standards rather than against other students, and the IB issues transcripts and sends grades to universities. Nothing in that is a GPA.",
+  },
+];
+
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "Article", headline: "IB grades to GPA", url: "https://testivy.com/ib-grades-to-gpa/", description },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">IB grades to GPA</span>
+    </nav>
+
+    <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      IB grades to GPA: what converts, and what does not
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      The short answer is that nothing converts officially. The IB reports its own grades and issues its own transcript;
+      it does not publish a table that turns them into a US 4.0 GPA. This page explains what to send instead, and why a
+      converter cannot do it for you.
+    </p>
+
+    <section class="mt-10 max-w-3xl space-y-5">
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">Why there is no official conversion</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          The IB's own assessment pages describe a programme built on six subject groups and a core of three required
+          components, assessed against set standards rather than against the position of other students. That structure does
+          not map onto a credit-hour GPA: there are no credit hours to weight, and the grades are criterion-referenced
+          rather than ranked. Any 1–7 to 4.0 table you find is somebody's rule of thumb, not a standard.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">What to send instead</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-ink-soft">
+          <li>Your IB grades, subject by subject, as the IB reports them.</li>
+          <li>The official IB transcript: the IB issues transcripts and sends results to universities directly.</li>
+          <li>
+            If a form demands a GPA, ask your counselor what your school reports. Many IB schools keep an internal US-style
+            GPA as well, and that number comes from your school rather than from a conversion.
+          </li>
+        </ul>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">Where the rules actually live</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          With the universities. Many publish an IB requirement or equivalence on their own admissions pages, and those
+          published rules differ between institutions. Where a university states one, that statement is the rule for your
+          application; where it does not, the admissions office is the only place that can answer.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">Where this page's facts come from</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          From the International Baccalaureate's own published pages on the DP curriculum, assessment and results, linked
+          here:{" "}
+          <a href="https://www.ibo.org/programmes/diploma-programme/curriculum/" target="_blank" rel="noopener" class="underline decoration-line underline-offset-2 hover:text-ink">DP curriculum</a>,{" "}
+          <a href="https://www.ibo.org/programmes/diploma-programme/assessment-and-exams/" target="_blank" rel="noopener" class="underline decoration-line underline-offset-2 hover:text-ink">assessment and exams</a>,{" "}
+          <a href="https://www.ibo.org/programmes/diploma-programme/assessment-and-exams/getting-results/" target="_blank" rel="noopener" class="underline decoration-line underline-offset-2 hover:text-ink">getting results</a>.
+          This page quotes no conversion table, because the IB publishes none.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">What this page does not do</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+          <li>It does not give a 1–7 to GPA table, because there is no official one to give.</li>
+          <li>It does not guess what any university will do with your IB grades.</li>
+          <li>It does not estimate admission chances.</li>
+        </ul>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="IB questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/grade-converter/" class="btn btn-ghost">Convert a grading scale</a>
+        <a href="/how-to-calculate-gpa/" class="btn btn-ghost">How GPA is calculated</a>
+        <a href="/what-is-a-good-gpa/" class="btn btn-ghost">What is a good GPA?</a>
+      </div>
+    </section>
+  </section>
+</Base>
