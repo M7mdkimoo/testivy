@@ -1,0 +1,197 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { LETTERS, LETTER_SCALES } from "../lib/grades";
+
+const title = "How to calculate your GPA — the formula, worked examples, and the mistakes | testivy";
+const description =
+  "The GPA formula written out: grade points, credit hours, weighted versus unweighted, a worked example with four courses, and the three mistakes that make a hand-calculated GPA come out wrong.";
+
+const rows = [
+  { course: "Biology", credits: 4, letter: "A-" },
+  { course: "Statistics", credits: 3, letter: "B+" },
+  { course: "Writing", credits: 3, letter: "A" },
+  { course: "Chemistry lab", credits: 1, letter: "B" },
+] as const;
+
+const worked = rows.map((row) => {
+  const points = LETTER_SCALES["4.0"].points[row.letter];
+  return { ...row, points, product: points * row.credits };
+});
+
+const totalCredits = worked.reduce((sum, row) => sum + row.credits, 0);
+const totalPoints = worked.reduce((sum, row) => sum + row.product, 0);
+const weighted = totalPoints / totalCredits;
+const unweighted = worked.reduce((sum, row) => sum + row.points, 0) / worked.length;
+
+const faq = [
+  {
+    q: "What is the GPA formula?",
+    a: "GPA = the sum of (grade points × credit hours) ÷ the total credit hours. Grade points come from the letter: A = 4.0, A− = 3.7, B+ = 3.3, B = 3.0, and so on down to F = 0.0 on a 4.0 scale. The unweighted version drops the credit hours and divides by the number of courses.",
+  },
+  {
+    q: "Should I use weighted or unweighted?",
+    a: "Use the one your school prints on the transcript. Weighted means each grade is multiplied by credit hours (and sometimes by a bonus for honors or AP courses); unweighted means every course counts the same. The two numbers answer different questions and are not interchangeable.",
+  },
+  {
+    q: "Why does my hand-calculated GPA differ from my school's?",
+    a: "Usually one of three things: a course with zero credits that you counted as one, a pass/fail or withdrawn course that carries no grade points, or a weighting rule the school applies that you did not. Check the transcript's own credit column before you trust your arithmetic.",
+  },
+  {
+    q: "How do I calculate a cumulative GPA across terms?",
+    a: "Do not average the term GPAs. Convert each term back to points (term GPA × term credits), add the points, add the credits, and divide. That is the same as dividing all your grade points by all your credits, and it is the only version that survives terms of different sizes.",
+  },
+  {
+    q: "What is a 100-point average in GPA terms?",
+    a: "There is no official conversion. Schools that report a percentage do not publish a table that turns it into a 4.0 GPA, because the cutoffs differ. The grade converter on this site applies one stated method and labels the result an estimate.",
+  },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "How to calculate your GPA",
+    url: "https://testivy.com/how-to-calculate-gpa/",
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">How to calculate GPA</span>
+    </nav>
+
+    <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      How to calculate your GPA
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      One formula, four worked courses, and the three mistakes that make a hand-calculated GPA come out different from the
+      one on your transcript.
+    </p>
+
+    <section class="mt-10 max-w-3xl">
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">The formula</p>
+        <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+          GPA = Σ (grade points × credit hours) ÷ Σ credit hours
+        </p>
+        <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">
+          Grade points come from the letter grade, and the scale decides them: on a 4.0 scale A = 4.0, A− = 3.7, B+ = 3.3
+          and F = 0.0; on a 4.3 scale A+ = 4.3; on a 5.0 scale a top grade can be 5.0. Credit hours are the weight: a
+          four-credit course moves your GPA twice as much as a two-credit one.
+        </p>
+        <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">
+          The unweighted version drops the credit column entirely: add the grade points and divide by the number of graded
+          courses. Same grades, different question answered.
+        </p>
+      </div>
+
+      <div class="card mt-5 overflow-hidden" data-reveal>
+        <div class="border-b border-line px-5 py-4">
+          <p class="text-sm font-semibold text-ink">Worked example: four courses, 4.0 scale</p>
+          <p class="mt-1 text-xs text-muted">Weighted on the left of the total, unweighted on the right.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-paper/70 text-[11px] uppercase tracking-wide text-muted">
+              <tr>
+                <th scope="col" class="px-5 py-2.5 font-semibold">Course</th>
+                <th scope="col" class="px-3 py-2.5 font-semibold">Credits</th>
+                <th scope="col" class="px-3 py-2.5 font-semibold">Grade</th>
+                <th scope="col" class="px-3 py-2.5 font-semibold">Points</th>
+                <th scope="col" class="px-5 py-2.5 font-semibold">Points × credits</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              {
+                worked.map((row) => (
+                  <tr>
+                    <td class="px-5 py-2 font-medium text-ink">{row.course}</td>
+                    <td class="num px-3 py-2 text-ink-soft">{row.credits}</td>
+                    <td class="num px-3 py-2 text-ink-soft">{row.letter}</td>
+                    <td class="num px-3 py-2 text-ink-soft">{row.points.toFixed(1)}</td>
+                    <td class="num px-5 py-2 text-ink-soft">{row.product.toFixed(1)}</td>
+                  </tr>
+                ))
+              }
+              <tr class="bg-paper/40 font-semibold">
+                <td class="px-5 py-2.5 text-ink">Total</td>
+                <td class="num px-3 py-2.5 text-ink">{totalCredits}</td>
+                <td class="px-3 py-2.5"></td>
+                <td class="num px-3 py-2.5 text-ink">{worked.reduce((s, r) => s + r.points, 0).toFixed(1)}</td>
+                <td class="num px-5 py-2.5 text-ink">{totalPoints.toFixed(1)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid gap-3 border-t border-line p-5 sm:grid-cols-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-muted">Weighted GPA</p>
+            <p class="num mt-1 text-2xl font-semibold text-brand">{weighted.toFixed(2)}</p>
+            <p class="mt-1 text-xs text-muted">{totalPoints.toFixed(1)} ÷ {totalCredits} credit hours</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-muted">Unweighted GPA</p>
+            <p class="num mt-1 text-2xl font-semibold text-ink">{unweighted.toFixed(2)}</p>
+            <p class="mt-1 text-xs text-muted">
+              {worked.reduce((s, r) => s + r.points, 0).toFixed(1)} ÷ {worked.length} courses
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-5 p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">The three mistakes</p>
+        <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm text-ink-soft">
+          <li>
+            <span class="font-medium text-ink">Averaging term GPAs.</span> A 3.9 term of 12 credits and a 3.2 term of 18
+            credits do not average to 3.55. Convert to points first: (3.9 × 12 + 3.2 × 18) ÷ 30 = 3.48.
+          </li>
+          <li>
+            <span class="font-medium text-ink">Counting courses that carry no grade points.</span> Pass/fail, withdrawn
+            and transfer courses usually stay out of the GPA, and a zero-credit course adds nothing to either side of the
+            fraction.
+          </li>
+          <li>
+            <span class="font-medium text-ink">Applying a weighting rule the school does not use.</span> Honors and AP
+            bonuses are local policy. Adding a point for a course your school does not weight produces a number your
+            transcript will not match.
+          </li>
+        </ol>
+      </div>
+
+      <div class="card mt-5 p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">Where these numbers come from</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          The grade points in the example are the table this site uses everywhere: {LETTERS.slice(0, 6).map((letter) => `${letter} = ${LETTER_SCALES["4.0"].points[letter].toFixed(1)}`).join(", ")}, continuing to F = 0.0. They are the common US 4.0 table, not a rule any one school publishes: your transcript and your registrar's scale are the authority, and the calculators on this site let you pick 4.0, 4.3, 5.0 or 100-point.
+        </p>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="GPA calculation questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Do it with a calculator</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/gpa-calculator/" class="btn btn-ghost">GPA calculator</a>
+        <a href="/weighted-gpa-calculator/" class="btn btn-ghost">Weighted GPA with honors and AP</a>
+        <a href="/cumulative-gpa-calculator/" class="btn btn-ghost">Cumulative GPA calculator</a>
+        <a href="/college-gpa-calculator/" class="btn btn-ghost">College GPA calculator</a>
+      </div>
+    </section>
+  </section>
+</Base>
