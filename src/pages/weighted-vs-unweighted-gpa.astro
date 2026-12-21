@@ -1,0 +1,176 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { LETTER_SCALES } from "../lib/grades";
+
+const title = "Weighted vs unweighted GPA — what the difference means on your transcript | testivy";
+const description =
+  "The difference between a weighted and an unweighted GPA, worked through with the same four courses on both, when each one matters, and why a 4.6 at one school can mean less than a 3.9 at another.";
+
+const courses = [
+  { course: "AP Biology", credits: 4, letter: "A-", level: "AP" },
+  { course: "English (honors)", credits: 3, letter: "B+", level: "Honors" },
+  { course: "Algebra II", credits: 3, letter: "A", level: "Regular" },
+  { course: "Chemistry lab", credits: 1, letter: "B", level: "Regular" },
+] as const;
+
+const worked = courses.map((course) => {
+  const base = LETTER_SCALES["4.0"].points[course.letter];
+  const bonus = course.level === "AP" ? 1 : course.level === "Honors" ? 0.5 : 0;
+  return { ...course, base, bonus, weightedPoints: base + bonus };
+});
+
+const credits = worked.reduce((sum, row) => sum + row.credits, 0);
+const unweighted = worked.reduce((sum, row) => sum + row.base * row.credits, 0) / credits;
+const weighted = worked.reduce((sum, row) => sum + row.weightedPoints * row.credits, 0) / credits;
+
+const faq = [
+  {
+    q: "What is the difference between weighted and unweighted GPA?",
+    a: "An unweighted GPA treats every course the same: an A is 4.0 whether it came from AP Biology or a study hall. A weighted GPA adds a bonus to harder courses, usually +0.5 for honors and +1.0 for AP or IB, so the same grades can produce a number above 4.0.",
+  },
+  {
+    q: "Which GPA do colleges look at?",
+    a: "Both, and often neither as printed. Many colleges recalculate a GPA of their own from your transcript, commonly unweighted and commonly counting only core academic courses, because weighting rules differ from district to district. Your school's profile, which your counselor sends, tells them how to read your scale.",
+  },
+  {
+    q: "Is a higher weighted GPA always better?",
+    a: "Not as a comparison across schools. A 4.6 at a school that adds a full point for every honors course is not the same achievement as a 4.6 at a school that adds nothing. Within one school, the weighted number is a fair summary of how hard your schedule was; across schools it is not.",
+  },
+  {
+    q: "Does a weighted GPA above 4.0 look wrong on an application?",
+    a: "No, as long as the form makes clear which scale it is on. A 4.6 printed without a scale invites a misreading; the same number with \"weighted, 5.0 scale\" is unambiguous, and your transcript will show the same thing.",
+  },
+  {
+    q: "Can I convert a weighted GPA to an unweighted one?",
+    a: "Only by going back to the individual grades, because the bonus has to be removed course by course. The weighted GPA calculator on this site does that: switch the bonuses to zero and it reports the unweighted result for the same courses.",
+  },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "Weighted vs unweighted GPA",
+    url: "https://testivy.com/weighted-vs-unweighted-gpa/",
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">Weighted vs unweighted GPA</span>
+    </nav>
+
+    <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      Weighted vs unweighted GPA
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      Same four courses, two different numbers. The difference is the bonus your school adds for harder courses, and it is
+      the reason a 4.6 at one high school can mean less than a 3.9 at another.
+    </p>
+
+    <section class="mt-10 max-w-3xl">
+      <div class="card overflow-hidden" data-reveal>
+        <div class="border-b border-line px-5 py-4">
+          <p class="text-sm font-semibold text-ink">The same courses, both ways</p>
+          <p class="mt-1 text-xs text-muted">Honors +0.5, AP +1.0, 4.0 base: the most common US rule.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-paper/70 text-[11px] uppercase tracking-wide text-muted">
+              <tr>
+                <th scope="col" class="px-5 py-2.5 font-semibold">Course</th>
+                <th scope="col" class="px-3 py-2.5 font-semibold">Credits</th>
+                <th scope="col" class="px-3 py-2.5 font-semibold">Grade</th>
+                <th scope="col" class="px-3 py-2.5 font-semibold">Unweighted</th>
+                <th scope="col" class="px-5 py-2.5 font-semibold">Weighted</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              {
+                worked.map((row) => (
+                  <tr>
+                    <td class="px-5 py-2 font-medium text-ink">{row.course}</td>
+                    <td class="num px-3 py-2 text-ink-soft">{row.credits}</td>
+                    <td class="num px-3 py-2 text-ink-soft">{row.letter}</td>
+                    <td class="num px-3 py-2 text-ink-soft">{row.base.toFixed(1)}</td>
+                    <td class="num px-5 py-2 text-ink-soft">
+                      {row.weightedPoints.toFixed(1)}
+                      {row.bonus > 0 && <span class="ml-1 text-[11px] text-muted">(+{row.bonus})</span>}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <div class="grid gap-3 border-t border-line p-5 sm:grid-cols-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-muted">Unweighted GPA</p>
+            <p class="num mt-1 text-2xl font-semibold text-ink">{unweighted.toFixed(2)}</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-muted">Weighted GPA</p>
+            <p class="num mt-1 text-2xl font-semibold text-brand">{weighted.toFixed(2)}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-5 p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">What the two numbers are for</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-ink-soft">
+          <li>
+            <span class="font-medium text-ink">Unweighted</span> answers "how well did this student do in the courses they
+            took", on a scale that is the same everywhere.
+          </li>
+          <li>
+            <span class="font-medium text-ink">Weighted</span> answers "how well did they do in courses of this difficulty",
+            and it only means something inside the school that set the bonus.
+          </li>
+          <li>
+            <span class="font-medium text-ink">Colleges</span> usually want both, plus the school profile that explains the
+            scale. Many recalculate unweighted, from core courses only, before comparing applicants.
+          </li>
+        </ul>
+      </div>
+
+      <div class="card mt-5 p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">How this is calculated, and where the numbers come from</p>
+        <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+          unweighted = Σ (points × credits) ÷ Σ credits<br />
+          weighted = Σ ((points + bonus) × credits) ÷ Σ credits
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          Grade points are the common US 4.0 table (A = 4.0, A− = 3.7, B+ = 3.3 … F = 0.0). The bonuses are not a national
+          standard: +0.5 for honors and +1.0 for AP or IB is the most common pattern, and it is used here so the arithmetic
+          is visible. Your school's own rule, printed on your transcript or in the school profile, is the one that counts.
+        </p>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="Weighted and unweighted questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/weighted-gpa-calculator/" class="btn btn-ghost">Weighted GPA calculator</a>
+        <a href="/how-to-calculate-gpa/" class="btn btn-ghost">How GPA is calculated</a>
+        <a href="/grade-converter/" class="btn btn-ghost">Convert a grading scale</a>
+      </div>
+    </section>
+  </section>
+</Base>

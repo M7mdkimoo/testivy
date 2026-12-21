@@ -1,0 +1,162 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { SCHOOLS_CDS, CDS_YEAR, METHOD_ACCEPTANCE, acceptanceRate } from "../lib/schools-cds";
+
+const title = "Ivy League acceptance rates 2025-26, from each school's own data | testivy";
+const description =
+  "Acceptance rates for all eight Ivy League schools, computed from the applicants and admits each school reports in item C1 of its own 2025-26 Common Data Set, with every file linked and the arithmetic shown.";
+
+const rows = SCHOOLS_CDS.map((school) => ({
+  ...school,
+  rate: acceptanceRate(school),
+})).sort((a, b) => a.rate - b.rate);
+
+const tightest = rows[0];
+const widest = rows[rows.length - 1];
+const totalApplied = rows.reduce((sum, row) => sum + row.applied, 0);
+const totalAdmitted = rows.reduce((sum, row) => sum + row.admitted, 0);
+
+const faq = [
+  {
+    q: "What are the Ivy League acceptance rates?",
+    a: `For the Fall 2025 entering class, as each school reports it in its own Common Data Set: ${rows.map((row) => `${row.name} ${row.rate.toFixed(2)}%`).join(", ")}. Each figure is admitted students divided by applicants, both taken from item C1 of that school's file.`,
+  },
+  {
+    q: "Which Ivy League school is the hardest to get into?",
+    a: `${tightest.name} reports the lowest rate in this edition, ${tightest.rate.toFixed(2)}% (${tightest.admitted.toLocaleString("en-US")} admits from ${tightest.applied.toLocaleString("en-US")} applicants), and ${widest.name} the highest at ${widest.rate.toFixed(2)}%. A rate describes one year's applicant pool, not the difficulty for any one person: the same school can admit a quarter of one applicant's list and none of another's.`,
+  },
+  {
+    q: "Why do these numbers differ from what other sites show?",
+    a: "Because they may be quoting a different year, a different pool, or a rounded figure. This page uses one edition, 2025-26, and computes the rate from the two counts the school itself reports, so every number can be checked against the linked file. Where a school reports a different figure for a subset, such as Columbia's College and Engineering only, the page says so.",
+  },
+  {
+    q: "Do acceptance rates tell me my chances?",
+    a: "No. A rate is the average over a whole pool, and no page on this site estimates an individual's odds. What the same files do report, and this site shows, is the shape of the admitted class: reported GPA averages where published, the share who entered with a 4.0, and middle-50% test scores.",
+  },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    url: "https://testivy.com/ivy-league-acceptance-rate/",
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">Ivy League acceptance rates</span>
+    </nav>
+
+    <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      Ivy League acceptance rates, computed from each school's own numbers
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      Every rate below is admitted students divided by applicants, both taken from item C1 of that school's Common Data Set
+      for {CDS_YEAR}. The counts are printed next to the rate so you can check the division yourself.
+    </p>
+
+    <div class="mt-8 grid gap-3 sm:grid-cols-3" data-reveal data-reveal-delay="0.08">
+      <div class="card p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-muted">Applicants, all eight</p>
+        <p class="num mt-2 text-2xl font-semibold text-ink">{totalApplied.toLocaleString("en-US")}</p>
+        <p class="mt-1 text-xs text-muted">Fall 2025 entering class</p>
+      </div>
+      <div class="card p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-muted">Admitted, all eight</p>
+        <p class="num mt-2 text-2xl font-semibold text-ink">{totalAdmitted.toLocaleString("en-US")}</p>
+        <p class="mt-1 text-xs text-muted">sum of the eight published counts</p>
+      </div>
+      <div class="card p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-muted">Range</p>
+        <p class="num mt-2 text-2xl font-semibold text-ink">{tightest.rate.toFixed(2)}–{widest.rate.toFixed(2)}%</p>
+        <p class="mt-1 text-xs text-muted">lowest to highest rate</p>
+      </div>
+    </div>
+
+    <ul class="mt-6 grid gap-3">
+      {
+        rows.map((row) => (
+          <li class="card p-4 sm:p-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <a href={`/schools/${row.slug}/`} class="font-display text-lg font-semibold tracking-[-0.01em] hover:text-brand">
+                {row.name}
+              </a>
+              <p class="num text-xl font-semibold text-brand">{row.rate.toFixed(2)}%</p>
+            </div>
+            <div class="relative mt-3 h-2 rounded-full bg-paper">
+              <span class="absolute inset-y-0 left-0 rounded-full bg-brand/60" style={`width: ${Math.max(1.5, row.rate)}%`}></span>
+            </div>
+            <p class="mt-2 text-xs text-muted">
+              {row.admitted.toLocaleString("en-US")} admitted of {row.applied.toLocaleString("en-US")} applicants · Common Data Set {row.cdsYear}
+            </p>
+            {row.note && <p class="mt-1 text-xs leading-relaxed text-muted">{row.note}</p>}
+          </li>
+        ))
+      }
+    </ul>
+
+    <section class="mt-14 max-w-3xl" id="sources">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">How this is calculated, and where the numbers come from</h2>
+      <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">Admitted ÷ applied</p>
+          <p class="mt-3">{METHOD_ACCEPTANCE}</p>
+          <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+            {tightest.admitted.toLocaleString("en-US")} ÷ {tightest.applied.toLocaleString("en-US")} = {tightest.rate.toFixed(2)}% ({tightest.name})
+          </p>
+        </div>
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">The files</p>
+          <ul class="mt-3 space-y-2 text-sm">
+            {
+              SCHOOLS_CDS.map((school) => (
+                <li class="flex flex-wrap items-baseline gap-x-2">
+                  <span class="font-medium text-ink">{school.name}:</span>
+                  <a href={school.sourceUrl} target="_blank" rel="noopener" class="underline decoration-line underline-offset-2 hover:text-ink">
+                    Common Data Set {school.cdsYear}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">What a rate does not mean</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>It is not your chance of admission, and no page on this site estimates one.</li>
+            <li>It is one year's pool, not a fixed property of the school.</li>
+            <li>It says nothing about who was admitted: the same files report GPA and test ranges, which this site shows separately.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="Acceptance rate questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/ivy-league-gpa-requirements/" class="btn btn-ghost">Ivy League GPA requirements</a>
+        <a href="/schools/" class="btn btn-ghost">All eight, one table</a>
+        <a href="/deadlines/" class="btn btn-ghost">Application deadlines</a>
+      </div>
+    </section>
+  </section>
+</Base>

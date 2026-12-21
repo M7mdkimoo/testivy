@@ -1,0 +1,188 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { SCHOOLS_CDS, CDS_YEAR, CDS_SOURCE_NOTE, acceptanceRate, rangeText } from "../lib/schools-cds";
+
+const title = "Ivy League GPA requirements — what the eight schools actually publish | testivy";
+const description =
+  "None of the eight Ivy League schools publishes a minimum GPA. Here is what they do publish: the average high school GPA and the share who entered with a 4.0, from each school's own 2025-26 Common Data Set, with every file linked.";
+
+const rows = SCHOOLS_CDS.map((school) => ({
+  ...school,
+  rate: acceptanceRate(school),
+  gpa: school.gpaAverage === null ? "not published" : school.gpaAverage.toFixed(2),
+  four: school.gpaFourZero === null ? "—" : `${school.gpaFourZero}%`,
+  sat: school.satComposite ? rangeText(school.satComposite) : school.satEbrw ? `${school.satEbrw.low}–${school.satEbrw.high}` : "not published",
+}));
+
+const published = rows.filter((row) => row.gpaAverage !== null);
+const averageOfPublished =
+  published.reduce((sum, row) => sum + (row.gpaAverage as number), 0) / published.length;
+
+const faq = [
+  {
+    q: "Do Ivy League schools have a GPA requirement?",
+    a: "None of the eight publishes a minimum GPA, and none promises admission above a cutoff. What they publish is the shape of the class that enrolled: the average high school GPA where they report one, the share who entered with a 4.0, and the middle 50% of test scores. Those are facts about admitted students, not requirements.",
+  },
+  {
+    q: "What is the average GPA for Ivy League schools?",
+    a: `Four of the eight publish an average high school GPA in their 2025-26 Common Data Set: ${published.map((row) => `${row.name} ${(row.gpaAverage as number).toFixed(2)}`).join(", ")}. Their plain average is ${averageOfPublished.toFixed(2)}, which is a number this page computes from four published figures, not a target anyone sets. Yale, Brown, Dartmouth and Cornell leave the GPA items blank, so no figure can be quoted for them.`,
+  },
+  {
+    q: "What GPA do you need for Harvard?",
+    a: "Harvard publishes no minimum. Its 2025-26 Common Data Set reports an average high school GPA of 4.22 for enrolled first-years, with 74.7% entering with a 4.0. That describes the class that arrived, and Harvard's own file is linked on this page and on its school page.",
+  },
+  {
+    q: "Is a 4.0 enough?",
+    a: "A 4.0 does not decide anything by itself: at every one of the eight, most admitted students have one, and most applicants with one are still not admitted. The share who entered with a 4.0 ranges from 59% to 74.9% at the four schools that publish it, while acceptance rates run from 4.18% to 8.38%.",
+  },
+  {
+    q: "Where do these numbers come from?",
+    a: `From each school's own Common Data Set for ${CDS_YEAR}, the annual statistical report the school publishes about its applicants and entering class. Every figure is linked to the file it came from, and a blank stays blank.`,
+  },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    url: "https://testivy.com/ivy-league-gpa-requirements/",
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">Ivy League GPA requirements</span>
+    </nav>
+
+    <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      Ivy League GPA requirements: what the eight schools actually publish
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      There is no minimum GPA at any of the eight. There is a published average, and a share of the class who arrived with a
+      4.0, in each school's own Common Data Set for {CDS_YEAR}. This page puts those side by side and links every file.
+    </p>
+
+    <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal data-reveal-delay="0.08">
+      <div class="card p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-muted">Published minimums</p>
+        <p class="num mt-2 text-3xl font-semibold text-ink">0</p>
+        <p class="mt-1 text-xs text-muted">of the eight</p>
+      </div>
+      <div class="card p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-muted">Schools publishing an average GPA</p>
+        <p class="num mt-2 text-3xl font-semibold text-ink">{published.length}</p>
+        <p class="mt-1 text-xs text-muted">of the eight</p>
+      </div>
+      <div class="card p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-muted">Average of those averages</p>
+        <p class="num mt-2 text-3xl font-semibold text-ink">{averageOfPublished.toFixed(2)}</p>
+        <p class="mt-1 text-xs text-muted">computed on this page, not published by anyone</p>
+      </div>
+      <div class="card p-5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-muted">Acceptance range</p>
+        <p class="num mt-2 text-3xl font-semibold text-ink">
+          {Math.min(...rows.map((r) => r.rate)).toFixed(1)}–{Math.max(...rows.map((r) => r.rate)).toFixed(1)}%
+        </p>
+        <p class="mt-1 text-xs text-muted">admitted ÷ applied, CDS item C1</p>
+      </div>
+    </div>
+
+    <div class="card mt-6 overflow-hidden" data-reveal>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-paper/70 text-[11px] uppercase tracking-wide text-muted">
+            <tr>
+              <th scope="col" class="px-5 py-3 font-semibold">School</th>
+              <th scope="col" class="px-3 py-3 font-semibold">Avg GPA</th>
+              <th scope="col" class="px-3 py-3 font-semibold">Entered with 4.0</th>
+              <th scope="col" class="px-3 py-3 font-semibold">SAT middle 50%</th>
+              <th scope="col" class="px-5 py-3 font-semibold">Acceptance</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {
+              rows.map((row) => (
+                <tr>
+                  <td class="px-5 py-3">
+                    <a href={`/schools/${row.slug}/`} class="font-semibold text-ink hover:text-brand">{row.name}</a>
+                  </td>
+                  <td class="num px-3 py-3 text-ink-soft">{row.gpa}</td>
+                  <td class="num px-3 py-3 text-ink-soft">{row.four}</td>
+                  <td class="num px-3 py-3 text-ink-soft">{row.sat}</td>
+                  <td class="num px-5 py-3 text-ink-soft">{row.rate.toFixed(2)}%</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <section class="mt-14 max-w-3xl" id="sources">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">How this is calculated, and where the numbers come from</h2>
+      <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">The average of the four published averages</p>
+          <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+            ({published.map((row) => (row.gpaAverage as number).toFixed(2)).join(" + ")}) ÷ {published.length} = {averageOfPublished.toFixed(2)}
+          </p>
+          <p class="mt-3">
+            It is arithmetic on four published figures, shown so you can check it. It is not a benchmark, a cutoff or a
+            statement about any applicant, and it leaves out the four schools that publish nothing.
+          </p>
+        </div>
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">The files</p>
+          <p class="mt-3">{CDS_SOURCE_NOTE}</p>
+          <ul class="mt-3 space-y-2 text-sm">
+            {
+              SCHOOLS_CDS.map((school) => (
+                <li class="flex flex-wrap items-baseline gap-x-2">
+                  <span class="font-medium text-ink">{school.name}:</span>
+                  <a href={school.sourceUrl} target="_blank" rel="noopener" class="underline decoration-line underline-offset-2 hover:text-ink">
+                    Common Data Set {school.cdsYear}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">What this page does not do</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>It does not give a required GPA, because none exists to give.</li>
+            <li>It does not estimate your chance of admission, and no page on this site will.</li>
+            <li>It does not fill the four blanks with estimates.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="Ivy League GPA questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/ivy-league-acceptance-rate/" class="btn btn-ghost">Ivy League acceptance rates</a>
+        <a href="/compare/" class="btn btn-ghost">Your GPA next to all eight</a>
+        <a href="/schools/" class="btn btn-ghost">All eight, one table</a>
+      </div>
+    </section>
+  </section>
+</Base>
