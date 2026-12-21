@@ -1,0 +1,120 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { SCHOOLS_CDS, CDS_YEAR, CDS_SOURCE_NOTE, acceptanceRate } from "../lib/schools-cds";
+
+const title = "Does your GPA matter for college? Where it counts, and where it stops | testivy";
+const description =
+  "Where a GPA actually enters a college application: the transcript and school profile, the recalculated GPA many colleges make, scholarship and program rules, and what the published admitted-class figures do and do not tell you.";
+
+const harvard = SCHOOLS_CDS.find((school) => school.slug === "harvard")!;
+const cornell = SCHOOLS_CDS.find((school) => school.slug === "cornell")!;
+
+const faq = [
+  {
+    q: "Does GPA matter for college admissions?",
+    a: "Yes, and not as a single number. Colleges read your transcript course by course, in the context of your school's grading scale, which your counselor sends in a school profile. Many also recalculate a GPA of their own, often unweighted and often counting only core academic courses, which is why the number your school prints is not always the number they compare.",
+  },
+  {
+    q: "Is a high GPA enough?",
+    a: "No. At the eight Ivy League schools the share of the entering class who arrived with a 4.0 ranges from 59% to 74.9% where published, while acceptance rates run from 4.18% to 8.38%. Most applicants with a 4.0 are still not admitted, so a GPA is one input among several, including course rigor, test scores where submitted, and everything else in the application.",
+  },
+  {
+    q: "Do colleges use the GPA my high school prints?",
+    a: "Sometimes, but many do not. Because weighting rules differ from district to district, a recalculated unweighted GPA is easier to compare across schools. That is also why a weighted 4.6 is not automatically stronger than a 3.9 at a school that weights nothing.",
+  },
+  {
+    q: "Does GPA matter after admission?",
+    a: "It can: scholarships, honors programs, some majors and graduate or professional school applications set their own GPA rules, and those rules are published by the institution that sets them. This page does not guess at them; check the program's own page.",
+  },
+  {
+    q: "Where do the figures on this page come from?",
+    a: `From each school's own Common Data Set for ${CDS_YEAR}, linked on the school pages. The ranges quoted here are the published figures, not estimates, and where a school publishes no GPA it is left out rather than filled in.`,
+  },
+];
+
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "Article", headline: "Does your GPA matter for college?", url: "https://testivy.com/does-gpa-matter-for-college/", description },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">Does GPA matter for college?</span>
+    </nav>
+
+    <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      Does your GPA matter for college?
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      Yes, but not as one number on a form. Here is where a GPA actually enters the process, where it stops mattering, and
+      what the published figures from the schools themselves can and cannot tell you.
+    </p>
+
+    <section class="mt-10 max-w-3xl space-y-5">
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">1. Your transcript, read course by course</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          Most US applications ask for your courses and the grades you earned in them, year by year, and your counselor
+          sends a school report that includes your school's grading scale. That context is why two students with the same
+          printed GPA can be read differently: a 3.9 with six AP courses and a 3.9 with none are not the same record.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">2. The recalculated GPA</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          Many colleges compute a GPA of their own, often unweighted and often from core academic courses only, because
+          weighting rules are local. That is the number that gets compared across applicants, and it is usually not the
+          weighted figure on your transcript. The weighted GPA calculator on this site can show you both for the same
+          courses.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">3. What the published class looks like</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          Each school's Common Data Set reports the shape of the class that enrolled. Two examples from the {CDS_YEAR}{" "}
+          edition: {harvard.name} reports an average high school GPA of {harvard.gpaAverage?.toFixed(2)} with{" "}
+          {harvard.gpaFourZero}% entering with a 4.0 and a {acceptanceRate(harvard).toFixed(2)}% acceptance rate;{" "}
+          {cornell.name} publishes no GPA figure at all and reports a {acceptanceRate(cornell).toFixed(2)}% acceptance rate.
+          Both are facts about who enrolled, not thresholds.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">4. Where it keeps mattering</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          After admission, GPA rules come back in specific places: merit scholarships, honors programs, some majors with
+          progression requirements, and graduate or professional school applications. Each of those sets its own rule and
+          publishes it, so the number that matters there is the one that program names, not a general benchmark.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">Where these numbers come from</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">{CDS_SOURCE_NOTE}</p>
+        <p class="mt-2 text-sm text-ink-soft">
+          The two examples above are linked on their school pages:{" "}
+          <a href="/schools/harvard/" class="underline decoration-line underline-offset-2 hover:text-ink">Harvard</a> and{" "}
+          <a href="/schools/cornell/" class="underline decoration-line underline-offset-2 hover:text-ink">Cornell</a>.
+        </p>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="GPA and college questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/ivy-league-gpa-requirements/" class="btn btn-ghost">Ivy League GPA requirements</a>
+        <a href="/weighted-vs-unweighted-gpa/" class="btn btn-ghost">Weighted vs unweighted GPA</a>
+        <a href="/compare/" class="btn btn-ghost">Your GPA next to all eight</a>
+      </div>
+    </section>
+  </section>
+</Base>

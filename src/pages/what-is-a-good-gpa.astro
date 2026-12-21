@@ -1,0 +1,123 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { SCHOOLS_CDS, CDS_YEAR, acceptanceRate } from "../lib/schools-cds";
+
+const title = "What is a good GPA? Good compared to what | testivy";
+const description =
+  "A good GPA is only meaningful against three things: the scale your school uses, the schools you are applying to, and the program. Here is how to read your own number with the published figures from each school's Common Data Set.";
+
+const withGpa = SCHOOLS_CDS.filter((school) => school.gpaAverage !== null);
+const sorted = [...withGpa].sort((a, b) => (b.gpaAverage as number) - (a.gpaAverage as number));
+
+const faq = [
+  {
+    q: "What is a good GPA?",
+    a: "There is no universal number, because the question needs a comparison. Against your own school's scale, a good GPA is one above the middle of your class in courses of the difficulty colleges expect. Against a specific college, the only published comparison is the profile of the class that enrolled, which each school reports in its Common Data Set. Against a program or scholarship, the rule that matters is the one it publishes.",
+  },
+  {
+    q: "Is a 3.5 GPA good?",
+    a: "It is a solid unweighted GPA at most US high schools, and it is below the average of the entering class at the four Ivy League schools that publish an average, which range from 3.90 to 4.25 in the 2025-26 edition. That does not make it weak: those four admit between 4.18% and 4.92% of applicants, so almost everyone is below their average and almost everyone is turned down.",
+  },
+  {
+    q: "Is a 4.0 GPA good?",
+    a: "It is the top of an unweighted 4.0 scale, and it is common among applicants to selective colleges: 59% to 74.9% of the entering classes at the four Ivy League schools that publish the figure arrived with one. A 4.0 puts you in the pool; it does not decide the outcome, because most of the pool is not admitted.",
+  },
+  {
+    q: "What if my school uses a 100-point scale?",
+    a: "Then your number is not comparable with a 4.0 GPA without a conversion, and there is no official one. The grade converter on this site applies a stated method and labels the result an estimate; colleges that want a 4.0 number usually recalculate it themselves from your transcript.",
+  },
+  {
+    q: "Where do these figures come from?",
+    a: `From each school's own Common Data Set for ${CDS_YEAR}. Four of the eight publish an average high school GPA and the share who entered with a 4.0; the other four leave those items blank, and this site does not fill the gap.`,
+  },
+];
+
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "Article", headline: "What is a good GPA?", url: "https://testivy.com/what-is-a-good-gpa/", description },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">What is a good GPA?</span>
+    </nav>
+
+    <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      What is a good GPA?
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      Good compared to what. A GPA means something only against the scale your school uses, the schools you are applying
+      to, and the program you want. This page takes those three in turn and uses published figures rather than a benchmark
+      nobody set.
+    </p>
+
+    <section class="mt-10 max-w-3xl space-y-5">
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">1. Against your own school</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          A 3.7 at a school that weights nothing is a different record from a 3.7 at a school that adds a point for every
+          honors course. The comparison that means something inside your school is your GPA next to your class rank and the
+          difficulty of your schedule, which is exactly what your counselor's school profile gives colleges.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">2. Against a specific college</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          The only published comparison is the profile of the class that enrolled. In the {CDS_YEAR} Common Data Sets, the
+          four Ivy League schools that publish an average high school GPA report:
+        </p>
+        <ul class="mt-3 space-y-1 text-sm text-ink-soft">
+          {
+            sorted.map((school) => (
+              <li>
+                <a href={`/schools/${school.slug}/`} class="font-medium text-ink underline decoration-line underline-offset-2 hover:text-brand">
+                  {school.name}
+                </a>
+                : {school.gpaAverage?.toFixed(2)}, {school.gpaFourZero}% with a 4.0, {acceptanceRate(school).toFixed(2)}% admitted
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          Read the last number with the first: these are the averages of classes that admitted fewer than one applicant in
+          twenty.
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">3. Against the program or the money</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          Scholarships, honors programs and some majors publish their own GPA rules, and those rules are the only ones that
+          decide anything there. This site does not guess at them: when a program names a number, that number is the
+          answer, and it belongs to the program rather than to a general idea of "good".
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <p class="text-sm font-semibold text-ink">What this page does not do</p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+          <li>It does not set a benchmark or call a GPA good or bad in the abstract.</li>
+          <li>It does not estimate admission chances at any school.</li>
+          <li>It does not quote a figure a school did not publish.</li>
+        </ul>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="GPA questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/compare/" class="btn btn-ghost">Your GPA next to all eight</a>
+        <a href="/does-gpa-matter-for-college/" class="btn btn-ghost">Does GPA matter for college?</a>
+        <a href="/gpa-goal-planner/" class="btn btn-ghost">GPA goal planner</a>
+      </div>
+    </section>
+  </section>
+</Base>
