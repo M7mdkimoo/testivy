@@ -1,0 +1,201 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+
+const title = "High school GPA calculator — four years, credit-weighted | testivy";
+const description =
+  "Work out your high school GPA from the four year-end GPAs and credit loads on your transcript, see how much each year pulls the total, and check the arithmetic behind the number your school prints.";
+
+const faq = [
+  {
+    q: "How is a high school GPA calculated across four years?",
+    a: "The same way as any cumulative GPA: each year contributes its GPA multiplied by its credit hours, and the total is divided by all four years' credits. Averaging the four year GPAs instead gives a different and usually wrong answer, because senior year often carries fewer credits than junior year.",
+  },
+  {
+    q: "Should I use the weighted or unweighted year GPAs?",
+    a: "Use whichever your transcript reports, and say which one when you quote the result. If your school prints both, run the calculation twice: the weighted number will be higher and is only comparable with other students at your own school.",
+  },
+  {
+    q: "What if my school gives credits per course, not per year?",
+    a: "Then add the year's courses up first: each course is its credit hours, and the year's credit total is the sum. The GPA calculator on this site does that course by course, which is the more precise route if you have the individual grades.",
+  },
+  {
+    q: "Does senior year count?",
+    a: "It counts in your final high school GPA, and colleges see your senior schedule and your midyear grades. Many admissions decisions are made before senior year ends, which is why a midyear report is part of most applications.",
+  },
+];
+
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebApplication", name: "High school GPA calculator", url: "https://testivy.com/high-school-gpa-calculator/", applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, description },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">High school GPA calculator</span>
+    </nav>
+
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      High school GPA calculator
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      Four years, four GPAs, four credit loads. This is the calculation behind the number on your transcript, and it shows
+      how much each year pulls the total.
+    </p>
+
+    <div class="mt-8 grid items-start gap-5 lg:grid-cols-[1fr_1fr]" data-hs-app>
+      <div class="card p-5 sm:p-7" data-reveal>
+        <div class="hidden grid-cols-[1fr_7rem_7rem] gap-2 px-3 text-[11px] font-semibold uppercase tracking-wide text-muted sm:grid">
+          <span>Year</span>
+          <span>Year GPA</span>
+          <span>Credits</span>
+        </div>
+        <div class="mt-2 space-y-2" data-rows></div>
+        <p class="mt-4 text-xs leading-relaxed text-muted">
+          Use the year-end GPA and credit total from your transcript. Leave a year blank if it has not happened yet.
+        </p>
+      </div>
+
+      <div class="grid gap-4" data-reveal data-reveal-delay="0.08">
+        <div class="card p-5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">Cumulative high school GPA</p>
+          <div class="mt-2 flex items-end gap-1.5">
+            <span class="num text-[2.6rem] font-semibold leading-none text-brand" data-out-gpa aria-live="polite">—</span>
+            <span class="pb-1 text-sm text-muted">/ 4.00</span>
+          </div>
+          <p class="mt-2 text-xs text-muted"><span data-out-credits>0</span> credits across <span data-out-years>0</span> years</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">What each year contributes</p>
+          <ul class="mt-2 space-y-1 text-xs text-muted" data-out-list></ul>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-14 max-w-3xl" id="method">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">How this is calculated</h2>
+      <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">Credit-weighted, year by year</p>
+          <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+            GPA = Σ (year GPA × year credits) ÷ Σ year credits
+          </p>
+          <p class="mt-3">
+            Example: 3.40 over 7 credits, 3.70 over 7, 3.55 over 6 and 3.80 over 5 gives 89.95 ÷ 25 = 3.60. The plain
+            average of the four GPAs would say 3.61, which is why the credits have to be in the formula.
+          </p>
+        </div>
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">Where the numbers come from</p>
+          <p class="mt-3 text-sm">
+            From your transcript. This page does not convert anything: the year GPAs and credits you enter are the ones your
+            school reports, and the result is their credit-weighted combination. If your school reports percentages, convert
+            them first with the grade converter and treat the result as an estimate.
+          </p>
+        </div>
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">What this page does not do</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>It does not add honors or AP bonuses; those are already inside a weighted year GPA.</li>
+            <li>It does not know your school's rounding rule for the final number.</li>
+            <li>It does not estimate admission chances.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="High school GPA questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/gpa-calculator/" class="btn btn-ghost">GPA calculator</a>
+        <a href="/weighted-gpa-calculator/" class="btn btn-ghost">Weighted GPA calculator</a>
+        <a href="/cumulative-gpa-calculator/" class="btn btn-ghost">Cumulative GPA calculator</a>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    import { tweenNumber, store, load } from "../lib/anim";
+
+    interface YearState { label: string; gpa: string; credits: string }
+
+    const KEY = "testivy.hsgpa.v1";
+    const app = document.querySelector<HTMLElement>("[data-hs-app]");
+
+    if (app) {
+      const rowsEl = app.querySelector<HTMLElement>("[data-rows]")!;
+      const outGpa = app.querySelector<HTMLElement>("[data-out-gpa]")!;
+      const outCredits = app.querySelector<HTMLElement>("[data-out-credits]")!;
+      const outYears = app.querySelector<HTMLElement>("[data-out-years]")!;
+      const outList = app.querySelector<HTMLElement>("[data-out-list]")!;
+
+      function makeRow(state: YearState): HTMLElement {
+        const row = document.createElement("div");
+        row.className = "rounded-2xl border border-line bg-white p-2.5 sm:p-3";
+        row.dataset.row = "";
+        row.innerHTML = `
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_7rem_7rem]">
+            <input class="field col-span-2 sm:col-span-1" data-label aria-label="Year label" value="${state.label.replace(/"/g, "&quot;")}" />
+            <input class="field" data-gpa type="number" inputmode="decimal" min="0" max="5" step="0.01" placeholder="GPA" aria-label="Year GPA" value="${state.gpa}" />
+            <input class="field" data-credits type="number" inputmode="decimal" min="0" step="0.5" placeholder="Credits" aria-label="Year credits" value="${state.credits}" />
+          </div>`;
+        row.addEventListener("input", render);
+        return row;
+      }
+
+      function readRows(): YearState[] {
+        return [...rowsEl.querySelectorAll<HTMLElement>("[data-row]")].map((row) => ({
+          label: row.querySelector<HTMLInputElement>("[data-label]")?.value ?? "",
+          gpa: row.querySelector<HTMLInputElement>("[data-gpa]")?.value ?? "",
+          credits: row.querySelector<HTMLInputElement>("[data-credits]")?.value ?? "",
+        }));
+      }
+
+      function render() {
+        const rows = readRows();
+        const years = rows
+          .map((row) => ({ label: row.label.trim(), gpa: Number(row.gpa), credits: Number(row.credits) }))
+          .filter((row) => Number.isFinite(row.gpa) && row.gpa > 0 && Number.isFinite(row.credits) && row.credits > 0);
+
+        if (!years.length) {
+          outGpa.textContent = "—";
+          outCredits.textContent = "0";
+          outYears.textContent = "0";
+          outList.innerHTML = "";
+          return;
+        }
+
+        const credits = years.reduce((sum, row) => sum + row.credits, 0);
+        const points = years.reduce((sum, row) => sum + row.gpa * row.credits, 0);
+        const gpa = points / credits;
+
+        tweenNumber(outGpa, gpa, 2);
+        outCredits.textContent = String(credits);
+        outYears.textContent = String(years.length);
+        outList.innerHTML = years
+          .map((row) => `<li class="flex justify-between gap-2"><span>${row.label || "Year"}</span><span class="num">${((row.gpa * row.credits) / points * 100).toFixed(0)}% of your points</span></li>`)
+          .join("");
+
+        store(KEY, { rows });
+      }
+
+      const saved = load<{ rows: YearState[] }>(KEY);
+      const initial = saved && Array.isArray(saved.rows) && saved.rows.length
+        ? saved.rows
+        : [
+            { label: "Freshman", gpa: "3.40", credits: "7" },
+            { label: "Sophomore", gpa: "3.70", credits: "7" },
+            { label: "Junior", gpa: "3.55", credits: "6" },
+            { label: "Senior", gpa: "3.80", credits: "5" },
+          ];
+      initial.forEach((state) => rowsEl.appendChild(makeRow(state)));
+      render();
+    }
+  </script>
+</Base>
