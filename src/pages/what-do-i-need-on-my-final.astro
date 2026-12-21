@@ -1,0 +1,263 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+
+const title = "What do I need on my final? — final exam score calculator | testivy";
+const description =
+  "Work out the score you need on your final exam: enter your current grade, the weight of the final and the grade you want, and see the number, plus what every possible final score would give you. No sign-up.";
+
+const faq = [
+  {
+    q: "What score do I need on my final?",
+    a: "The one that makes your course grade land on your target. With your current grade C, a final worth W percent and a target T, the needed score is (T − C × (1 − W/100)) ÷ (W/100). Enter the three numbers above and the page does that arithmetic and shows it.",
+  },
+  {
+    q: "What if the number comes out above 100?",
+    a: "Then that target is out of reach with this final, because the final cannot count for more than full marks. The page tells you the highest grade still possible and the best final score that gets you there, so you can pick a realistic target or ask about extra credit.",
+  },
+  {
+    q: "What if the number comes out below 0?",
+    a: "Then the grade is already secured: even a zero on the final leaves you at or above your target. The page says so instead of printing a negative score.",
+  },
+  {
+    q: "How is the weight of the final used?",
+    a: "It is the share of your course grade the final is worth. A final worth 25% means the rest of your work counts for 75%. If your syllabus lists points rather than percentages, divide the final's points by the course total to get the weight.",
+  },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "What do I need on my final?",
+    url: "https://testivy.com/what-do-i-need-on-my-final/",
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Any",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">What do I need on my final?</span>
+    </nav>
+
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      What do I need on my final?
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      Three numbers decide it: your grade so far, how much the final is worth, and the grade you want. Enter them and the
+      page shows the score you need, plus what every possible final score would give you.
+    </p>
+
+    <div class="mt-8 grid items-start gap-5 lg:grid-cols-[0.95fr_1.05fr]" data-final-app>
+      <div class="card p-5 sm:p-7" data-reveal>
+        <label class="block">
+          <span class="text-sm font-semibold">Your grade so far</span>
+          <div class="mt-2 flex items-center gap-2">
+            <input class="field text-lg" data-current type="number" inputmode="decimal" step="0.1" min="0" max="100" value="87" />
+            <span class="text-sm text-muted">%</span>
+          </div>
+        </label>
+
+        <label class="mt-5 block">
+          <span class="text-sm font-semibold">Final exam is worth</span>
+          <div class="mt-2 flex items-center gap-2">
+            <input class="field text-lg" data-weight type="number" inputmode="decimal" step="1" min="1" max="100" value="25" />
+            <span class="text-sm text-muted">% of the course grade</span>
+          </div>
+        </label>
+
+        <label class="mt-5 block">
+          <span class="text-sm font-semibold">The grade you want</span>
+          <div class="mt-2 flex items-center gap-2">
+            <input class="field text-lg" data-target type="number" inputmode="decimal" step="0.1" min="0" max="100" value="90" />
+            <span class="text-sm text-muted">%</span>
+          </div>
+        </label>
+
+        <p class="mt-5 rounded-xl bg-paper px-4 py-3 text-xs leading-relaxed text-muted">
+          Use the percentage your syllabus gives. If it lists points instead, divide the final's points by the course total.
+        </p>
+      </div>
+
+      <div class="grid gap-4" data-reveal data-reveal-delay="0.08">
+        <div class="card p-5 sm:p-6">
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">Score needed on the final</p>
+          <div class="mt-2 flex items-end gap-1.5">
+            <span class="num text-[2.8rem] font-semibold leading-none text-brand" data-out-needed aria-live="polite">—</span>
+            <span class="pb-1.5 text-sm text-muted">%</span>
+          </div>
+          <p class="mt-2 text-sm leading-relaxed text-ink-soft" data-out-note></p>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="border-b border-line px-5 py-4">
+            <p class="text-sm font-semibold text-ink">If you score…</p>
+            <p class="mt-1 text-xs text-muted">What each final score does to your course grade.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-paper/70 text-[11px] uppercase tracking-wide text-muted">
+                <tr>
+                  <th scope="col" class="px-5 py-2.5 font-semibold">Final score</th>
+                  <th scope="col" class="px-5 py-2.5 font-semibold">Course grade</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-line" data-table></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-14 max-w-3xl" id="method">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">How this is calculated</h2>
+
+      <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">The formula</p>
+          <p class="mt-3">
+            With C = your grade so far, W = the final's weight as a fraction of the course grade, and T = the grade you
+            want:
+          </p>
+          <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+            needed = (T − C × (1 − W)) ÷ W
+          </p>
+          <p class="mt-3">
+            Example: an 87 so far, a final worth 25% (W = 0.25), and a target of 90 gives (90 − 87 × 0.75) ÷ 0.25 = 99. So
+            you would need 99 on the final to finish at 90.
+          </p>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">The two edge cases</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>
+              <span class="font-medium text-ink">Needed is above 100:</span> the target is out of reach. The page shows the
+              highest grade still possible and the final score that reaches it.
+            </li>
+            <li>
+              <span class="font-medium text-ink">Needed is 0 or below:</span> the target is already secured. The page says
+              so instead of printing a negative number.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">Where these numbers come from</p>
+          <p class="mt-3">
+            From you and your syllabus. The page looks nothing up: your current grade, the weight and your target are the
+            three inputs, and the table is the same formula applied to a range of final scores. Nothing here is a
+            prediction about what your teacher will do, and rounding rules belong to your school.
+          </p>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">What this page does not do</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>It does not know your syllabus; it uses the weight you type.</li>
+            <li>It does not handle extra credit, drops or replacement policies.</li>
+            <li>It does not round for you: your school's rule decides the last hundredth.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="Final exam questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/final-grade-calculator/" class="btn btn-ghost">Final grade calculator</a>
+        <a href="/gpa-calculator/" class="btn btn-ghost">GPA calculator</a>
+        <a href="/cumulative-gpa-calculator/" class="btn btn-ghost">Cumulative GPA calculator</a>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    import { neededScore, finalGrade, fmt } from "../lib/grades";
+    import { tweenNumber, store, load } from "../lib/anim";
+
+    const KEY = "testivy.whatfinal.v1";
+    const app = document.querySelector<HTMLElement>("[data-final-app]");
+
+    if (app) {
+      const currentEl = app.querySelector<HTMLInputElement>("[data-current]")!;
+      const weightEl = app.querySelector<HTMLInputElement>("[data-weight]")!;
+      const targetEl = app.querySelector<HTMLInputElement>("[data-target]")!;
+      const neededEl = app.querySelector<HTMLElement>("[data-out-needed]")!;
+      const noteEl = app.querySelector<HTMLElement>("[data-out-note]")!;
+      const tableEl = app.querySelector<HTMLElement>("[data-table]")!;
+
+      function render() {
+        const current = Number(currentEl.value);
+        const weight = Number(weightEl.value);
+        const target = Number(targetEl.value);
+
+        if (!Number.isFinite(current) || !Number.isFinite(weight) || !Number.isFinite(target) || weight <= 0 || weight > 100) {
+          neededEl.textContent = "—";
+          noteEl.textContent = "Enter a grade, a weight between 1 and 100, and a target.";
+          tableEl.innerHTML = "";
+          return;
+        }
+
+        const result = neededScore({ current, target, weight });
+
+        if (result.secured) {
+          neededEl.textContent = "0";
+          neededEl.dataset.value = "0";
+          noteEl.textContent = `Your target is already secured: a zero on the final still leaves you at ${fmt(finalGrade(current, weight, 0))}.`;
+        } else if (result.impossible) {
+          neededEl.textContent = "—";
+          noteEl.textContent = `A ${target} is out of reach with this final. The highest grade still possible is ${fmt(result.maxPossible)}, which needs 100 on the final.`;
+        } else {
+          tweenNumber(neededEl, result.needed, 1);
+          noteEl.textContent = `Score ${fmt(result.needed, 1)} or better on the final to finish the course at ${target}.`;
+        }
+
+        const rows = [100, 95, 90, 85, 80, 75, 70, 65, 60, 50];
+        tableEl.innerHTML = rows
+          .map((score) => {
+            const grade = finalGrade(current, weight, score);
+            const highlight = !result.secured && !result.impossible && Math.abs(score - Math.ceil(result.needed)) <= 2;
+            return `<tr class="${highlight ? "bg-brand/5" : ""}">
+              <td class="num px-5 py-2 font-semibold text-ink">${score}%</td>
+              <td class="num px-5 py-2 text-ink-soft">${fmt(grade)}</td>
+            </tr>`;
+          })
+          .join("");
+
+        store(KEY, { current: currentEl.value, weight: weightEl.value, target: targetEl.value });
+      }
+
+      currentEl.addEventListener("input", render);
+      weightEl.addEventListener("input", render);
+      targetEl.addEventListener("input", render);
+
+      const saved = load<{ current: string; weight: string; target: string }>(KEY);
+      if (saved) {
+        if (saved.current) currentEl.value = saved.current;
+        if (saved.weight) weightEl.value = saved.weight;
+        if (saved.target) targetEl.value = saved.target;
+      }
+
+      render();
+    }
+  </script>
+</Base>
