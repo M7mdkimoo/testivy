@@ -1,0 +1,224 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { LETTERS, LETTER_SCALES } from "../lib/grades";
+
+const title = "Semester GPA calculator — one term, credit-weighted | testivy";
+const description =
+  "Work out one semester's GPA from its courses: enter credits and letter grades, and the page shows the term GPA, the credit hours counted, and how much each course moved the result. No sign-up.";
+
+const faq = [
+  {
+    q: "How is a semester GPA calculated?",
+    a: "Add up grade points multiplied by credit hours for every course in the term, then divide by the term's total credit hours. A 4-credit A and a 2-credit B therefore do not meet in the middle: the A counts twice as much.",
+  },
+  {
+    q: "How is a semester GPA different from a cumulative GPA?",
+    a: "A semester GPA covers one term only. A cumulative GPA adds every term together, which is the same arithmetic over a longer list of courses. To add this term to your existing record, use the cumulative GPA calculator.",
+  },
+  {
+    q: "Do pass/fail courses count in a semester GPA?",
+    a: "Usually not, because they carry no grade points. Leave them out, or add them with the grade your registrar assigns if your school does award points. Withdrawn courses normally stay out too.",
+  },
+  {
+    q: "What if my school uses a 5.0 weighted scale?",
+    a: "The arithmetic is the same; only the points per letter change. This page uses the 4.0 table. For honors and AP bonuses, use the weighted GPA calculator, which applies the bonus before the credit weighting and caps the result at 5.0.",
+  },
+];
+
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebApplication", name: "Semester GPA calculator", url: "https://testivy.com/semester-gpa-calculator/", applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, description },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">Semester GPA calculator</span>
+    </nav>
+
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      Semester GPA calculator
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      One term, credit-weighted. Enter the courses you are taking this semester and the page shows the term GPA, the credit
+      hours it counted, and what each course contributed.
+    </p>
+
+    <div class="mt-8 grid items-start gap-5 lg:grid-cols-[1.1fr_0.9fr]" data-sem-app>
+      <div class="card p-5 sm:p-7" data-reveal>
+        <div class="hidden grid-cols-[1fr_6rem_6rem] gap-2 px-3 text-[11px] font-semibold uppercase tracking-wide text-muted sm:grid">
+          <span>Course</span>
+          <span>Credits</span>
+          <span>Grade</span>
+        </div>
+        <div class="mt-2 space-y-2" data-rows></div>
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <button type="button" class="btn btn-ghost h-10 min-h-10 px-4 text-sm" data-add>Add course</button>
+          <button type="button" class="rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink" data-clear>Clear</button>
+        </div>
+      </div>
+
+      <div class="grid gap-4" data-reveal data-reveal-delay="0.08">
+        <div class="card p-5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">Semester GPA</p>
+          <div class="mt-2 flex items-end gap-1.5">
+            <span class="num text-[2.6rem] font-semibold leading-none text-brand" data-out-gpa aria-live="polite">—</span>
+            <span class="pb-1 text-sm text-muted">/ 4.00</span>
+          </div>
+          <p class="mt-2 text-xs text-muted"><span data-out-credits>0</span> credit hours · <span data-out-count>0</span> graded courses</p>
+        </div>
+        <div class="card p-5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">What each course adds</p>
+          <ul class="mt-2 space-y-1 text-xs text-muted" data-out-list></ul>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-14 max-w-3xl" id="method">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">How this is calculated</h2>
+      <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">Points in, credits out</p>
+          <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+            semester GPA = Σ (grade points × credits) ÷ Σ credits
+          </p>
+          <p class="mt-3">
+            Example: A− in a 4-credit course (3.7 × 4 = 14.8), B+ in a 3-credit course (3.3 × 3 = 9.9), A in a 3-credit
+            course (4.0 × 3 = 12.0) gives 36.7 ÷ 10 credits = 3.67.
+          </p>
+        </div>
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">Where the numbers come from</p>
+          <p class="mt-3 text-sm">
+            From you and your transcript: the courses, credits and grades you enter. Grade points are the common US 4.0
+            table (A = 4.0, A− = 3.7, B+ = 3.3 … F = 0.0), which is printed in full on the GPA calculator and the letter
+            grade page. Nothing is looked up and nothing is predicted.
+          </p>
+        </div>
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">What this page does not do</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>It does not add honors or AP bonuses; the weighted GPA calculator does that.</li>
+            <li>It does not know your registrar's rules on repeats or pass/fail.</li>
+            <li>It does not estimate admission chances.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="Semester GPA questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/cumulative-gpa-calculator/" class="btn btn-ghost">Cumulative GPA calculator</a>
+        <a href="/gpa-calculator/" class="btn btn-ghost">GPA calculator</a>
+        <a href="/weighted-gpa-calculator/" class="btn btn-ghost">Weighted GPA calculator</a>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    import { LETTERS, LETTER_SCALES, computeGpa, type Letter } from "../lib/grades";
+    import { tweenNumber, store, load } from "../lib/anim";
+
+    interface RowState { name: string; credits: string; grade: string }
+
+    const KEY = "testivy.semester.v1";
+    const app = document.querySelector<HTMLElement>("[data-sem-app]");
+
+    if (app) {
+      const rowsEl = app.querySelector<HTMLElement>("[data-rows]")!;
+      const outGpa = app.querySelector<HTMLElement>("[data-out-gpa]")!;
+      const outCredits = app.querySelector<HTMLElement>("[data-out-credits]")!;
+      const outCount = app.querySelector<HTMLElement>("[data-out-count]")!;
+      const outList = app.querySelector<HTMLElement>("[data-out-list]")!;
+      const options = LETTERS.map((letter) => `<option value="${letter}">${letter}</option>`).join("");
+
+      function makeRow(state: RowState): HTMLElement {
+        const row = document.createElement("div");
+        row.className = "relative rounded-2xl border border-line bg-white p-2.5 sm:p-3";
+        row.dataset.row = "";
+        row.innerHTML = `
+          <div class="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_6rem_6rem]">
+            <input class="field col-span-2 sm:col-span-1" data-name placeholder="Course name (optional)" aria-label="Course name" value="${state.name.replace(/"/g, "&quot;")}" />
+            <input class="field" data-credits type="number" inputmode="decimal" min="0" step="0.5" placeholder="Credits" aria-label="Credit hours" value="${state.credits}" />
+            <select class="field" data-grade aria-label="Course grade">
+              <option value=""${state.grade ? "" : " selected"}>Grade</option>${options}
+            </select>
+          </div>`;
+        row.querySelector<HTMLSelectElement>("[data-grade]")!.value = state.grade;
+        row.addEventListener("input", render);
+        row.addEventListener("change", render);
+        return row;
+      }
+
+      function readRows(): RowState[] {
+        return [...rowsEl.querySelectorAll<HTMLElement>("[data-row]")].map((row) => ({
+          name: row.querySelector<HTMLInputElement>("[data-name]")?.value ?? "",
+          credits: row.querySelector<HTMLInputElement>("[data-credits]")?.value ?? "",
+          grade: row.querySelector<HTMLSelectElement>("[data-grade]")?.value ?? "",
+        }));
+      }
+
+      function render() {
+        const rows = readRows();
+        const courses = rows.map((row) => ({
+          credits: Number(row.credits) || 0,
+          points: row.grade ? LETTER_SCALES["4.0"].points[row.grade as Letter] : null,
+        }));
+        const result = computeGpa(courses, true);
+
+        if (!Number.isFinite(result.value)) {
+          outGpa.textContent = "—";
+          outCredits.textContent = "0";
+          outCount.textContent = "0";
+          outList.innerHTML = "";
+          return;
+        }
+
+        tweenNumber(outGpa, result.value, 2);
+        outCredits.textContent = String(result.credits);
+        outCount.textContent = String(result.count);
+
+        const totalPoints = result.value * result.credits;
+        outList.innerHTML = rows
+          .map((row, index) => {
+            const points = courses[index].points;
+            if (points === null) return "";
+            const contribution = (points * (courses[index].credits || 0)) / (totalPoints || 1);
+            const label = row.name.trim() || row.grade;
+            return `<li class="flex justify-between gap-2"><span>${label}</span><span class="num">${(contribution * 100).toFixed(0)}% of your points</span></li>`;
+          })
+          .join("");
+
+        store(KEY, { rows });
+      }
+
+      app.querySelector<HTMLButtonElement>("[data-add]")!.addEventListener("click", () => {
+        rowsEl.appendChild(makeRow({ name: "", credits: "3", grade: "" }));
+      });
+
+      app.querySelector<HTMLButtonElement>("[data-clear]")!.addEventListener("click", () => {
+        rowsEl.innerHTML = "";
+        rowsEl.appendChild(makeRow({ name: "", credits: "", grade: "" }));
+        render();
+      });
+
+      const saved = load<{ rows: RowState[] }>(KEY);
+      const initial = saved && Array.isArray(saved.rows) && saved.rows.length
+        ? saved.rows
+        : [
+            { name: "Biology", credits: "4", grade: "A-" },
+            { name: "Statistics", credits: "3", grade: "B+" },
+            { name: "Writing", credits: "3", grade: "A" },
+          ];
+      initial.forEach((state) => rowsEl.appendChild(makeRow(state)));
+      render();
+    }
+  </script>
+</Base>
