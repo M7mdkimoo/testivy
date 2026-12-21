@@ -1,0 +1,15 @@
+---
+import SchoolGpaPage from "../components/SchoolGpaPage.astro";
+import { SCHOOLS_CDS } from "../lib/schools-cds";
+
+const school = SCHOOLS_CDS.find((entry) => entry.slug === "cornell")!;
+---
+
+<SchoolGpaPage
+  school={school}
+  lede="Cornell publishes no minimum GPA, and its 2025-26 Common Data Set leaves the high school GPA items blank. This page shows the figures the file does publish, including an 8.38% acceptance rate, the highest of the eight."
+  extraFaq={[
+    { q: "Why is there no average GPA for Cornell?", a: "Cornell leaves the high school GPA items blank in its 2025-26 Common Data Set. Rather than estimate, this page shows the test-score ranges, class rank and acceptance rate from the same file." },
+    { q: "Is Cornell the easiest Ivy League school to get into?", a: "Cornell reports the highest acceptance rate of the eight in the 2025-26 edition, 8.38% (6,077 admits from 72,523 applicants). That is a fact about one year's pool, and it does not make any individual application likely or unlikely." }
+  ]}
+/>

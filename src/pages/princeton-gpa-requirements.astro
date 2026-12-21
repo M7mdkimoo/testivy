@@ -1,0 +1,15 @@
+---
+import SchoolGpaPage from "../components/SchoolGpaPage.astro";
+import { SCHOOLS_CDS } from "../lib/schools-cds";
+
+const school = SCHOOLS_CDS.find((entry) => entry.slug === "princeton")!;
+---
+
+<SchoolGpaPage
+  school={school}
+  lede="Princeton publishes no minimum GPA. Its 2025-26 Common Data Set reports an average high school GPA of 3.96 for the class that enrolled, with 72% entering with a 4.0, alongside a 4.42% acceptance rate. Every figure is from that file, linked below."
+  extraFaq={[
+    { q: "What GPA does Princeton report for admitted students?", a: "Princeton's 2025-26 Common Data Set reports an average high school GPA of 3.96 for enrolled first-years, and 72% of them entered with a 4.0. Those are averages over the class that arrived, not a cutoff: the same file shows 1,868 admits from 42,303 applicants." },
+    { q: "Does Princeton use class rank?", a: "Princeton does not report high school class rank in this edition of the Common Data Set, so this page shows no class-rank figure rather than borrowing one from another year." }
+  ]}
+/>

@@ -1,0 +1,15 @@
+---
+import SchoolGpaPage from "../components/SchoolGpaPage.astro";
+import { SCHOOLS_CDS } from "../lib/schools-cds";
+
+const school = SCHOOLS_CDS.find((entry) => entry.slug === "dartmouth")!;
+---
+
+<SchoolGpaPage
+  school={school}
+  lede="Dartmouth publishes no minimum GPA, and its 2025-26 Common Data Set leaves the high school GPA items blank. This page shows what the file does contain: test-score ranges, class rank, and a 6.02% acceptance rate."
+  extraFaq={[
+    { q: "Why is there no average GPA for Dartmouth?", a: "Dartmouth's 2025-26 Common Data Set leaves items C11 and C12 blank, which are the GPA distribution and the average. This site does not fill the gap, so the page shows the figures the file does publish." },
+    { q: "What does Dartmouth report instead?", a: "Middle-50% SAT and ACT scores, the share of the entering class in the top tenth of their high school class (96%), and the applicant and admit counts behind the 6.02% acceptance rate." }
+  ]}
+/>

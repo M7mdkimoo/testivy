@@ -1,0 +1,21 @@
+---
+import SchoolGpaPage from "../components/SchoolGpaPage.astro";
+import { SCHOOLS_CDS } from "../lib/schools-cds";
+
+const yale = SCHOOLS_CDS.find((school) => school.slug === "yale")!;
+---
+
+<SchoolGpaPage
+  school={yale}
+  lede="Yale publishes no minimum GPA, and its 2025-26 Common Data Set leaves the high school GPA items blank as well, so there is no average to quote either. What the same file does report, and what is on this page, is the test scores and class rank of the class that enrolled, and a 4.75% acceptance rate."
+  extraFaq={[
+    {
+      q: "Why is there no average GPA for Yale?",
+      a: "Because Yale's own Common Data Set for 2025-26 leaves items C11 and C12 blank. Those are the items where a school reports the distribution of high school GPAs and the average. This site does not fill the gap with a number from another year, another school or an estimate, so the page shows what the file does contain instead.",
+    },
+    {
+      q: "What does Yale report instead?",
+      a: "The middle 50% of admitted students' SAT and ACT scores, the share of the entering class in the top tenth of their high school class (97%), and the applicant and admit counts behind the 4.75% acceptance rate. All of those come from the same file, linked on this page.",
+    },
+  ]}
+/>

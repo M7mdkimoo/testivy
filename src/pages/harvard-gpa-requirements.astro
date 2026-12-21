@@ -1,0 +1,21 @@
+---
+import SchoolGpaPage from "../components/SchoolGpaPage.astro";
+import { SCHOOLS_CDS } from "../lib/schools-cds";
+
+const harvard = SCHOOLS_CDS.find((school) => school.slug === "harvard")!;
+---
+
+<SchoolGpaPage
+  school={harvard}
+  lede="Harvard publishes no minimum GPA. What it does publish, in its own 2025-26 Common Data Set, is the profile of the class that enrolled: an average high school GPA of 4.22, 74.7% entering with a 4.0, and a 4.18% acceptance rate. Every figure here is from that file, linked below."
+  extraFaq={[
+    {
+      q: "What GPA do I need to get into Harvard?",
+      a: "There is no GPA that gets anyone in, and Harvard publishes no cutoff. The class that entered in Fall 2025 averaged 4.22, and 74.7% of them arrived with a 4.0, but with 2,003 admits from 47,893 applicants most students with those numbers were still turned down. Harvard's own file also reports the middle 50% of test scores and the share in the top tenth of their class, all on this page.",
+    },
+    {
+      q: "Is a 4.22 GPA what Harvard requires?",
+      a: "No: 4.22 is the average of the students who enrolled, not a requirement. An average means some arrived above it and some below it. It is also a weighted figure for many applicants, since high schools add bonuses for honors and AP courses, so a 4.22 on one transcript is not the same as a 4.22 on another.",
+    },
+  ]}
+/>

@@ -1,0 +1,15 @@
+---
+import SchoolGpaPage from "../components/SchoolGpaPage.astro";
+import { SCHOOLS_CDS } from "../lib/schools-cds";
+
+const school = SCHOOLS_CDS.find((entry) => entry.slug === "columbia")!;
+---
+
+<SchoolGpaPage
+  school={school}
+  lede="Columbia publishes no minimum GPA. The Common Data Set for Columbia College and Columbia Engineering reports an average high school GPA of 4.25 for enrolled first-years, 74.9% entering with a 4.0, and a 4.94% acceptance rate. The figures cover those two undergraduate schools only."
+  extraFaq={[
+    { q: "Do Columbia's numbers cover the whole university?", a: "No. The 2025-26 Common Data Set linked here covers Columbia College and Columbia Engineering, the two undergraduate schools it names. Columbia's other undergraduate schools report separately, so these figures should not be read as a university-wide average." },
+    { q: "What GPA does Columbia report?", a: "An average high school GPA of 4.25 for enrolled first-years, with 74.9% entering with a 4.0. Both are from the same file, and both describe students who enrolled rather than a requirement." }
+  ]}
+/>

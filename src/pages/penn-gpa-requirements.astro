@@ -1,0 +1,15 @@
+---
+import SchoolGpaPage from "../components/SchoolGpaPage.astro";
+import { SCHOOLS_CDS } from "../lib/schools-cds";
+
+const school = SCHOOLS_CDS.find((entry) => entry.slug === "penn")!;
+---
+
+<SchoolGpaPage
+  school={school}
+  lede="Penn publishes no minimum GPA. Its 2025-26 Common Data Set reports an average high school GPA of 3.90 and 59% of the class entering with a 4.0, with a 4.92% acceptance rate. Penn's file reports SAT sections rather than a composite, so both sections are shown here."
+  extraFaq={[
+    { q: "Why does Penn show SAT sections instead of a total?", a: "Because Penn's Common Data Set reports Evidence-Based Reading and Writing and Math separately, and no composite row. This page shows the two sections as published rather than adding percentiles together into a number the file does not contain." },
+    { q: "What share of Penn's class had a 4.0?", a: "59% of enrolled first-years entered with a 4.0 high school GPA, according to Penn's 2025-26 Common Data Set, with an average of 3.90 across the class." }
+  ]}
+/>

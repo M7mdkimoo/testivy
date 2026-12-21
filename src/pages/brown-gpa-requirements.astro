@@ -1,0 +1,15 @@
+---
+import SchoolGpaPage from "../components/SchoolGpaPage.astro";
+import { SCHOOLS_CDS } from "../lib/schools-cds";
+
+const school = SCHOOLS_CDS.find((entry) => entry.slug === "brown")!;
+---
+
+<SchoolGpaPage
+  school={school}
+  lede="Brown publishes no minimum GPA, and its 2025-26 Common Data Set leaves the high school GPA items blank, so no average can be quoted. What the same file reports, and what is on this page, is the test-score range, class rank and a 6.34% acceptance rate."
+  extraFaq={[
+    { q: "Why is there no average GPA for Brown?", a: "Brown leaves the high school GPA items blank in its 2025-26 Common Data Set, and its own PDF link no longer resolves, so the figures here come from the same file served through Brown's Tableau dashboard. A blank stays blank on this page rather than being filled with an estimate." },
+    { q: "What does Brown report instead?", a: "The middle 50% of admitted students' SAT and ACT scores, the share of the class in the top tenth of their high school class (93%), and the counts behind its 6.34% acceptance rate." }
+  ]}
+/>
