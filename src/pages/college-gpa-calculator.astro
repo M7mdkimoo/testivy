@@ -1,0 +1,375 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { LETTERS, LETTER_SCALES } from "../lib/grades";
+
+const title = "College GPA calculator with your current GPA | testivy";
+const description =
+  "A college GPA calculator that starts from the GPA you already have: enter your current GPA and credits, add this semester's courses, and see your semester GPA, your new cumulative GPA, and the average you would need next semester to reach a target. No sign-up.";
+
+const faq = [
+  {
+    q: "How is a college GPA calculated?",
+    a: "Each course grade becomes grade points on a 4.0 scale, multiplied by the course's credit hours. The total is divided by the total credit hours attempted. A 4-credit A therefore counts twice as much as a 2-credit B, which is why credit hours matter more at college than in high school.",
+  },
+  {
+    q: "How do I add this semester to my current GPA?",
+    a: "Multiply your current GPA by your current credit hours to get the points you already hold, do the same for this semester, add both, and divide by the new total of credit hours. That is the cumulative GPA. It is credit-weighted, so a 15-credit semester moves a 90-credit record far less than it moves a 15-credit one.",
+  },
+  {
+    q: "What does the target line mean?",
+    a: "It answers a different question: if you keep going, what average would the next block of credits need to bring your cumulative GPA to a number you name. It is the same arithmetic in reverse, and it assumes the next credits carry the same grading rules as the ones you entered.",
+  },
+  {
+    q: "Do repeated courses count twice?",
+    a: "That is your registrar's rule. Some colleges replace the grade, some average both attempts, some keep the first attempt out of the GPA but on the transcript. Enter the credits and grades the way your registrar counts them, and the calculator will match your transcript.",
+  },
+  {
+    q: "Does this work for a quarter system or a 4.3 scale?",
+    a: "Credit hours are credit hours on either calendar, so the arithmetic holds. For a 4.3 or 5.0 scale, convert your current GPA to a 4.0 number first with the grade converter, and remember the result is an estimate rather than an official conversion.",
+  },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "College GPA calculator with current GPA",
+    url: "https://testivy.com/college-gpa-calculator/",
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Any",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    description,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">College GPA calculator</span>
+    </nav>
+
+    <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl" data-reveal>
+      College GPA calculator, starting from your current GPA
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
+      Enter the GPA and credits you already have, add this semester's courses, and you get three numbers: this semester's
+      GPA, your new cumulative GPA, and the average your next credits would need to reach a target you name.
+    </p>
+
+    <div class="mt-8 grid items-start gap-5 lg:grid-cols-[1.05fr_0.95fr]" data-cgpa-app>
+      <div class="card p-5 sm:p-7" data-reveal>
+        <p class="text-sm font-semibold">Where you stand now</p>
+        <div class="mt-2 grid gap-2 sm:grid-cols-2">
+          <label class="block">
+            <span class="text-xs text-muted">Current cumulative GPA (4.0)</span>
+            <input class="field mt-1" data-prior-gpa type="number" inputmode="decimal" step="0.01" min="0" max="4" value="3.31" />
+          </label>
+          <label class="block">
+            <span class="text-xs text-muted">Credits earned so far</span>
+            <input class="field mt-1" data-prior-credits type="number" inputmode="decimal" step="1" min="0" value="45" />
+          </label>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between">
+          <p class="text-sm font-semibold">This semester</p>
+          <p class="text-xs text-muted">letter grades, 4.0 scale</p>
+        </div>
+
+        <div class="mt-2 hidden grid-cols-[1fr_6rem_6rem] gap-2 px-3 text-[11px] font-semibold uppercase tracking-wide text-muted sm:grid">
+          <span>Course</span>
+          <span>Credits</span>
+          <span>Grade</span>
+        </div>
+
+        <div class="mt-2 space-y-2" data-rows></div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <button type="button" class="btn btn-ghost h-10 min-h-10 px-4 text-sm" data-add>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            Add course
+          </button>
+          <button type="button" class="rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-ink" data-clear>
+            Clear semester
+          </button>
+        </div>
+      </div>
+
+      <div class="grid gap-4" data-reveal data-reveal-delay="0.08">
+        <div class="card p-5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">New cumulative GPA</p>
+          <div class="mt-2 flex items-end gap-1.5">
+            <span class="num text-[2.6rem] font-semibold leading-none text-brand" data-out-cumulative aria-live="polite">—</span>
+            <span class="pb-1 text-sm text-muted">/ 4.00</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-muted" data-out-change>Add this semester's courses to see the change.</p>
+        </div>
+
+        <div class="card p-5">
+          <p class="text-xs font-semibold uppercase text-muted">This semester</p>
+          <div class="mt-2 flex items-end gap-1.5">
+            <span class="num text-3xl font-semibold leading-none text-ink" data-out-term>—</span>
+            <span class="pb-1 text-sm text-muted">/ 4.00</span>
+          </div>
+          <p class="mt-2 text-xs text-muted">
+            <span data-out-term-credits>0</span> credits this semester · <span data-out-total-credits>45</span> in total
+          </p>
+        </div>
+
+        <div class="card p-5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-muted">Chasing a target</p>
+          <div class="mt-2 grid grid-cols-2 gap-2">
+            <label class="block">
+              <span class="text-xs text-muted">Target cumulative</span>
+              <input class="field mt-1" data-target type="number" inputmode="decimal" step="0.01" min="0" max="4" value="3.5" />
+            </label>
+            <label class="block">
+              <span class="text-xs text-muted">Credits after this</span>
+              <input class="field mt-1" data-next-credits type="number" inputmode="decimal" step="1" min="1" value="30" />
+            </label>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-ink-soft" data-out-target>
+            Add this semester's courses to see what the next credits need.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-14 max-w-3xl" id="method">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">How this is calculated</h2>
+
+      <div class="mt-5 space-y-5 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">Credits in, credits out</p>
+          <ol class="mt-3 list-decimal space-y-2 pl-5">
+            <li>Semester points = Σ (grade points × course credits), and semester GPA = semester points ÷ semester credits.</li>
+            <li>Cumulative = (current GPA × current credits + semester points) ÷ (current credits + semester credits).</li>
+            <li>Needed average over the next credits = (target × total credits after them − points so far) ÷ those credits.</li>
+          </ol>
+          <p class="mt-3 rounded-xl bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed text-ink">
+            cumulative = (3.31 × 45 + Σ points) ÷ (45 + semester credits)
+          </p>
+          <p class="mt-3">
+            Example: 3.31 over 45 credits, then 15 credits at 3.60 gives (148.95 + 54.0) ÷ 60 = 3.38. Getting to 3.50 after
+            another 30 credits would then need (3.50 × 90 − 202.95) ÷ 30 = 3.73.
+          </p>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">Where the numbers come from</p>
+          <p class="mt-3">
+            All of them are yours: the GPA and credits you type, the courses you add, and the target. Grade points per
+            letter come from the table this site uses everywhere ({LETTERS.slice(0, 5).map((letter) => `${letter} = ${LETTER_SCALES["4.0"].points[letter].toFixed(1)}`).join(", ")}, and so on down to F = 0.0). Nothing is looked up, and nothing is predicted.
+          </p>
+        </div>
+
+        <div class="card p-5 sm:p-6">
+          <p class="text-sm font-semibold text-ink">What this page does not do</p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-sm">
+            <li>It does not know your registrar's rules on repeats, withdrawals, pass/fail or transfer credit.</li>
+            <li>It does not weight honors or AP courses; the weighted GPA calculator does that.</li>
+            <li>It does not estimate admission chances or predict what you will score.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <Faq items={faq} heading="College GPA questions" />
+
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/gpa-calculator/" class="btn btn-ghost">GPA calculator</a>
+        <a href="/cumulative-gpa-calculator/" class="btn btn-ghost">Cumulative GPA calculator</a>
+        <a href="/weighted-gpa-calculator/" class="btn btn-ghost">Weighted GPA with honors and AP</a>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    import { LETTERS, LETTER_SCALES, computeGpa, type Letter } from "../lib/grades";
+    import { tweenNumber, store, load } from "../lib/anim";
+
+    interface RowState {
+      name: string;
+      credits: string;
+      grade: string;
+    }
+
+    const KEY = "testivy.collegegpa.v1";
+    const app = document.querySelector<HTMLElement>("[data-cgpa-app]");
+
+    if (app) {
+      const rowsEl = app.querySelector<HTMLElement>("[data-rows]")!;
+      const addButton = app.querySelector<HTMLButtonElement>("[data-add]")!;
+      const clearButton = app.querySelector<HTMLButtonElement>("[data-clear]")!;
+      const priorGpa = app.querySelector<HTMLInputElement>("[data-prior-gpa]")!;
+      const priorCredits = app.querySelector<HTMLInputElement>("[data-prior-credits]")!;
+      const targetEl = app.querySelector<HTMLInputElement>("[data-target]")!;
+      const nextCreditsEl = app.querySelector<HTMLInputElement>("[data-next-credits]")!;
+      const outCumulative = app.querySelector<HTMLElement>("[data-out-cumulative]")!;
+      const outTerm = app.querySelector<HTMLElement>("[data-out-term]")!;
+      const outChange = app.querySelector<HTMLElement>("[data-out-change]")!;
+      const outTarget = app.querySelector<HTMLElement>("[data-out-target]")!;
+      const outTermCredits = app.querySelector<HTMLElement>("[data-out-term-credits]")!;
+      const outTotalCredits = app.querySelector<HTMLElement>("[data-out-total-credits]")!;
+
+      const options = LETTERS.map((letter) => `<option value="${letter}">${letter}</option>`).join("");
+
+      function makeRow(state: RowState): HTMLElement {
+        const row = document.createElement("div");
+        row.className = "relative rounded-2xl border border-line bg-white p-2.5 pr-2.5 sm:p-3";
+        row.dataset.row = "";
+        row.innerHTML = `
+          <button type="button" data-remove
+            class="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full text-muted transition-colors hover:bg-black/5 hover:text-ink"
+            aria-label="Remove course">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="grid grid-cols-2 gap-2 pr-7 sm:grid-cols-[1fr_6rem_6rem] sm:pr-8">
+            <input class="field col-span-2 sm:col-span-1" data-name placeholder="Course name (optional)"
+              aria-label="Course name" value="${state.name.replace(/"/g, "&quot;")}" />
+            <input class="field" data-credits type="number" inputmode="decimal" min="0" step="1"
+              placeholder="Credits" aria-label="Credit hours" value="${state.credits}" />
+            <select class="field" data-grade aria-label="Course grade">
+              <option value=""${state.grade ? "" : " selected"}>Grade</option>${options}
+            </select>
+          </div>`;
+
+        row.querySelector<HTMLSelectElement>("[data-grade]")!.value = state.grade;
+
+        row.querySelector<HTMLButtonElement>("[data-remove]")!.addEventListener("click", () => {
+          if (rowsEl.children.length <= 1) {
+            row.querySelectorAll<HTMLInputElement>("input").forEach((input) => (input.value = ""));
+            row.querySelectorAll<HTMLSelectElement>("select").forEach((select) => (select.value = ""));
+            render();
+            return;
+          }
+          row.remove();
+          render();
+        });
+
+        row.addEventListener("input", render);
+        row.addEventListener("change", render);
+        return row;
+      }
+
+      function readRows(): RowState[] {
+        return [...rowsEl.querySelectorAll<HTMLElement>("[data-row]")].map((row) => ({
+          name: row.querySelector<HTMLInputElement>("[data-name]")?.value ?? "",
+          credits: row.querySelector<HTMLInputElement>("[data-credits]")?.value ?? "",
+          grade: row.querySelector<HTMLSelectElement>("[data-grade]")?.value ?? "",
+        }));
+      }
+
+      function render() {
+        const rows = readRows();
+        const courses = rows.map((row) => ({
+          credits: Number(row.credits) || 0,
+          points: row.grade ? LETTER_SCALES["4.0"].points[row.grade as Letter] : null,
+        }));
+
+        const term = computeGpa(courses, true);
+        const oldGpa = Number(priorGpa.value);
+        const oldCredits = Number(priorCredits.value);
+        const target = Number(targetEl.value);
+        const nextCredits = Number(nextCreditsEl.value);
+
+        const oldPoints = Number.isFinite(oldGpa) && Number.isFinite(oldCredits) ? oldGpa * oldCredits : Number.NaN;
+        const totalCredits = (Number.isFinite(oldCredits) ? oldCredits : 0) + (Number.isFinite(term.credits) ? term.credits : 0);
+
+        if (!Number.isFinite(term.value) || !Number.isFinite(oldPoints) || totalCredits <= 0) {
+          outCumulative.textContent = "—";
+          outTerm.textContent = "—";
+          outChange.textContent = "Add this semester's courses to see the change.";
+          outTarget.textContent = "Add this semester's courses to see what the next credits need.";
+          outTermCredits.textContent = String(Number.isFinite(term.credits) ? term.credits : 0);
+          outTotalCredits.textContent = String(totalCredits);
+          return;
+        }
+
+        const cumulative = (oldPoints + term.value * term.credits) / totalCredits;
+        tweenNumber(outCumulative, cumulative, 2);
+        tweenNumber(outTerm, term.value, 2);
+
+        const delta = cumulative - oldGpa;
+        outChange.textContent = Number.isFinite(oldGpa)
+          ? `${delta >= 0 ? "Up" : "Down"} ${Math.abs(delta).toFixed(2)} from your current ${oldGpa.toFixed(2)} once these ${term.credits} credits are in.`
+          : "Enter your current GPA to see the change.";
+        outTermCredits.textContent = String(term.credits);
+        outTotalCredits.textContent = String(totalCredits);
+
+        const pointsSoFar = oldPoints + term.value * term.credits;
+        if (!Number.isFinite(target) || !Number.isFinite(nextCredits) || nextCredits <= 0) {
+          outTarget.textContent = "Enter a target GPA and how many credits come after this semester.";
+        } else {
+          const needed = (target * (totalCredits + nextCredits) - pointsSoFar) / nextCredits;
+          if (needed > 4) {
+            outTarget.textContent = `Reaching ${target.toFixed(2)} in the next ${nextCredits} credits is out of reach: it would need an average of ${needed.toFixed(2)} on a 4.0 scale.`;
+          } else if (needed <= 0) {
+            outTarget.textContent = `${target.toFixed(2)} is already secured: even a 0.00 average over the next ${nextCredits} credits keeps you above it.`;
+          } else {
+            outTarget.textContent = `To reach ${target.toFixed(2)} after ${nextCredits} more credits, you need an average of ${needed.toFixed(2)} over those credits.`;
+          }
+        }
+
+        store(KEY, {
+          rows,
+          gpa: priorGpa.value,
+          credits: priorCredits.value,
+          target: targetEl.value,
+          next: nextCreditsEl.value,
+        });
+      }
+
+      addButton.addEventListener("click", () => {
+        rowsEl.appendChild(makeRow({ name: "", credits: "3", grade: "" }));
+      });
+
+      clearButton.addEventListener("click", () => {
+        rowsEl.innerHTML = "";
+        rowsEl.appendChild(makeRow({ name: "", credits: "", grade: "" }));
+        render();
+      });
+
+      for (const input of [priorGpa, priorCredits, targetEl, nextCreditsEl]) {
+        input.addEventListener("input", render);
+      }
+
+      const saved = load<{ rows: RowState[]; gpa: string; credits: string; target: string; next: string }>(KEY);
+      if (saved && Array.isArray(saved.rows) && saved.rows.length) {
+        if (saved.gpa) priorGpa.value = saved.gpa;
+        if (saved.credits) priorCredits.value = saved.credits;
+        if (saved.target) targetEl.value = saved.target;
+        if (saved.next) nextCreditsEl.value = saved.next;
+        saved.rows.forEach((state) => rowsEl.appendChild(makeRow(state)));
+      } else {
+        [
+          { name: "Intro Statistics", credits: "4", grade: "A-" },
+          { name: "Microeconomics", credits: "3", grade: "B+" },
+          { name: "Spanish II", credits: "3", grade: "A" },
+          { name: "Chemistry Lab", credits: "1", grade: "B" },
+          { name: "First-Year Seminar", credits: "1", grade: "A" },
+        ].forEach((state) => rowsEl.appendChild(makeRow(state)));
+      }
+
+      render();
+    }
+  </script>
+</Base>
