@@ -20,7 +20,7 @@ const worked = courses.map((course) => {
 });
 
 const credits = worked.reduce((sum, row) => sum + row.credits, 0);
-const unweighted = worked.reduce((sum, row) => sum + row.base * row.credits, 0) / credits;
+const unweighted = worked.reduce((sum, row) => sum + row.base, 0) / worked.length;
 const weighted = worked.reduce((sum, row) => sum + row.weightedPoints * row.credits, 0) / credits;
 
 const faq = [
