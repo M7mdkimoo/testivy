@@ -288,6 +288,8 @@ const jsonld = [
       LETTERS,
       LETTER_SCALES,
       SCALE_META,
+      ANCHORS,
+      convert,
       computeGpa,
       type Letter,
       type ScaleId,
@@ -317,14 +319,47 @@ const jsonld = [
       let mode: "weighted" | "unweighted" = "weighted";
       let scale: ScaleId = "4.0";
 
+      // A score carried across to a letter scale becomes the letter whose midpoint is closest.
+      function nearestLetter(score: number): string {
+        if (!Number.isFinite(score)) return "";
+        let best = LETTERS[0] as string;
+        let bestGap = Infinity;
+        for (const letter of LETTERS) {
+          const gap = Math.abs(ANCHORS[letter] - score);
+          if (gap < bestGap) {
+            bestGap = gap;
+            best = letter;
+          }
+        }
+        return best;
+      }
+
       const setModeVisual = segmented(modeRoot, (value) => {
         mode = value as "weighted" | "unweighted";
         render();
       });
 
       const setScaleVisual = segmented(scaleRoot, (value) => {
-        scale = value as ScaleId;
-        rebuildGradeControls();
+        const next = value as ScaleId;
+        const wasNumeric = SCALE_META[scale].numeric;
+        const isNumeric = SCALE_META[next].numeric;
+        const current = readRows();
+        // Carry what is already entered across the switch: a letter becomes its percentage
+        // midpoint on the 100-point scale, and a score becomes the nearest letter going back.
+        // A value the user typed is never overwritten.
+        const carried = current.map((row) => {
+          if (wasNumeric === isNumeric) return row;
+          if (isNumeric) {
+            return !row.score.trim() && row.grade
+              ? { ...row, score: String(ANCHORS[row.grade as Letter]) }
+              : row;
+          }
+          return !row.grade && row.score.trim()
+            ? { ...row, grade: nearestLetter(Number(row.score)) }
+            : row;
+        });
+        scale = next;
+        rebuildGradeControls(carried);
         render();
       });
 
@@ -344,6 +379,8 @@ const jsonld = [
         const row = document.createElement("div");
         row.className = "relative rounded-2xl border border-line bg-white p-2.5 pr-2.5 sm:p-3";
         row.dataset.row = "";
+        row.dataset.grade = state.grade;
+        row.dataset.score = state.score;
         row.innerHTML = `
           <button type="button" data-remove
             class="absolute right-1.5 top-1.5 grid h-7 w-7 place-items-center rounded-full text-muted transition-colors hover:bg-black/5 hover:text-ink"
@@ -376,19 +413,25 @@ const jsonld = [
         return row;
       }
 
-      function rebuildGradeControls() {
-        const states = readRows();
+      function rebuildGradeControls(states?: RowState[]) {
+        const next = states ?? readRows();
         rowsEl.innerHTML = "";
-        states.forEach((state) => rowsEl.appendChild(makeRow(state)));
+        next.forEach((state) => rowsEl.appendChild(makeRow(state)));
       }
 
       function readRows(): RowState[] {
-        return [...rowsEl.querySelectorAll<HTMLElement>("[data-row]")].map((row) => ({
-          name: row.querySelector<HTMLInputElement>("[data-name]")?.value ?? "",
-          credits: row.querySelector<HTMLInputElement>("[data-credits]")?.value ?? "",
-          grade: row.querySelector<HTMLSelectElement>("[data-grade]")?.value ?? "",
-          score: row.querySelector<HTMLInputElement>("[data-score]")?.value ?? "",
-        }));
+        return [...rowsEl.querySelectorAll<HTMLElement>("[data-row]")].map((row) => {
+          const gradeEl = row.querySelector<HTMLSelectElement>("[data-grade]");
+          const scoreEl = row.querySelector<HTMLInputElement>("[data-score]");
+          return {
+            name: row.querySelector<HTMLInputElement>("[data-name]")?.value ?? "",
+            credits: row.querySelector<HTMLInputElement>("[data-credits]")?.value ?? "",
+            // The field the current scale does not show is kept on the row, so a scale
+            // switch can bring it back instead of losing it.
+            grade: gradeEl ? gradeEl.value : row.dataset.grade ?? "",
+            score: scoreEl ? scoreEl.value : row.dataset.score ?? "",
+          };
+        });
       }
 
       function render() {
@@ -524,16 +567,20 @@ const jsonld = [
           .join("");
 
         try {
+        const mixed = terms.some((t) => t.scale !== scale);
+        const inScale = (t: Term) => convert(t.gpa, t.scale, scale);
         const weighted = terms.filter((t) => t.mode === "weighted" && t.credits > 0);
+        const decimals = scale === "100" ? 1 : 2;
+        const mixedNote = mixed ? `, converted to the ${SCALE_META[scale].short} scale` : "";
         if (weighted.length) {
-          const total = weighted.reduce((sum, t) => sum + t.gpa * t.credits, 0);
+          const total = weighted.reduce((sum, t) => sum + inScale(t) * t.credits, 0);
           const credits = weighted.reduce((sum, t) => sum + t.credits, 0);
-          tweenNumber(cumulativeEl, total / credits, terms[0].scale === "100" ? 1 : 2);
-          cumulativeNote.textContent = `${weighted.length} weighted ${weighted.length === 1 ? "term" : "terms"}, ${credits} credits`;
+          tweenNumber(cumulativeEl, total / credits, decimals);
+          cumulativeNote.textContent = `${weighted.length} weighted ${weighted.length === 1 ? "term" : "terms"}, ${credits} credits${mixedNote}`;
         } else {
-          const avg = terms.reduce((sum, t) => sum + t.gpa, 0) / terms.length;
-          tweenNumber(cumulativeEl, avg, 2);
-          cumulativeNote.textContent = `${terms.length} ${terms.length === 1 ? "term" : "terms"}, unweighted average`;
+          const avg = terms.reduce((sum, t) => sum + inScale(t), 0) / terms.length;
+          tweenNumber(cumulativeEl, avg, decimals);
+          cumulativeNote.textContent = `${terms.length} ${terms.length === 1 ? "term" : "terms"}, unweighted average${mixedNote}`;
         }
         } catch (error) {
           cumulativeNote.textContent = "Saved terms are listed below.";

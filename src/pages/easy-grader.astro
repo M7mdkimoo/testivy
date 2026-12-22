@@ -49,7 +49,9 @@ Find your number of questions down the left, then read across for the letter at 
       const v = parseFloat(el && el.value);
       return Number.isFinite(v) ? v : fallback;
     };
-    const cutoffs = () => ['A', 'B', 'C', 'D'].map((k) => ({ letter: k, min: num(cuts[k], 0) }));
+    const CUT_DEFAULTS = { A: 90, B: 80, C: 70, D: 60 };
+    // An emptied cut-off box falls back to its default, never to 0, so a blank field cannot hand every result an A.
+    const cutoffs = () => ['A', 'B', 'C', 'D'].map((k) => ({ letter: k, min: num(cuts[k], CUT_DEFAULTS[k]) }));
 
     const letterFor = (pct, list) => {
       for (const row of list) if (pct >= row.min) return row.letter;

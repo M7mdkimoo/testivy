@@ -61,6 +61,8 @@ const rows = DEADLINES.map((row) => ({
   knownYear: typeof row.year === "number",
 }));
 
+const yearCount = DEADLINES.filter((row) => typeof row.year === "number").length;
+const noYearCount = DEADLINES.length - yearCount;
 const earlyCount = DEADLINES.filter((row) => row.kind === "early").length;
 const regularCount = DEADLINES.filter((row) => row.kind === "regular").length;
 ---
@@ -99,8 +101,8 @@ const regularCount = DEADLINES.filter((row) => row.kind === "regular").length;
       </div>
 
       <p class="mt-3 text-xs leading-relaxed text-muted">
-        Twelve of these sixteen dates print no calendar year on the school's own page, so those rows show exactly what
-        the school printed: month and day. The four that do print a year show a countdown.
+        {noYearCount} of these {DEADLINES.length} dates print no calendar year on the school's own page, so those rows
+        show exactly what the school printed: month and day. The {yearCount} that do print a year show a countdown.
       </p>
 
       <div class="card mt-4 hidden p-4 sm:p-5" data-saved-panel aria-live="polite">
