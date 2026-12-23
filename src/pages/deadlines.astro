@@ -92,10 +92,10 @@ const regularCount = DEADLINES.filter((row) => row.kind === "regular").length;
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="seg flex-wrap" data-filter role="group" aria-label="Filter deadlines by plan">
           <button type="button" class="seg-btn" data-value="all" aria-pressed="true">
-            All {DEADLINES.length}
+            All {DEADLINES.length} dates
           </button>
-          <button type="button" class="seg-btn" data-value="early" aria-pressed="false">Early {earlyCount}</button>
-          <button type="button" class="seg-btn" data-value="regular" aria-pressed="false">Regular {regularCount}</button>
+          <button type="button" class="seg-btn" data-value="early" aria-pressed="false">{earlyCount} early</button>
+          <button type="button" class="seg-btn" data-value="regular" aria-pressed="false">{regularCount} regular</button>
         </div>
         <p class="text-xs text-muted">Saved in this browser only. No account.</p>
       </div>
