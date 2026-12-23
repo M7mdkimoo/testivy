@@ -9,6 +9,9 @@ const description = "Where a GPA enters a college application: the transcript an
 const harvard = SCHOOLS_CDS.find((school) => school.slug === "harvard")!;
 const cornell = SCHOOLS_CDS.find((school) => school.slug === "cornell")!;
 
+/** "a" or "an" in front of a number read aloud (8, 11 and 18 take "an"). */
+const article = (n: number) => /^(8|11|18)/.test(String(n)) ? "an" : "a";
+
 const faq = [
   {
     q: "Does GPA matter for college admissions?",
@@ -80,7 +83,7 @@ const jsonld = [
           Each school's Common Data Set reports the shape of the class that enrolled. Two examples from the {CDS_YEAR}{" "}
           edition: {harvard.name} reports an average high school GPA of {harvard.gpaAverage?.toFixed(2)} with{" "}
           {harvard.gpaFourZero}% entering with a 4.0 and a {acceptanceRate(harvard).toFixed(2)}% acceptance rate;{" "}
-          {cornell.name} publishes no GPA figure at all and reports a {acceptanceRate(cornell).toFixed(2)}% acceptance rate.
+          {cornell.name} publishes no GPA figure at all and reports {article(acceptanceRate(cornell))} {acceptanceRate(cornell).toFixed(2)}% acceptance rate.
           Both are facts about who enrolled, not thresholds.
         </p>
       </div>
