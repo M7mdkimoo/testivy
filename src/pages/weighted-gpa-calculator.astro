@@ -223,6 +223,76 @@ const jsonld = [
       </div>
     </section>
 
+    <section class="mt-14 max-w-3xl" id="rules">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Weighting rules, and what each one does</h2>
+      <p class="mt-4 text-[0.9375rem] leading-relaxed text-ink-soft">
+        A weighted GPA adds a bonus to the grade points of a course before the credit weighting is applied. Three rules
+        cover most US high schools; the table shows what each does to one A in a 3-credit course. Your own school's rule is
+        the one that counts, and it is printed on your transcript or in the school profile.
+      </p>
+
+      <div class="mt-5 overflow-hidden rounded-xl border border-line">
+        <table class="w-full text-left text-sm">
+          <caption class="bg-paper px-4 py-3 text-left text-xs text-muted">
+            One A in a 3-credit course, under each rule: grade points, then the points it adds to the GPA total.
+          </caption>
+          <thead class="bg-paper/70 text-[11px] uppercase tracking-wide text-muted">
+            <tr>
+              <th scope="col" class="px-4 py-2 font-semibold">Rule</th>
+              <th scope="col" class="px-4 py-2 font-semibold">Bonus</th>
+              <th scope="col" class="px-4 py-2 font-semibold">Grade points for an A</th>
+              <th scope="col" class="px-4 py-2 font-semibold">Points added (3 credits)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            <tr>
+              <td class="px-4 py-3 font-semibold text-ink">Standard, no bonus</td>
+              <td class="px-4 py-3">0.0</td>
+              <td class="num px-4 py-3">4.0</td>
+              <td class="num px-4 py-3">12.0</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-ink">Honors</td>
+              <td class="px-4 py-3">+0.5</td>
+              <td class="num px-4 py-3">4.5</td>
+              <td class="num px-4 py-3">13.5</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-ink">AP or IB higher level</td>
+              <td class="px-4 py-3">+1.0</td>
+              <td class="num px-4 py-3">5.0</td>
+              <td class="num px-4 py-3">15.0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="mt-8 text-sm font-semibold text-ink">Standard, no bonus</h3>
+      <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">
+        An A is 4.0 grade points whatever the course level, so the weighted and unweighted GPA are the same number. A
+        student with 3.60 across 30 credits stays at 3.60.
+      </p>
+
+      <h3 class="mt-6 text-sm font-semibold text-ink">Honors, +0.5</h3>
+      <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">
+        An A in an honors course counts 4.5 instead of 4.0. Fifteen credits at that bonus add 7.5 points to the total, so
+        over 30 credits the GPA moves by 0.25: 3.60 becomes 3.85 if every honors course is an A and nothing else changes.
+      </p>
+
+      <h3 class="mt-6 text-sm font-semibold text-ink">AP or IB higher level, +1.0</h3>
+      <p class="mt-2 text-[0.9375rem] leading-relaxed text-ink-soft">
+        An A counts 5.0, which is why weighted GPAs above 4.0 exist. Fifteen credits of A at that bonus add 15 points, so
+        the same 3.60 over 30 credits becomes 4.10. The unweighted GPA does not move at all: it is the same grades without
+        the bonus.
+      </p>
+
+      <p class="mt-6 text-sm leading-relaxed text-muted">
+        Some schools cap the weighted GPA at 4.5 or 5.0, some give the bonus only to juniors and seniors, and some weight
+        only the final year. The calculator above takes the bonuses you set, so enter what your school uses rather than
+        these defaults.
+      </p>
+    </section>
+
     <Faq items={faq} heading="Weighted GPA questions" />
 
     <section class="mt-12">
