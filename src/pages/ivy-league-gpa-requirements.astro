@@ -18,6 +18,14 @@ const published = rows.filter((row) => row.gpaAverage !== null);
 const averageOfPublished =
   published.reduce((sum, row) => sum + (row.gpaAverage as number), 0) / published.length;
 
+const lowestPublished = published.reduce((a, b) => ((a.gpaAverage as number) <= (b.gpaAverage as number) ? a : b));
+const highestPublished = published.reduce((a, b) => ((a.gpaAverage as number) >= (b.gpaAverage as number) ? a : b));
+const acceptanceLow = Math.min(...rows.map((row) => row.rate));
+const acceptanceHigh = Math.max(...rows.map((row) => row.rate));
+const aboveFourOne = published.filter((row) => (row.gpaAverage as number) > 4.1);
+const belowFourOne = published.filter((row) => (row.gpaAverage as number) < 4.1);
+const listSchools = (list: typeof published) => list.map((row) => `${row.name} (${(row.gpaAverage as number).toFixed(2)})`).join(" and ");
+
 const faq = [
   {
     q: "Do Ivy League schools have a GPA requirement?",
@@ -73,8 +81,14 @@ const jsonld = [
       Ivy League GPA requirements: what the eight schools actually publish
     </h1>
     <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
-      There is no minimum GPA at any of the eight. There is a published average, and a share of the class who arrived with a
-      4.0, in each school's own Common Data Set for {CDS_YEAR}. This page puts those side by side and links every file.
+      No Ivy League school publishes a minimum GPA. Four of the eight report an average high school GPA for the class that
+      enrolled, from {(lowestPublished.gpaAverage as number).toFixed(2)} at {lowestPublished.name} to
+      {(highestPublished.gpaAverage as number).toFixed(2)} at {highestPublished.name}, and their acceptance rates ran from
+      {acceptanceLow.toFixed(2)}% to {acceptanceHigh.toFixed(2)}%. Every figure is from the school's own {CDS_YEAR} Common Data
+      Set, linked below.
+    </p>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted" data-reveal data-reveal-delay="0.06">
+      Figures checked 21 December 2026.
     </p>
 
     <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-reveal data-reveal-delay="0.08">
@@ -132,6 +146,37 @@ const jsonld = [
         </table>
       </div>
     </div>
+
+    <p class="mt-4 text-sm leading-relaxed text-ink-soft">
+      Per-school pages:
+      {
+        SCHOOLS_CDS.map((school, index) => (
+          <>
+            {index > 0 && <span>, </span>}
+            <a href={`/${school.slug}-gpa-requirements/`} class="underline decoration-line underline-offset-2 hover:text-ink">
+              {school.name} GPA requirements
+            </a>
+          </>
+        ))
+      }
+    </p>
+
+    <section class="mt-14 max-w-3xl">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">What is the minimum GPA for the Ivy League?</h2>
+      <p class="mt-4 text-[0.9375rem] leading-relaxed text-ink-soft">
+        Zero: none of the eight publishes a minimum GPA, and none promises admission above a cutoff. What they publish is the
+        class that enrolled, from a {(lowestPublished.gpaAverage as number).toFixed(2)} average high school GPA at
+        {lowestPublished.name} to {(highestPublished.gpaAverage as number).toFixed(2)} at {highestPublished.name}, across
+        acceptance rates of {acceptanceLow.toFixed(2)}% to {acceptanceHigh.toFixed(2)}%.
+      </p>
+
+      <h2 class="mt-10 font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Is a 4.1 GPA good enough for the Ivy League?</h2>
+      <p class="mt-4 text-[0.9375rem] leading-relaxed text-ink-soft">
+        A 4.1 is above the {averageOfPublished.toFixed(2)} average of the four published Ivy averages, above
+        {listSchools(belowFourOne)} and below {listSchools(aboveFourOne)}. It is a strong number that decides nothing by
+        itself: at these acceptance rates, most applicants holding one are still turned down.
+      </p>
+    </section>
 
     <section class="mt-14 max-w-3xl" id="sources">
       <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">How this is calculated, and where the numbers come from</h2>
