@@ -110,7 +110,7 @@ const jsonld = [
       <div class="card p-5">
         <p class="text-xs font-semibold uppercase tracking-wide text-muted">Acceptance range</p>
         <p class="num mt-2 text-3xl font-semibold text-ink">
-          {Math.min(...rows.map((r) => r.rate)).toFixed(1)}–{Math.max(...rows.map((r) => r.rate)).toFixed(1)}%
+          {Math.min(...rows.map((r) => r.rate)).toFixed(2)}–{Math.max(...rows.map((r) => r.rate)).toFixed(2)}%
         </p>
         <p class="mt-1 text-xs text-muted">admitted ÷ applied, CDS item C1</p>
       </div>
