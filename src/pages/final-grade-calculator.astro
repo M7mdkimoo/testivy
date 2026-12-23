@@ -26,6 +26,14 @@ const faq = [
     q: "Does this include extra credit or dropped assignments?",
     a: "No. It assumes the current grade and the final's weight are already correct after any drops, and that the final is the only thing left. If your teacher drops the lowest quiz or adds extra credit, enter the adjusted current grade.",
   },
+  {
+    q: "What score do I need on my final?",
+    a: "The one that makes your course grade land on your target. With your current grade C, a final worth W percent and a target T, the needed score is (T − C × (1 − W/100)) ÷ (W/100). Enter the three numbers above and the page does that arithmetic and shows it.",
+  },
+  {
+    q: "How do I turn the final's points into a weight?",
+    a: "Divide the final's points by the course total. If the syllabus lists points rather than percentages, a final worth 200 points in a 1,000-point course is a 20% weight, and that 20 is the number to enter above.",
+  },
 ];
 
 const jsonld = [
@@ -137,6 +145,15 @@ const jsonld = [
         </div>
       </div>
     </div>
+
+    <section class="mt-14 max-w-3xl" id="what-do-i-need">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">What do I need on my final?</h2>
+      <p class="mt-4 text-[0.9375rem] leading-relaxed text-ink-soft">
+        You need (target − current grade × (1 − weight)) ÷ weight. With an 84 current grade, a 90 target and a final worth 30%
+        of the course, that is (90 − 84 × 0.70) ÷ 0.30 = 104: above 100, so 90 is out of reach and the page shows the highest
+        grade still possible instead.
+      </p>
+    </section>
 
     <section class="mt-14 max-w-3xl" id="method">
       <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">How this is calculated</h2>
