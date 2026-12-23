@@ -25,7 +25,7 @@ const faq = [
 ];
 
 const jsonld = [
-  { "@context": "https://schema.org", "@type": "WebApplication", name: "High school GPA calculator", url: "https://testivy.com/high-school-gpa-calculator/", applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, description },
+  { "@context": "https://schema.org", "@type": "WebApplication", name: "High school GPA calculator", url: "https://testivy.com/high-school-gpa-calculator/", applicationCategory: "EducationalApplication", operatingSystem: "Any", description },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
 ];
 ---
