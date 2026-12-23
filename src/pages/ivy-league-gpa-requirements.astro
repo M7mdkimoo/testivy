@@ -11,7 +11,7 @@ const rows = SCHOOLS_CDS.map((school) => ({
   rate: acceptanceRate(school),
   gpa: school.gpaAverage === null ? "not published" : school.gpaAverage.toFixed(2),
   four: school.gpaFourZero === null ? "—" : `${school.gpaFourZero}%`,
-  sat: school.satComposite ? rangeText(school.satComposite) : school.satEbrw ? `${school.satEbrw.low}–${school.satEbrw.high}` : "not published",
+  sat: school.satComposite ? `${rangeText(school.satComposite)} composite` : school.satEbrw ? `${school.satEbrw.low}–${school.satEbrw.high} EBRW` : "not published",
 }));
 
 const published = rows.filter((row) => row.gpaAverage !== null);
