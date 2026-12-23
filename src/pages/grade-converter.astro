@@ -97,7 +97,7 @@ const jsonld = [
         <div class="mt-6 rounded-2xl bg-paper p-4">
           <p class="text-sm font-semibold text-ink">Estimated percentage</p>
           <div class="mt-1 flex items-end gap-1.5">
-            <span class="num text-4xl font-semibold" data-pct aria-live="polite">87.5</span>
+            <span class="num text-4xl font-semibold" data-pct aria-live="polite">90.0</span>
             <span class="pb-1.5 text-sm text-muted">%</span>
           </div>
           <p class="mt-2 text-xs leading-relaxed text-muted">
@@ -259,7 +259,7 @@ const jsonld = [
       });
 
       function render() {
-        const raw = Number(valueEl.value);
+        const raw = valueEl.value.trim() === "" ? Number.NaN : Number(valueEl.value);
         const max = SCALE_META[from].max;
         const clamped = Number.isFinite(raw) ? Math.min(Math.max(raw, 0), max) : Number.NaN;
 
