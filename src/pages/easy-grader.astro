@@ -91,8 +91,9 @@ That is the 10-point scale, which is what the tool starts with. Schools that use
       const list = cutoffs();
       const letter = letterFor(pct, list);
       const shownPct = pct.toFixed(1);
-      // If one decimal would round across a cut-off, show the exact value instead, so 89.95% cannot read as a 90.0% B.
-      pctOut.textContent = (letterFor(Number(shownPct), list) === letter ? shownPct : pct.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')) + '%';
+      // If one decimal would round up across a cut-off, show one decimal rounded down instead,
+      // so 89.95% cannot read as a 90.0% B.
+      pctOut.textContent = (letterFor(Number(shownPct), list) === letter ? shownPct : (Math.floor(pct * 10) / 10).toFixed(1)) + '%';
       letterOut.textContent = letter;
       countsOut.textContent = right + ' of ' + q + ' correct, ' + wrong + ' wrong';
       const sorted = [...list].sort((a, b) => b.min - a.min);
