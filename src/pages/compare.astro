@@ -221,8 +221,8 @@ const jsonld = [
           const gap = mine - average;
           verdict.textContent =
             Math.abs(gap) < 0.05
-              ? "Your GPA is about level with this school's reported average. That is arithmetic, not a forecast."
-              : `Your GPA is ${Math.abs(gap).toFixed(2)} ${gap > 0 ? "above" : "below"} this school's reported average. That is arithmetic, not a forecast.`;
+              ? "Your converted GPA is about level with this school's reported average. That is arithmetic, not a forecast."
+              : `Your converted GPA is ${Math.abs(gap).toFixed(2)} ${gap > 0 ? "above" : "below"} this school's reported average. That is arithmetic, not a forecast.`;
         }
 
         const state: State = { value: input.value, from };
