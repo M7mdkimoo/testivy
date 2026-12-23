@@ -84,7 +84,7 @@ const jsonld = [
                     {school.name}
                   </a>
                   <p class="mt-0.5 text-xs text-muted">
-                    Common Data Set {school.cdsYear} · accepts {school.rate.toFixed(2)}% · SAT {school.satComposite ? rangeText(school.satComposite) : school.satEbrw ? `${school.satEbrw.low}–${school.satEbrw.high} EBRW` : "not published"}
+                    Common Data Set {school.cdsYear} · accepts {school.rate.toFixed(2)}% · SAT {school.satComposite ? `${rangeText(school.satComposite)} composite` : school.satEbrw ? `${school.satEbrw.low}–${school.satEbrw.high} EBRW` : "not published"}
                   </p>
                 </div>
                 <p class="text-sm text-ink-soft">
