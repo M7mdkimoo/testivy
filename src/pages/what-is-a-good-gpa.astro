@@ -8,6 +8,8 @@ const description = "A good GPA is only meaningful against three things: your sc
 
 const withGpa = SCHOOLS_CDS.filter((school) => school.gpaAverage !== null);
 const sorted = [...withGpa].sort((a, b) => (b.gpaAverage as number) - (a.gpaAverage as number));
+const ivyAverage = withGpa.reduce((sum, school) => sum + (school.gpaAverage as number), 0) / withGpa.length;
+const ivyHigh = Math.max(...withGpa.map((school) => school.gpaAverage as number));
 
 const faq = [
   {
@@ -95,6 +97,15 @@ const jsonld = [
           Scholarships, honors programs and some majors publish their own GPA rules, and those rules are the only ones that
           decide anything there. This site does not guess at them: when a program names a number, that number is the
           answer, and it belongs to the program rather than to a general idea of "good".
+        </p>
+      </div>
+
+      <div class="card p-5 sm:p-6" data-reveal>
+        <h2 class="text-sm font-semibold text-ink">Is a 4.1 GPA good?</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+          A 4.1 is above the {ivyAverage.toFixed(2)} average of the four Ivy League averages published in the {CDS_YEAR} Common
+          Data Sets, and below the highest of them at {ivyHigh.toFixed(2)}. It is a strong number that decides nothing by
+          itself: at those acceptance rates, most applicants holding one are still turned down.
         </p>
       </div>
 
