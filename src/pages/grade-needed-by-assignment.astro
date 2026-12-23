@@ -180,7 +180,7 @@ const jsonld = [
           noteEl.textContent = `Already secured: a zero on this work still leaves you at ${fmt(finalGrade(current, weight, 0))}.`;
         } else if (result.impossible) {
           neededEl.textContent = "—";
-          noteEl.textContent = `A ${target} is out of reach with this assignment. The highest grade still possible is ${fmt(result.maxPossible)}, which needs 100.`;
+          noteEl.textContent = `${/^(8|11|18)/.test(String(target)) ? 'An' : 'A'} ${target} is out of reach with this assignment. The highest grade still possible is ${fmt(result.maxPossible)}, which needs 100.`;
         } else {
           tweenNumber(neededEl, result.needed, 1);
           noteEl.textContent = `Score ${fmt(result.needed, 1)} or better to finish the course at ${target}.`;
