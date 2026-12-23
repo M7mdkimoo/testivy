@@ -111,9 +111,8 @@ const jsonld = [
       {school.name}: acceptance rate, GPA and test scores
     </h1>
     <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
-      Every figure on this page is from {school.name}'s own Common Data Set for {school.cdsYear}, which reports the Fall
-      2025 entering class. The file is linked below. It describes students who were admitted and enrolled, and it says
-      nothing about your own chances.
+      {school.name} admitted {school.admitted.toLocaleString("en-US")} of {school.applied.toLocaleString("en-US")} first-year
+      applicants in {school.cdsYear}, an acceptance rate of {rate.toFixed(2)}%{school.gpaAverage !== null && `, and the students who enrolled averaged a ${school.gpaAverage.toFixed(2)} high school GPA`}. Every figure on this page is from {school.name}'s own Common Data Set, which reports the Fall 2025 entering class and is linked below.
     </p>
 
     <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-reveal data-reveal-delay="0.08">
@@ -210,6 +209,7 @@ const jsonld = [
     <section class="mt-10">
       <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
       <div class="mt-4 flex flex-wrap gap-3">
+        <a href={`/${school.slug}-gpa-requirements/`} class="btn btn-ghost">{school.name} GPA requirements</a>
         <a href="/compare/" class="btn btn-ghost">Your GPA next to all eight</a>
         <a href="/deadlines/" class="btn btn-ghost">Application deadlines</a>
         <a href="/gpa-calculator/" class="btn btn-ghost">Calculate my GPA</a>
