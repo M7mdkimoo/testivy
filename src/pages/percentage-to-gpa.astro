@@ -28,7 +28,7 @@ const faq = [
 ];
 
 const jsonld = [
-  { "@context": "https://schema.org", "@type": "WebApplication", name: "Percentage to GPA converter", url: "https://testivy.com/percentage-to-gpa/", applicationCategory: "EducationalApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, description },
+  { "@context": "https://schema.org", "@type": "WebApplication", name: "Percentage to GPA converter", url: "https://testivy.com/percentage-to-gpa/", applicationCategory: "EducationalApplication", operatingSystem: "Any", description },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
 ];
 ---
