@@ -459,7 +459,8 @@ const jsonld = [
         outScale.textContent = `${max.toFixed(2)} scale`;
         outMax.textContent = `/ ${max.toFixed(2)}`;
         outCount.textContent = String(result.count);
-        outCredits.textContent = mode === "weighted" ? String(result.credits) : "—";
+        const creditTotal = courses.reduce((sum, c) => sum + (c.credits > 0 ? c.credits : 0), 0);
+        outCredits.textContent = mode === "weighted" ? String(result.credits) : `${creditTotal} (ignored)`;
 
         const valid = Number.isFinite(result.value);
         tweenNumber(outValue, valid ? result.value : Number.NaN, decimals);
