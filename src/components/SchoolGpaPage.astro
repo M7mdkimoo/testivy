@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Faq from "../components/Faq.astro";
-import { acceptanceRate, rangeText, CDS_SOURCE_NOTE, METHOD_ACCEPTANCE, type SchoolCds } from "../lib/schools-cds";
+import { acceptanceRate, rangeText, CDS_SOURCE_NOTE, METHOD_ACCEPTANCE, SCHOOLS_CDS, type SchoolCds } from "../lib/schools-cds";
 
 interface Props {
   school: SchoolCds;
@@ -162,6 +162,23 @@ const jsonld = [
         <a href="/compare/" class="btn btn-ghost">Your GPA next to all eight</a>
         <a href="/ivy-league-gpa-requirements/" class="btn btn-ghost">All eight: GPA requirements</a>
       </div>
+    </section>
+    <section class="mt-12">
+      <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">The other seven</h2>
+      <ul class="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+        {
+          SCHOOLS_CDS.filter((other) => other.slug !== school.slug).map((other) => (
+            <li>
+              <a
+                class="text-ink-soft underline decoration-line underline-offset-2 hover:text-ink"
+                href={`/${other.slug}-gpa-requirements/`}
+              >
+                {other.name} GPA requirements
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </section>
   </section>
 </Base>
