@@ -13,6 +13,17 @@ interface Props {
 const { title, description, jsonld = [], noindex = false } = Astro.props;
 const site = Astro.site ?? new URL("https://testivy.pages.dev");
 const canonical = new URL(Astro.url.pathname, site).href;
+
+// The site itself, stated once for every page. Everything here is on the page:
+// the name in the header and footer, the address, and the icon files served at the root.
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "testivy",
+  url: "https://testivy.com/",
+  logo: "https://testivy.com/apple-touch-icon.png",
+  description: "Free grade and exam calculators that print the formula and the table behind every result.",
+};
 ---
 
 <!doctype html>
@@ -50,6 +61,7 @@ const canonical = new URL(Astro.url.pathname, site).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://testivy.com/og.png" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />
     {jsonld.map((obj) => (
       <script type="application/ld+json" is:inline set:html={JSON.stringify(obj)} />
     ))}
