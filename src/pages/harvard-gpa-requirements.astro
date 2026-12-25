@@ -15,7 +15,102 @@ const harvard = SCHOOLS_CDS.find((school) => school.slug === "harvard")!;
     },
     {
       q: "Is a 4.22 GPA what Harvard requires?",
-      a: "No: 4.22 is the average of the students who enrolled, not a requirement. An average means some arrived above it and some below it. It is also a weighted figure for many applicants, since high schools add bonuses for honors and AP courses, so a 4.22 on one transcript is not the same as a 4.22 on another.",
+      a: "No: 4.22 is the average of the students who enrolled, not a requirement. An average means some arrived above it and some below it. It is also a figure above 4.0, which only a scale with honors or AP bonuses can produce, so a 4.22 on one transcript is not the same as a 4.22 on another.",
+    },
+    {
+      q: "Does Harvard use a weighted or an unweighted GPA?",
+      a: "The Common Data Set reports one number, 4.22, and does not say whether it is weighted. What that number cannot be is an unweighted average on a plain 4.0 scale, because such a scale stops at 4.0. How Harvard reads an individual transcript is not in the file, and this page does not guess at it.",
+    },
+    {
+      q: "Is a 3.9 GPA enough for Harvard?",
+      a: "No GPA is enough on its own. In the Fall 2025 class, 25.3% arrived below a 4.0, so a 3.9 is not disqualifying, and 2,003 of 47,893 applicants were admitted, so a 3.9 is not sufficient either. The file describes the class that enrolled; it does not set a line to clear.",
     },
   ]}
-/>
+>
+  <Fragment slot="extra">
+    <section class="mt-14 max-w-3xl" id="weighted">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Why the average can be 4.22</h2>
+      <div class="mt-5 space-y-4 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <p>
+          A plain 4.0 scale stops at 4.0, so an average above it means the scale added something. Many high schools give
+          an extra point for an honors or AP course, and the weighted figure that produces can sit well above 4.0. The
+          same five courses read 3.80 unweighted and 4.20 weighted:
+        </p>
+        <div class="card overflow-hidden">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-paper text-xs uppercase tracking-wide text-muted">
+              <tr><th class="px-4 py-2 font-medium">Course</th><th class="px-4 py-2 font-medium">Grade</th><th class="px-4 py-2 font-medium">Unweighted</th><th class="px-4 py-2 font-medium">With +1.0 bonus</th></tr>
+            </thead>
+            <tbody class="divide-y divide-line">
+              <tr><td class="px-4 py-2 text-ink">AP Calculus</td><td class="px-4 py-2">A</td><td class="px-4 py-2">4.0</td><td class="px-4 py-2">5.0</td></tr>
+              <tr><td class="px-4 py-2 text-ink">Honors English</td><td class="px-4 py-2">A</td><td class="px-4 py-2">4.0</td><td class="px-4 py-2">5.0</td></tr>
+              <tr><td class="px-4 py-2 text-ink">Chemistry</td><td class="px-4 py-2">B</td><td class="px-4 py-2">3.0</td><td class="px-4 py-2">3.0</td></tr>
+              <tr><td class="px-4 py-2 text-ink">World History</td><td class="px-4 py-2">A</td><td class="px-4 py-2">4.0</td><td class="px-4 py-2">4.0</td></tr>
+              <tr><td class="px-4 py-2 text-ink">Spanish</td><td class="px-4 py-2">A</td><td class="px-4 py-2">4.0</td><td class="px-4 py-2">4.0</td></tr>
+              <tr class="bg-paper/60"><td class="px-4 py-2 font-semibold text-ink">Average of five</td><td class="px-4 py-2">4 A, 1 B</td><td class="px-4 py-2 font-semibold text-ink">3.80</td><td class="px-4 py-2 font-semibold text-ink">4.20</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          That is the whole mechanism behind a number like 4.22, and it is why comparing two GPAs means checking the scale
+          each one came from first. The
+          <a href="/weighted-vs-unweighted-gpa/" class="font-medium underline decoration-line underline-offset-2 hover:text-ink">weighted and unweighted comparison</a>
+          takes the same example apart, and the
+          <a href="/weighted-gpa-calculator/" class="font-medium underline decoration-line underline-offset-2 hover:text-ink">weighted GPA calculator</a>
+          does the sum on your own courses.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-14 max-w-3xl" id="ivies">
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Harvard next to the other seven Ivies</h2>
+      <p class="mt-3 text-[0.9375rem] leading-relaxed text-ink-soft">
+        Each row is from that school's own 2025-26 Common Data Set, not from an estimate or a third-party average. Four of
+        the eight leave the GPA columns blank in their own file, and this page prints them as blank rather than filling
+        them from somewhere else.
+      </p>
+      <div class="mt-5 card overflow-x-auto">
+        <table class="w-full min-w-[560px] text-left text-sm">
+          <thead class="bg-paper text-xs uppercase tracking-wide text-muted">
+            <tr><th class="px-4 py-2 font-medium">School</th><th class="px-4 py-2 font-medium">Average HS GPA</th><th class="px-4 py-2 font-medium">Entered with a 4.0</th><th class="px-4 py-2 font-medium">Acceptance rate</th></tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            <tr class="bg-paper/60"><td class="px-4 py-2.5 font-medium text-ink">Harvard</td><td class="px-4 py-2.5">4.22</td><td class="px-4 py-2.5">74.7%</td><td class="px-4 py-2.5">4.18%</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium text-ink">Yale</td><td class="px-4 py-2.5">not published</td><td class="px-4 py-2.5">not published</td><td class="px-4 py-2.5">4.75%</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium text-ink">Princeton</td><td class="px-4 py-2.5">3.96</td><td class="px-4 py-2.5">72%</td><td class="px-4 py-2.5">4.42%</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium text-ink">Columbia</td><td class="px-4 py-2.5">4.25</td><td class="px-4 py-2.5">74.9%</td><td class="px-4 py-2.5">4.94%</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium text-ink">Penn</td><td class="px-4 py-2.5">3.90</td><td class="px-4 py-2.5">59%</td><td class="px-4 py-2.5">4.92%</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium text-ink">Brown</td><td class="px-4 py-2.5">not published</td><td class="px-4 py-2.5">not published</td><td class="px-4 py-2.5">6.34%</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium text-ink">Dartmouth</td><td class="px-4 py-2.5">not published</td><td class="px-4 py-2.5">not published</td><td class="px-4 py-2.5">6.02%</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium text-ink">Cornell</td><td class="px-4 py-2.5">not published</td><td class="px-4 py-2.5">not published</td><td class="px-4 py-2.5">8.38%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs text-muted">
+        The acceptance rate is admits divided by applicants in the same file. Each school's page on this site carries the
+        numbers its file reports and the link to the file itself.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a href="/ivy-league-gpa-requirements/" class="btn btn-ghost">All eight, GPA requirements</a>
+        <a href="/compare/" class="btn btn-ghost">Your GPA next to all eight</a>
+      </div>
+    </section>
+
+    <section class="mt-14 max-w-3xl" id="class-shape">
+      <h2 class="font-display text-2xl tracking-[-0.02em] sm:text-3xl font-semibold">What the rest of the class looked like</h2>
+      <div class="mt-5 space-y-4 text-[0.9375rem] leading-relaxed text-ink-soft">
+        <p>
+          74.7% entered with a 4.0, which means 25.3% did not: roughly one in four of the students who enrolled arrived
+          with a transcript below a perfect 4.0. At the same time, 95% were in the top tenth of their high school class and
+          5% were not. Both figures come from the same file.
+        </p>
+        <p>
+          Read together they describe a class rather than a bar. A GPA that would have been turned away in one reading of
+          the numbers was clearly accepted in another, because the decision is made on the whole file: the coursework,
+          the school the grades came from, test scores inside the middle 50% printed on this page, and everything outside
+          the transcript.
+        </p>
+      </div>
+    </section>
+  </Fragment>
+</SchoolGpaPage>
