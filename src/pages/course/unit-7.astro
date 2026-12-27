@@ -1,0 +1,756 @@
+---
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+
+const title = "Unit 7: the application calendar, and what happens after you send | testivy course";
+const description =
+  "Free interactive unit: the published UC and CSU filing windows, a countdown worked out from today's date, and what a campus does with your application once it is in.";
+
+const faq = [
+  {
+    q: "When can I actually submit the UC application?",
+    a: "The University of California states that you can start working on the fall application as early as August 1, and that the fall filing period runs from October 1 to November 30. The winter quarter and spring semester filing period runs from July 1 to July 31, and only some campuses open for those terms.",
+  },
+  {
+    q: "Is the CSU deadline the same?",
+    a: "For Fall 2027 the California State University lists a priority filing period of August 1, 2026 to November 30, 2026, with work in Cal State Apply starting August 1 and submission opening on October 1, 2026. Its page also says many campuses and majors still accept applications after the priority period, and it carries a live checker for which campuses are still open.",
+  },
+  {
+    q: "Does one campus know where else I applied?",
+    a: "For the University of California, no. UC states that each campus evaluates each application without knowing the status of the same application at another campus, and that campuses do not consider where you applied or your admission status elsewhere.",
+  },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: "The application calendar, and what happens after you send",
+    description,
+    url: "https://testivy.com/course/unit-7/",
+    learningResourceType: "Interactive course unit",
+    educationalLevel: "High school",
+    isAccessibleForFree: true,
+    inLanguage: "en",
+    teaches: [
+      "The published UC and CSU filing windows",
+      "How to count the days from today to a filing deadline",
+      "What a campus does with an application after submission",
+      "Why senior-year grades remain a condition after an offer",
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <a href="/course/" class="transition-colors hover:text-ink">Course</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">Unit 7</span>
+    </nav>
+
+    <span class="eyebrow mt-6">Course · Unit 7 of 8 · 20 minutes</span>
+    <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">
+      The calendar, and what happens after you press send
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft">
+      Six units have been about numbers. This one is about dates, and about the part students stop thinking about too early:
+      the application is a claim, and the claim has to stay true until the summer after senior year.
+    </p>
+
+    <div class="mt-8 grid gap-3 sm:grid-cols-3">
+      <div class="card p-4">
+        <p class="text-sm font-semibold text-ink">Two windows</p>
+        <p class="mt-1 text-sm leading-relaxed text-ink-soft">UC and CSU side by side, from their own published pages.</p>
+      </div>
+      <div class="card p-4">
+        <p class="text-sm font-semibold text-ink">A real countdown</p>
+        <p class="mt-1 text-sm leading-relaxed text-ink-soft">Days to the opening and the close, worked out from today.</p>
+      </div>
+      <div class="card p-4">
+        <p class="text-sm font-semibold text-ink">After the send</p>
+        <p class="mt-1 text-sm leading-relaxed text-ink-soft">Transcripts, conditions, and what can still undo an offer.</p>
+      </div>
+    </div>
+
+    <div class="card mt-6 flex items-center gap-4 p-4">
+      <strong class="font-display text-base tabular-nums" id="c7-count">0 of 5</strong>
+      <div class="h-2 flex-1 overflow-hidden rounded-full bg-[#f2f0ea]" aria-hidden="true">
+        <span id="c7-bar" class="block h-full w-0 rounded-full bg-brand transition-[width] duration-300"></span>
+      </div>
+      <span class="text-sm text-muted tabular-nums" id="c7-pct">0%</span>
+    </div>
+  </section>
+
+  <!-- LESSON 1 -->
+  <section class="container-x mt-14 max-w-3xl" id="lesson-1">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Lesson 1</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Two windows, and they are not the same window</h2>
+      <span class="c7-chip" id="c7-chip-1">Done</span>
+    </div>
+
+    <div class="card mt-4 space-y-3 p-5 sm:p-6">
+      <p class="text-sm leading-relaxed text-ink-soft">
+        The University of California opens the fall application for filling in on August 1 and takes submissions from
+        October 1 to November 30. Its winter and spring window runs July 1 to 31, and only some campuses open for those terms.
+      </p>
+      <p class="text-sm leading-relaxed text-ink-soft">
+        The California State University lists Fall 2027 as a priority filing period from August 1, 2026 to November 30, 2026:
+        you can start work in Cal State Apply on August 1, and submission opens on October 1. Its page also says many campuses
+        and majors still accept applications after the priority period.
+      </p>
+      <p class="text-sm leading-relaxed text-ink-soft">
+        Everything below is worked out in your browser from today's date. Nothing is typed in by hand, so it stays correct
+        tomorrow.
+      </p>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div class="card p-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.04em] text-muted">UC fall filing</p>
+          <p class="mt-1 text-sm font-semibold text-ink" id="c7-uc-window">October 1 – November 30</p>
+          <p class="mt-1 text-sm leading-relaxed text-ink-soft" id="c7-uc-status"></p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.04em] text-muted">CSU priority filing</p>
+          <p class="mt-1 text-sm font-semibold text-ink" id="c7-csu-window">August 1 – November 30</p>
+          <p class="mt-1 text-sm leading-relaxed text-ink-soft" id="c7-csu-status"></p>
+        </div>
+      </div>
+      <p class="mt-4 text-sm leading-relaxed text-ink-soft" id="c7-l1-note"></p>
+      <button type="button" class="btn btn-primary mt-4" data-c7-done="1">Mark lesson done</button>
+    </div>
+  </section>
+
+  <!-- LESSON 2 -->
+  <section class="container-x mt-14 max-w-3xl" id="lesson-2">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Lesson 2</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Count backwards from the close</h2>
+      <span class="c7-chip" id="c7-chip-2">Done</span>
+    </div>
+
+    <div class="card mt-4 space-y-3 p-5 sm:p-6">
+      <p class="text-sm leading-relaxed text-ink-soft">
+        A deadline is only useful as a plan if it is counted backwards. Set your graduation year below and the page lays out
+        the four dates that matter, computed for that cycle rather than copied from a blog post.
+      </p>
+      <p class="text-sm leading-relaxed text-ink-soft">
+        The application year is the calendar year before you graduate: a student finishing high school in June of one year
+        applies in the autumn before.
+      </p>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <label class="block max-w-xs">
+        <span class="mb-1.5 block text-xs text-muted">High school graduation year</span>
+        <input class="field" id="c7-grad" type="number" inputmode="numeric" step="1" min="2027" max="2035" value="2027" />
+      </label>
+
+      <div class="mt-4 overflow-hidden rounded-2xl border border-line" id="c7-ledger"></div>
+      <p class="mt-3 text-sm leading-relaxed text-ink-soft" id="c7-l2-note"></p>
+      <button type="button" class="btn btn-primary mt-4" data-c7-done="2">Mark lesson done</button>
+    </div>
+  </section>
+
+  <!-- LESSON 3 -->
+  <section class="container-x mt-14 max-w-3xl" id="lesson-3">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Lesson 3</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">What happens after you press send</h2>
+      <span class="c7-chip" id="c7-chip-3">Done</span>
+    </div>
+
+    <div class="card mt-4 space-y-3 p-5 sm:p-6">
+      <p class="text-sm leading-relaxed text-ink-soft">
+        Submitting is the middle of the process, not the end. Three things follow, and all three are published.
+      </p>
+      <ul class="space-y-2 text-sm leading-relaxed text-ink-soft">
+        <li>
+          <span class="font-semibold text-ink">Campuses read independently.</span> UC states that each campus evaluates each
+          application without knowing the status of the same application elsewhere, and does not consider where else you
+          applied.
+        </li>
+        <li>
+          <span class="font-semibold text-ink">The record has to match.</span> UC Santa Barbara's first-year conditions
+          require you to complete the coursework you listed as in progress or planned, and to notify admissions if the
+          coursework changes.
+        </li>
+        <li>
+          <span class="font-semibold text-ink">Senior grades stay live.</span> The same conditions require a weighted senior
+          GPA of at least 3.0 and no grade below a C in any senior term, and state that failing the conditions means
+          withdrawal of the offer.
+        </li>
+      </ul>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <p class="text-sm font-semibold text-ink">The claim, and the check</p>
+      <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+        Your application is a set of claims about courses, grades and plans. Every one of them is checked against a
+        transcript later. The useful habit is to read your own application in the spring and ask which rows are still true.
+      </p>
+      <div class="mt-4 space-y-2" id="c7-checks"></div>
+      <p class="mt-3 text-xs leading-relaxed text-muted">
+        Tick what you know is still accurate. This is a personal checklist, not a form: nothing here is sent anywhere.
+      </p>
+      <button type="button" class="btn btn-primary mt-4" data-c7-done="3">Mark lesson done</button>
+    </div>
+  </section>
+
+  <!-- LESSON 4 -->
+  <section class="container-x mt-14 max-w-3xl" id="lesson-4">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Lesson 4</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">The plan, in weeks</h2>
+      <span class="c7-chip" id="c7-chip-4">Done</span>
+    </div>
+
+    <div class="card mt-4 space-y-3 p-5 sm:p-6">
+      <p class="text-sm leading-relaxed text-ink-soft">
+        The same cycle as a countdown. Each row is weeks from today to a published date, so the plan changes as the year
+        moves rather than sitting in a screenshot.
+      </p>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <div class="space-y-3" id="c7-weeks"></div>
+      <p class="mt-4 text-sm leading-relaxed text-ink-soft" id="c7-l4-note"></p>
+      <button type="button" class="btn btn-primary mt-4" data-c7-done="4">Mark lesson done</button>
+    </div>
+  </section>
+
+  <!-- CHECK -->
+  <section class="container-x mt-14 max-w-3xl" id="check">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Check</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Six questions</h2>
+      <span class="c7-chip" id="c7-chip-5">Done</span>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <form id="c7-quiz" novalidate>
+        <fieldset class="c7-q" data-q="1">
+          <legend>When does the UC fall filing period open and close?</legend>
+          <div class="c7-opts">
+            <label class="c7-opt"><input type="radio" name="q1" value="a" /><span>August 1 to September 30</span></label>
+            <label class="c7-opt"><input type="radio" name="q1" value="b" /><span>October 1 to November 30</span></label>
+            <label class="c7-opt"><input type="radio" name="q1" value="c" /><span>November 1 to December 15</span></label>
+            <label class="c7-opt"><input type="radio" name="q1" value="d" /><span>It is open all year</span></label>
+          </div>
+          <p class="c7-fb" data-fb="1">
+            October 1 to November 30 for fall, with the form available for filling from August 1. Winter and spring run
+            July 1 to 31.
+          </p>
+        </fieldset>
+
+        <fieldset class="c7-q" data-q="2">
+          <legend>For Fall 2027, what priority filing period does the CSU list?</legend>
+          <div class="c7-opts">
+            <label class="c7-opt"><input type="radio" name="q2" value="a" /><span>October 1 to December 1, 2026</span></label>
+            <label class="c7-opt"><input type="radio" name="q2" value="b" /><span>January 1 to March 2, 2027</span></label>
+            <label class="c7-opt"><input type="radio" name="q2" value="c" /><span>August 1 to November 30, 2026</span></label>
+            <label class="c7-opt"><input type="radio" name="q2" value="d" /><span>There is no priority period</span></label>
+          </div>
+          <p class="c7-fb" data-fb="2">
+            August 1 to November 30, 2026, with submission opening October 1, 2026. October 1 to December 1 was the Fall 2026
+            period, which is why old pages mislead.
+          </p>
+        </fieldset>
+
+        <fieldset class="c7-q" data-q="3">
+          <legend>You are graduating in June 2028. Which autumn do you apply in?</legend>
+          <div class="c7-opts">
+            <label class="c7-opt"><input type="radio" name="q3" value="a" /><span>Autumn 2027</span></label>
+            <label class="c7-opt"><input type="radio" name="q3" value="b" /><span>Autumn 2028</span></label>
+            <label class="c7-opt"><input type="radio" name="q3" value="c" /><span>Autumn 2026</span></label>
+            <label class="c7-opt"><input type="radio" name="q3" value="d" /><span>It depends on the campus</span></label>
+          </div>
+          <p class="c7-fb" data-fb="3">
+            The application year is the calendar year before graduation: 2027 for a June 2028 graduation.
+          </p>
+        </fieldset>
+
+        <fieldset class="c7-q" data-q="4">
+          <legend>Do UC campuses see where else you applied?</legend>
+          <div class="c7-opts">
+            <label class="c7-opt"><input type="radio" name="q4" value="a" /><span>Yes, they compare notes</span></label>
+            <label class="c7-opt"><input type="radio" name="q4" value="b" /><span>No, each campus evaluates without knowing the status elsewhere</span></label>
+            <label class="c7-opt"><input type="radio" name="q4" value="c" /><span>Only after you are admitted</span></label>
+            <label class="c7-opt"><input type="radio" name="q4" value="d" /><span>Only for out-of-state applicants</span></label>
+          </div>
+          <p class="c7-fb" data-fb="4">
+            UC states that campuses evaluate each application without knowing the status of the same application at another
+            campus, and do not consider where you applied.
+          </p>
+        </fieldset>
+
+        <fieldset class="c7-q" data-q="5">
+          <legend>You are admitted in March. What is still required?</legend>
+          <div class="c7-opts">
+            <label class="c7-opt"><input type="radio" name="q5" value="a" /><span>Nothing, the offer is final</span></label>
+            <label class="c7-opt"><input type="radio" name="q5" value="b" /><span>Meeting the conditions: planned coursework, senior grades, transcripts and graduation</span></label>
+            <label class="c7-opt"><input type="radio" name="q5" value="c" /><span>Only paying the deposit</span></label>
+            <label class="c7-opt"><input type="radio" name="q5" value="d" /><span>Retaking the SAT</span></label>
+          </div>
+          <p class="c7-fb" data-fb="5">
+            The offer is conditional. UC Santa Barbara's published conditions include completing planned coursework, a senior
+            GPA of at least 3.0, no senior grade below C, transcripts and a diploma.
+          </p>
+        </fieldset>
+
+        <fieldset class="c7-q" data-q="6">
+          <legend>A page from three years ago says the CSU deadline is December 1. What should you do?</legend>
+          <div class="c7-opts">
+            <label class="c7-opt"><input type="radio" name="q6" value="a" /><span>Use it, deadlines do not change</span></label>
+            <label class="c7-opt"><input type="radio" name="q6" value="b" /><span>Check the current dates on the CSU page for your term</span></label>
+            <label class="c7-opt"><input type="radio" name="q6" value="c" /><span>Assume the later of the two</span></label>
+            <label class="c7-opt"><input type="radio" name="q6" value="d" /><span>Ask a friend who applied that year</span></label>
+          </div>
+          <p class="c7-fb" data-fb="6">
+            Filing periods change by cycle: Fall 2026 was October 1 to December 1, 2025, and Fall 2027 is August 1 to November
+            30, 2026. The term-specific page is the only reliable source.
+          </p>
+        </fieldset>
+
+        <div class="mt-5 flex flex-wrap gap-3">
+          <button type="submit" class="btn btn-primary">Check answers</button>
+          <button type="button" class="btn btn-ghost" id="c7-reset">Try again</button>
+        </div>
+      </form>
+      <div class="c7-score" id="c7-score" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="container-x mt-14 max-w-3xl">
+    <div class="card p-5 sm:p-6">
+      <p class="text-sm font-semibold text-ink">What this unit does not claim</p>
+      <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+        Filing periods change every cycle, and individual campuses and majors set their own. The dates here are the two
+        systems' published periods as they stand today, and the countdown is arithmetic on those dates. Before you rely on
+        any of it, open the page for your own term. This unit also says nothing about financial aid deadlines, which follow a
+        separate calendar.
+      </p>
+      <p class="mt-4 text-sm font-semibold text-ink">Where these dates come from</p>
+      <ul class="mt-2 space-y-2 text-sm leading-relaxed text-ink-soft">
+        <li>
+          <a class="text-brand hover:underline" href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-freshman/" target="_blank" rel="noopener"
+            >University of California, applying as a freshman</a
+          >: August 1 start, October 1 to November 30 fall filing, July 1 to 31 winter and spring.
+        </li>
+        <li>
+          <a class="text-brand hover:underline" href="https://www.calstate.edu/apply/Pages/application-dates-deadlines.aspx" target="_blank" rel="noopener"
+            >California State University, application dates and deadlines</a
+          >: the Fall 2027 priority period, the submission opening date, and the live campus checker.
+        </li>
+        <li>
+          <a class="text-brand hover:underline" href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-freshman/how-applications-are-reviewed.html" target="_blank" rel="noopener"
+            >UC, how applications are reviewed</a
+          >: campuses evaluate independently of one another.
+        </li>
+        <li>
+          <a class="text-brand hover:underline" href="https://admissions.sa.ucsb.edu/freshman-conditions" target="_blank" rel="noopener"
+            >UC Santa Barbara, first-year conditions of admission</a
+          >: the conditions that follow an offer.
+        </li>
+      </ul>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="/course/unit-6/">Back to unit 6</a>
+        <a class="btn btn-ghost" href="/deadlines/">Open the deadlines page</a>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} />
+</Base>
+
+<style is:global>
+  .c7-chip {
+    display: none;
+    align-items: center;
+    border-radius: 999px;
+    background: #e8f7f1;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-mint);
+  }
+  .c7-chip.on {
+    display: inline-flex;
+  }
+  .c7-ledger-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.875rem;
+    border-bottom: 1px solid #f2f0ea;
+  }
+  .c7-ledger-row:last-child {
+    border-bottom: 0;
+  }
+  .c7-week-row {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .c7-week-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.875rem;
+  }
+  .c7-track {
+    height: 0.55rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #f2f0ea;
+  }
+  .c7-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--color-brand);
+    transition: width 400ms ease;
+  }
+  .c7-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+    cursor: pointer;
+  }
+  .c7-check input {
+    margin-top: 0.15rem;
+    accent-color: var(--color-brand);
+  }
+  .c7-q {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.25rem;
+  }
+  .c7-q legend {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    padding: 0;
+  }
+  .c7-opts {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+  .c7-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+    cursor: pointer;
+  }
+  .c7-opt:hover {
+    border-color: #c9c5f6;
+  }
+  .c7-opt.correct {
+    border-color: var(--color-mint);
+    background: #f2fbf7;
+  }
+  .c7-opt.wrong {
+    border-color: var(--color-rose);
+    background: #fdf4f4;
+  }
+  .c7-opt input {
+    margin-top: 0.15rem;
+    accent-color: var(--color-brand);
+  }
+  .c7-fb {
+    display: none;
+    margin-top: 0.5rem;
+    border-left: 3px solid var(--color-line);
+    padding-left: 0.625rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+  }
+  .c7-fb.on {
+    display: block;
+  }
+  .c7-fb.ok {
+    border-color: var(--color-mint);
+  }
+  .c7-fb.no {
+    border-color: var(--color-rose);
+  }
+  .c7-score {
+    display: none;
+    margin-top: 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: #fbfaff;
+    padding: 1rem;
+  }
+  .c7-score.on {
+    display: block;
+  }
+</style>
+
+<script>
+  const STEPS = 5;
+  const KEY = "tv_unit7_done";
+
+  const store = (() => {
+    let mem = {};
+    let ok = false;
+    try {
+      localStorage.setItem("tv_probe7", "1");
+      localStorage.removeItem("tv_probe7");
+      ok = true;
+    } catch (e) {
+      ok = false;
+    }
+    return {
+      get(k) {
+        try {
+          return ok ? localStorage.getItem(k) : mem[k] || null;
+        } catch (e) {
+          return mem[k] || null;
+        }
+      },
+      set(k, v) {
+        try {
+          if (ok) localStorage.setItem(k, v);
+          else mem[k] = v;
+        } catch (e) {
+          mem[k] = v;
+        }
+      },
+    };
+  })();
+
+  let done = {};
+  try {
+    done = JSON.parse(store.get(KEY) || "{}") || {};
+  } catch (e) {
+    done = {};
+  }
+
+  function paintProgress() {
+    let n = 0;
+    for (let i = 1; i <= STEPS; i++) if (done["l" + i]) n++;
+    const count = document.getElementById("c7-count");
+    const pctEl = document.getElementById("c7-pct");
+    const bar = document.getElementById("c7-bar");
+    if (count) count.textContent = n + " of " + STEPS;
+    if (pctEl) pctEl.textContent = Math.round((n / STEPS) * 100) + "%";
+    if (bar) bar.style.width = (n / STEPS) * 100 + "%";
+    for (let j = 1; j <= STEPS; j++) {
+      const chip = document.getElementById("c7-chip-" + j);
+      if (chip) chip.classList.toggle("on", !!done["l" + j]);
+      const btn = document.querySelector('[data-c7-done="' + j + '"]');
+      if (btn && done["l" + j]) {
+        btn.textContent = "Done ✓";
+        btn.disabled = true;
+        btn.classList.remove("btn-primary");
+        btn.classList.add("btn-ghost");
+      }
+    }
+  }
+
+  function markDone(i) {
+    done["l" + i] = true;
+    store.set(KEY, JSON.stringify(done));
+    paintProgress();
+  }
+
+  document.querySelectorAll("[data-c7-done]").forEach((b) => {
+    b.addEventListener("click", () => markDone(b.getAttribute("data-c7-done")));
+  });
+
+  const TODAY = new Date();
+  const DAY = 86400000;
+  const fmtDate = (d) =>
+    d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const days = (d) => Math.round((d.getTime() - TODAY.getTime()) / DAY);
+
+  function defaultGradYear() {
+    const y = TODAY.getFullYear();
+    let grad = y + 1;
+    const close = new Date(grad - 1, 10, 30);
+    if (TODAY > close) grad = y + 2;
+    return grad;
+  }
+
+  function cycleDates(gradYear) {
+    const y = gradYear - 1;
+    return {
+      work: new Date(y, 7, 1),
+      open: new Date(y, 9, 1),
+      close: new Date(y, 10, 30),
+      grad: new Date(gradYear, 5, 30),
+      applyYear: y,
+    };
+  }
+
+  function statusFor(startDate, endDate) {
+    const d = days(endDate);
+    if (TODAY < startDate) return "opens in " + Math.abs(days(startDate)) + " days";
+    if (TODAY > endDate) return "closed for this cycle";
+    return "open now, " + d + " days left";
+  }
+
+  function renderLesson1() {
+    const grad = parseInt(document.getElementById("c7-grad").value, 10) || defaultGradYear();
+    const c = cycleDates(grad);
+    document.getElementById("c7-uc-window").textContent =
+      "October 1 – November 30, " + c.applyYear;
+    document.getElementById("c7-csu-window").textContent =
+      "August 1 – November 30, " + c.applyYear;
+    document.getElementById("c7-uc-status").textContent =
+      "For a " + grad + " graduation: " + statusFor(c.open, c.close) + ".";
+    document.getElementById("c7-csu-status").textContent =
+      "For a " + grad + " graduation: " + statusFor(c.work, c.close) + ".";
+    document.getElementById("c7-l1-note").textContent =
+      "Today is " + fmtDate(TODAY) + ". The two systems share a closing date in this cycle and differ on the opening: UC lets you submit from October 1, CSU opens submission on October 1 as well but lets you start working in Cal State Apply from August 1.";
+  }
+
+  function renderLedger() {
+    const grad = parseInt(document.getElementById("c7-grad").value, 10) || defaultGradYear();
+    const c = cycleDates(grad);
+    const rows = [
+      ["Application work opens", fmtDate(c.work), days(c.work)],
+      ["Submission opens (UC and CSU)", fmtDate(c.open), days(c.open)],
+      ["Priority filing closes", fmtDate(c.close), days(c.close)],
+      ["Graduation", fmtDate(c.grad), days(c.grad)],
+    ];
+    document.getElementById("c7-ledger").innerHTML = rows
+      .map((r) => {
+        const d = r[2];
+        const when = d >= 0 ? "in " + d + " days" : Math.abs(d) + " days ago";
+        return (
+          `<div class="c7-ledger-row"><span class="text-ink-soft">${r[0]} · ${r[1]}</span><b class="tabular-nums">${when}</b></div>`
+        );
+      })
+      .join("");
+    document.getElementById("c7-l2-note").textContent =
+      "For a graduation in " + grad + ", the application year is " + c.applyYear +
+      ". Every date above is computed in your browser from today, " + fmtDate(TODAY) + ".";
+    renderWeeks(c);
+  }
+
+  function renderWeeks(c) {
+    const items = [
+      ["Work opens", c.work],
+      ["Submission opens", c.open],
+      ["Priority filing closes", c.close],
+    ];
+    const maxWeeks = Math.max(1, ...items.map((i) => Math.abs(days(i[1]) / 7)));
+    document.getElementById("c7-weeks").innerHTML = items
+      .map((i) => {
+        const d = days(i[1]);
+        const w = Math.round(Math.abs(d) / 7);
+        const width = Math.min(100, (Math.abs(d) / 7 / maxWeeks) * 100);
+        return (
+          `<div class="c7-week-row">` +
+          `<div class="c7-week-top"><span class="text-ink-soft">${i[0]} · ${fmtDate(i[1])}</span><b class="tabular-nums">${d >= 0 ? w + " weeks" : "past"}</b></div>` +
+          `<div class="c7-track"><span class="c7-fill" style="width:${width.toFixed(1)}%"></span></div>` +
+          `</div>`
+        );
+      })
+      .join("");
+    const toClose = days(c.close);
+    document.getElementById("c7-l4-note").textContent =
+      toClose >= 0
+        ? "The priority filing close is " + Math.round(toClose / 7) + " weeks away (" + toClose + " days)."
+        : "The priority filing close for this cycle passed " + Math.abs(Math.round(toClose / 7)) + " weeks ago; set a later graduation year to plan the next one.";
+  }
+
+  document.getElementById("c7-grad").addEventListener("input", () => {
+    renderLesson1();
+    renderLedger();
+  });
+  document.getElementById("c7-grad").addEventListener("change", () => {
+    renderLesson1();
+    renderLedger();
+  });
+
+  const CHECKS = [
+    "The courses I listed as in progress or planned are still the ones I am taking",
+    "The grades on my application match my transcript",
+    "My senior-year schedule still meets the A-G requirements I claimed",
+    "I know the transcript deadline for each campus I applied to",
+    "I know what my offer's conditions say about senior-year grades",
+  ];
+  document.getElementById("c7-checks").innerHTML = CHECKS.map(
+    (t, i) =>
+      `<label class="c7-check"><input type="checkbox" data-c7-check="${i}" /><span>${t}</span></label>`
+  ).join("");
+
+  const ANSWERS = { q1: "b", q2: "c", q3: "a", q4: "b", q5: "b", q6: "b" };
+
+  function gradeQuiz(e) {
+    if (e) e.preventDefault();
+    let right = 0;
+    let answered = 0;
+    Object.keys(ANSWERS).forEach((q) => {
+      const fs = document.querySelector('[data-q="' + q.slice(1) + '"]');
+      const picked = document.querySelector('input[name="' + q + '"]:checked');
+      const fb = document.querySelector('[data-fb="' + q.slice(1) + '"]');
+      fs.querySelectorAll(".c7-opt").forEach((o) => o.classList.remove("correct", "wrong"));
+      fb.classList.remove("ok", "no");
+      if (picked) answered++;
+      fs.querySelector('input[value="' + ANSWERS[q] + '"]').closest(".c7-opt").classList.add("correct");
+      if (picked && picked.value === ANSWERS[q]) right++;
+      else if (picked) picked.closest(".c7-opt").classList.add("wrong");
+      fb.classList.add("on", picked && picked.value === ANSWERS[q] ? "ok" : "no");
+    });
+    const box = document.getElementById("c7-score");
+    box.classList.add("on");
+    const msg =
+      right === 6
+        ? "Full marks. Unit 7 is done: the last unit is the honest lever, what you can still change and what you cannot."
+        : right >= 4
+          ? "Solid. Read the explanations on the ones you missed, then try again."
+          : "Go back through lessons 1 to 4, then try again. Nothing here is timed.";
+    box.innerHTML =
+      `<b class="font-display text-lg">${right} of 6 correct</b>` +
+      `<p class="mt-1 text-sm text-ink-soft">${msg}</p>` +
+      (answered < 6
+        ? `<p class="mt-1 text-sm text-muted">You left ${6 - answered} unanswered; the right answer is shown for those.</p>`
+        : "");
+    if (right >= 4) markDone(5);
+  }
+
+  document.getElementById("c7-grad").value = String(defaultGradYear());
+  renderLesson1();
+  renderLedger();
+  paintProgress();
+  document.getElementById("c7-quiz").addEventListener("submit", gradeQuiz);
+  document.getElementById("c7-reset").addEventListener("click", () => {
+    document.getElementById("c7-quiz").reset();
+    document.querySelectorAll(".c7-opt").forEach((o) => o.classList.remove("correct", "wrong"));
+    document.querySelectorAll(".c7-fb").forEach((f) => f.classList.remove("on", "ok", "no"));
+    document.getElementById("c7-score").classList.remove("on");
+  });
+</script>
