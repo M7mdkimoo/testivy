@@ -226,7 +226,7 @@ const jsonld = [
       <p class="text-sm leading-relaxed text-ink-soft">
         There is a residency difference worth knowing. For a California resident, a school-designated honors course can carry
         the extra point. For a nonresident, UC grants honors weight for AP or IB courses only, and not for school-designated
-        honors courses. Switch the toggle and watch four of these five courses change status.
+        honors courses. Switch the toggle and watch two of these five courses change status.
       </p>
     </div>
 
@@ -351,7 +351,7 @@ const jsonld = [
             <label class="c3-opt"><input type="radio" name="q4" value="d" /><span>2</span></label>
           </div>
           <p class="c3-fb" data-fb="4">
-            CSU allows up to 8 semesters of honors points in total, but only 2 of them from 10th grade, so 2 + 6 = 6.
+            CSU allows up to 8 semesters of honors points in total, with only 2 of them from 10th grade: 2 + 6 = 8, exactly at the cap, so all eight pay.
           </p>
         </fieldset>
 
@@ -433,6 +433,11 @@ const jsonld = [
 </Base>
 
 <style is:global>
+  /* WCAG AA: on paper, --color-muted is 4.06:1 and --color-mint 3.24:1 at body size, below the 4.5:1 threshold. */
+  main {
+    --color-muted: #5f6675;
+    --color-mint: #0b7a55;
+  }
   .c3-chip {
     display: none;
     align-items: center;
@@ -930,7 +935,7 @@ const jsonld = [
   });
 
   // ---------- QUIZ ----------
-  const ANSWERS = { q1: "b", q2: "c", q3: "b", q4: "a", q5: "d", q6: "b" };
+  const ANSWERS = { q1: "b", q2: "c", q3: "b", q4: "b", q5: "d", q6: "b" };
 
   function gradeQuiz(e) {
     if (e) e.preventDefault();
