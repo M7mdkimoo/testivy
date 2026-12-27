@@ -108,7 +108,7 @@ const jsonld = [
       </p>
       <p class="text-sm leading-relaxed text-ink-soft">
         The starting record is a strong one: mostly A and B grades, seven honors or AP semesters in the two years UC reads,
-        and a senior year with two AP courses.
+        and a senior year with one AP course.
       </p>
     </div>
 
@@ -214,7 +214,7 @@ const jsonld = [
 
     <div class="card mt-4 space-y-3 p-5 sm:p-6">
       <p class="text-sm leading-relaxed text-ink-soft">
-        Two habits follow from the arithmetic. First, when a page, a scholarship or a counsellor quotes a GPA requirement,
+        Two habits follow from the arithmetic. First, when a page, a scholarship or a counselor quotes a GPA requirement,
         ask which calculation it means, because the same record can sit above one threshold and below another. Second, plan
         the schedule by year: a bonus semester in 10th grade is worth less under both systems than the same semester in 11th
         grade, and a senior-year AP course adds nothing to the UC number at all.
@@ -386,6 +386,11 @@ const jsonld = [
 </Base>
 
 <style is:global>
+  /* WCAG AA: on paper, --color-muted is 4.06:1 and --color-mint 3.24:1 at body size, below the 4.5:1 threshold. */
+  main {
+    --color-muted: #5f6675;
+    --color-mint: #0b7a55;
+  }
   .c4-chip {
     display: none;
     align-items: center;
