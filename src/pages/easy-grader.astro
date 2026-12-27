@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 
 const title = "Easy grader \u2014 percentage and letter grade for any quiz | testivy";
-const description = "Grade a quiz or test in one step: enter the number of questions and how many were wrong, and get the percentage, the letter grade and the full grade scale.";
+const description = "Grade a quiz in one step: questions and wrong answers give the percentage and the letter. Keyboard shortcuts, a session list and CSV export.";
 const jsonld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": "Easy grader", "url": "https://testivy.com/easy-grader/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "description": "Grade a quiz or test in one step: enter the number of questions and how many were wrong, and get the percentage, the letter grade and the full grade scale."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I grade a quiz out of 20?", "acceptedAnswer": {"@type": "Answer", "text": "Every question is worth 5 points, so each wrong answer costs 5 percentage points: 3 wrong on 20 questions is 17 right, which is 85%, a B on the 10-point scale."}}, {"@type": "Question", "name": "What if I count right answers instead of wrong ones?", "acceptedAnswer": {"@type": "Answer", "text": "Switch the second input to right answers. The result is the same: the percentage is right answers divided by total questions, times 100."}}, {"@type": "Question", "name": "Can I change the grade scale?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The four cut-offs at the top of the tool are editable and start at the common 10-point scale (A 90, B 80, C 70, D 60). The scale table and the quick chart update with whatever you enter, so the page always shows the scale it used."}}, {"@type": "Question", "name": "Does it round the percentage up?", "acceptedAnswer": {"@type": "Answer", "text": "No. The letter comes from the exact percentage, and the percentage is shown to one decimal. On a 90 cut-off, 89.5% is a B unless your own scale says otherwise."}}, {"@type": "Question", "name": "Is anything saved or sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page runs entirely in your browser: no account, no email, nothing stored, and no answers leave the device."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "testivy", "item": "https://testivy.com/"}, {"@type": "ListItem", "position": 2, "name": "Easy grader", "item": "https://testivy.com/easy-grader/"}]}];
 ---
 
@@ -12,8 +12,25 @@ Easy grader
 </h1> <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft" data-reveal data-reveal-delay="0.05">
 An easy grader turns a number wrong into a percentage and a letter in one step: enter the questions on the quiz and how
       many were wrong, and the page prints the percentage, the letter and the cut-off it used. The scale below is the one in
-      force and you can change it, and nothing is saved or sent anywhere.
-</p> <div class="mt-8 grid items-start gap-5 lg:grid-cols-[1fr_1fr]" data-grader-app> <div class="card p-5 sm:p-7" data-reveal> <div class="grid gap-4 sm:grid-cols-2"> <label class="block"> <span class="text-sm font-semibold">Questions on the quiz</span> <span class="mt-1 block text-xs text-muted">Total points possible</span> <span class="relative mt-2 block"> <input class="field" data-questions type="number" inputmode="numeric" min="1" max="500" step="1" value="20"> </span> </label> <label class="block"> <span class="text-sm font-semibold" data-wrong-label>Wrong answers</span> <span class="mt-1 block text-xs text-muted" data-wrong-hint>Or switch to right answers below</span> <span class="relative mt-2 block"> <input class="field" data-wrong type="number" inputmode="numeric" min="0" max="500" step="1" value="3"> </span> </label> </div> <div class="mt-4 flex flex-wrap gap-2"> <button type="button" class="btn btn-ghost" data-mode="wrong" aria-pressed="true">Count wrong</button> <button type="button" class="btn btn-ghost" data-mode="right" aria-pressed="false">Count right</button> </div> <div class="mt-6 rounded-xl border border-line bg-paper p-4"> <p class="text-[11px] uppercase tracking-wide text-muted">Grade scale cut-offs</p> <p class="mt-1 text-xs text-muted">A letter is awarded at or above its cut-off. Defaults are the common 10-point scale.</p> <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4"> <label class="block"> <span class="text-xs font-semibold">A at least</span> <input class="field mt-1" data-cut="A" type="number" inputmode="decimal" min="0" max="100" step="1" value="90"> </label> <label class="block"> <span class="text-xs font-semibold">B at least</span> <input class="field mt-1" data-cut="B" type="number" inputmode="decimal" min="0" max="100" step="1" value="80"> </label> <label class="block"> <span class="text-xs font-semibold">C at least</span> <input class="field mt-1" data-cut="C" type="number" inputmode="decimal" min="0" max="100" step="1" value="70"> </label> <label class="block"> <span class="text-xs font-semibold">D at least</span> <input class="field mt-1" data-cut="D" type="number" inputmode="decimal" min="0" max="100" step="1" value="60"> </label> </div> </div> </div> <div class="card p-5 sm:p-7" data-reveal data-reveal-delay="0.08"> <div class="grid grid-cols-2 gap-4"> <div> <p class="text-[11px] uppercase tracking-wide text-muted">Percentage</p> <p class="num text-4xl font-semibold" data-percent>85.0%</p> <p class="mt-1 text-xs text-muted" data-counts>17 of 20 correct</p> </div> <div> <p class="text-[11px] uppercase tracking-wide text-muted">Letter grade</p> <p class="num text-4xl font-semibold" data-letter>B</p> <p class="mt-1 text-xs text-muted" data-letter-note>B is 80–89.9 on this scale</p> </div> </div> <div class="mt-6"> <p class="text-[11px] uppercase tracking-wide text-muted">The scale in use</p> <ul class="mt-2 divide-y divide-line text-sm" data-scale-list></ul> </div> <p class="mt-4 text-xs text-muted">Nothing is stored: the numbers stay in this tab.</p> </div> </div> </section> <div class="container-x">
+      force and you can change it. Grading a stack works too: W marks a miss, U undoes one, N records the paper and starts the next, and the session list exports as CSV. Nothing is saved or sent anywhere.
+</p> <div class="mt-8 grid items-start gap-5 lg:grid-cols-[1fr_1fr]" data-grader-app> <div class="card p-5 sm:p-7" data-reveal> <div class="grid gap-4 sm:grid-cols-2"> <label class="block"> <span class="text-sm font-semibold">Questions on the quiz</span> <span class="mt-1 block text-xs text-muted">Total points possible</span> <span class="relative mt-2 block"> <input class="field" data-questions type="number" inputmode="numeric" min="1" max="500" step="1" value="20"> </span> </label> <label class="block"> <span class="text-sm font-semibold" data-wrong-label>Wrong answers</span> <span class="mt-1 block text-xs text-muted" data-wrong-hint>Or switch to right answers below</span> <span class="relative mt-2 block"> <input class="field" data-wrong type="number" inputmode="numeric" min="0" max="500" step="1" value="3"> </span> </label> </div> <div class="mt-4 flex flex-wrap gap-2"> <button type="button" class="btn btn-ghost" data-mode="wrong" aria-pressed="true">Count wrong</button> <button type="button" class="btn btn-ghost" data-mode="right" aria-pressed="false">Count right</button> </div>
+<div class="mt-3 flex flex-wrap gap-2"> <button type="button" class="btn btn-ghost" data-miss>+ Mark a miss</button> <button type="button" class="btn btn-ghost" data-undo>Undo a miss</button> <button type="button" class="btn btn-ghost" data-next>Next paper</button> </div>
+<p class="mt-2 text-xs text-muted">Keys: <span class="font-semibold">W</span> marks a miss, <span class="font-semibold">U</span> undoes one, <span class="font-semibold">N</span> records this paper and starts the next.</p> <div class="mt-6 rounded-xl border border-line bg-paper p-4"> <p class="text-[11px] uppercase tracking-wide text-muted">Grade scale cut-offs</p> <p class="mt-1 text-xs text-muted">A letter is awarded at or above its cut-off. Defaults are the common 10-point scale.</p> <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4"> <label class="block"> <span class="text-xs font-semibold">A at least</span> <input class="field mt-1" data-cut="A" type="number" inputmode="decimal" min="0" max="100" step="1" value="90"> </label> <label class="block"> <span class="text-xs font-semibold">B at least</span> <input class="field mt-1" data-cut="B" type="number" inputmode="decimal" min="0" max="100" step="1" value="80"> </label> <label class="block"> <span class="text-xs font-semibold">C at least</span> <input class="field mt-1" data-cut="C" type="number" inputmode="decimal" min="0" max="100" step="1" value="70"> </label> <label class="block"> <span class="text-xs font-semibold">D at least</span> <input class="field mt-1" data-cut="D" type="number" inputmode="decimal" min="0" max="100" step="1" value="60"> </label> </div> </div> </div> <div class="card p-5 sm:p-7" data-reveal data-reveal-delay="0.08"> <div class="grid grid-cols-2 gap-4"> <div> <p class="text-[11px] uppercase tracking-wide text-muted">Percentage</p> <p class="num text-4xl font-semibold" data-percent>85.0%</p> <p class="mt-1 text-xs text-muted" data-counts>17 of 20 correct</p> </div> <div> <p class="text-[11px] uppercase tracking-wide text-muted">Letter grade</p> <p class="num text-4xl font-semibold" data-letter>B</p> <p class="mt-1 text-xs text-muted" data-letter-note>B is 80–89.9 on this scale</p> </div> </div> <div class="mt-6"> <p class="text-[11px] uppercase tracking-wide text-muted">The scale in use</p> <ul class="mt-2 divide-y divide-line text-sm" data-scale-list></ul> </div> <p class="mt-4 text-xs text-muted">Nothing is stored: the numbers stay in this tab.</p> </div> </div>
+<div class="mt-5 card p-5 sm:p-7" data-results>
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <p class="text-sm font-semibold text-ink">This session</p>
+      <p class="mt-1 text-xs text-muted" data-results-count>No papers recorded yet</p>
+    </div>
+    <div class="flex flex-wrap items-end gap-2">
+      <label class="block"> <span class="text-xs font-semibold text-muted">Student name (optional)</span> <input class="field mt-1 w-44" data-student type="text" autocomplete="off" placeholder="Paper 1" /> </label>
+      <button type="button" class="btn btn-ghost" data-export>Download CSV</button>
+      <button type="button" class="btn btn-ghost" data-clear>Clear</button>
+    </div>
+  </div>
+  <ul class="mt-4 divide-y divide-line text-sm" data-results-list></ul>
+</div>
+</section> <div class="container-x">
 <!-- Long-tail answers -->
 <section class="mt-14 max-w-3xl" id="counts">
   <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Easy grader for 20 questions</h2>
@@ -262,6 +279,78 @@ That is the 10-point scale, which is what the tool starts with. Schools that use
     });
     setModeLabels();
     [qEl, wEl, ...Object.values(cuts)].forEach((el) => el.addEventListener('input', render));
+
+    // --- grading a stack: a miss counter, next paper, a session list and a CSV ---
+    const rows = [];
+    // The session list sits outside the tool card, so it is looked up on the document.
+    const listEl = document.querySelector('[data-results-list]');
+    const countEl = document.querySelector('[data-results-count]');
+    const nameEl = document.querySelector('[data-student]');
+    const exportBtn = document.querySelector('[data-export]');
+    const clearBtn = document.querySelector('[data-clear]');
+
+    const currentWrong = () => {
+      const q = Math.max(1, Math.round(num(qEl, 20)));
+      const v = Math.min(Math.max(Math.round(num(wEl, 0)), 0), q);
+      return mode === 'right' ? q - v : v;
+    };
+    const writeWrong = (w) => {
+      const q = Math.max(1, Math.round(num(qEl, 20)));
+      const clamped = Math.min(Math.max(w, 0), q);
+      wEl.value = String(mode === 'right' ? q - clamped : clamped);
+      render();
+    };
+    const drawRows = () => {
+      if (countEl) countEl.textContent = rows.length === 0 ? 'No papers recorded yet' : rows.length + (rows.length === 1 ? ' paper recorded' : ' papers recorded');
+      if (listEl) {
+        listEl.innerHTML = rows
+          .map((r, i) => '<li class="flex items-center justify-between py-2"><span class="text-ink-soft">' + (i + 1) + '. ' +
+            (r.name ? r.name.replace(/[<>&]/g, '') : 'Paper ' + (i + 1)) + '</span><span class="num font-semibold">' + r.pct + '% <span class="text-muted">' + r.letter + '</span></span></li>')
+          .join('');
+      }
+      if (exportBtn) exportBtn.toggleAttribute('disabled', rows.length === 0);
+      if (clearBtn) clearBtn.toggleAttribute('disabled', rows.length === 0);
+    };
+    const record = () => {
+      const q = Math.max(1, Math.round(num(qEl, 20)));
+      const wrong = currentWrong();
+      const pct = ((q - wrong) / q) * 100;
+      const letter = letterFor(pct, cutoffs());
+      const name = nameEl && nameEl.value.trim();
+      rows.push({ name, pct: pct.toFixed(1), letter });
+      if (nameEl) nameEl.value = '';
+      writeWrong(0);
+      drawRows();
+    };
+    const missBtn = app.querySelector('[data-miss]');
+    const undoBtn = app.querySelector('[data-undo]');
+    const nextBtn = app.querySelector('[data-next]');
+    if (missBtn) missBtn.addEventListener('click', () => writeWrong(currentWrong() + 1));
+    if (undoBtn) undoBtn.addEventListener('click', () => writeWrong(currentWrong() - 1));
+    if (nextBtn) nextBtn.addEventListener('click', record);
+    if (clearBtn) clearBtn.addEventListener('click', () => { rows.length = 0; drawRows(); });
+    if (exportBtn) exportBtn.addEventListener('click', () => {
+      const head = 'paper,student,percent,letter\n';
+      const body = rows.map((r, i) => (i + 1) + ',"' + (r.name || 'Paper ' + (i + 1)).replace(/"/g, '""') + '",' + r.pct + ',' + r.letter).join('\n');
+      const blob = new Blob([head + body + '\n'], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'easy-grader-results.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (k === 'w' || k === '+') { e.preventDefault(); writeWrong(currentWrong() + 1); }
+      else if (k === 'u' || k === 'z') { e.preventDefault(); writeWrong(currentWrong() - 1); }
+      else if (k === 'n') { e.preventDefault(); record(); }
+    });
+    drawRows();
     render();
   }
 </script>
