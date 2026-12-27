@@ -406,6 +406,11 @@ const jsonld = [
 </Base>
 
 <style is:global>
+  /* WCAG AA: on paper, --color-muted is 4.06:1 and --color-mint 3.24:1 at body size, below the 4.5:1 threshold. */
+  main {
+    --color-muted: #5f6675;
+    --color-mint: #0b7a55;
+  }
   .c6-chip {
     display: none;
     align-items: center;
