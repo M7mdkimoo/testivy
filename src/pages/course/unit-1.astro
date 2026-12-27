@@ -114,7 +114,7 @@ const jsonld = [
         and teacher aide are dropped, so only academic courses count.
       </p>
       <p class="text-sm leading-relaxed text-ink-soft">
-        Change a grade below and watch which number moves. The AP course moves all three; the PE course moves only the first one.
+        Change a grade below and watch which number moves. The AP course moves all three; the PE course moves the first two and leaves the core number alone.
       </p>
     </div>
 
@@ -482,6 +482,11 @@ const jsonld = [
 </Base>
 
 <style is:global>
+  /* WCAG AA: on paper, --color-muted is 4.06:1 and --color-mint 3.24:1 at body size, below the 4.5:1 threshold. */
+  main {
+    --color-muted: #5f6675;
+    --color-mint: #0b7a55;
+  }
   .c1-chip {
     display: none;
     align-items: center;
