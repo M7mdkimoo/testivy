@@ -13,7 +13,7 @@ const faq = [
   },
   {
     q: "What is the single biggest lever left in 11th grade?",
-    a: "The courses, not the effort. Grades in college preparatory courses were rated of considerable importance by 77% of the 185 four-year colleges in NACAC's Fall 2023 survey, and strength of curriculum by 63.8%. In the UC and CSU calculations, an honours, AP, IB or college semester in 11th grade also carries a bonus point that is not subject to the 10th-grade sub-cap, so a strong 11th-grade schedule is doing two jobs at once.",
+    a: "The courses, not the effort. Grades in college preparatory courses were rated of considerable importance by 77% of the 185 four-year colleges in NACAC's Fall 2023 survey, and strength of curriculum by 63.8%. In the UC and CSU calculations, an honors, AP, IB or college semester in 11th grade also carries a bonus point that is not subject to the 10th-grade sub-cap, so a strong 11th-grade schedule is doing two jobs at once.",
   },
   {
     q: "Can a perfect final year fix a weak start?",
@@ -251,12 +251,12 @@ const jsonld = [
           <legend>Which lever is strongest in 11th grade?</legend>
           <div class="c8-opts">
             <label class="c8-opt"><input type="radio" name="q2" value="a" /><span>Retaking a 9th-grade course</span></label>
-            <label class="c8-opt"><input type="radio" name="q2" value="b" /><span>The courses you take: an 11th-grade honours or AP semester earns a bonus point that the 10th-grade sub-cap does not touch</span></label>
+            <label class="c8-opt"><input type="radio" name="q2" value="b" /><span>The courses you take: an 11th-grade honors or AP semester earns a bonus point that the 10th-grade sub-cap does not touch</span></label>
             <label class="c8-opt"><input type="radio" name="q2" value="c" /><span>Joining more clubs</span></label>
             <label class="c8-opt"><input type="radio" name="q2" value="d" /><span>Nothing, the record is set by then</span></label>
           </div>
           <p class="c8-fb" data-fb="2">
-            The 10th-grade sub-cap limits only 10th-grade bonus points, so an 11th-grade honours semester is worth its full
+            The 10th-grade sub-cap limits only 10th-grade bonus points, so an 11th-grade honors semester is worth its full
             point as long as the overall cap has room.
           </p>
         </fieldset>
@@ -344,7 +344,7 @@ const jsonld = [
         <li>
           <a class="text-brand hover:underline" href="https://www.calstate.edu/apply/gpa-calculator/" target="_blank" rel="noopener"
             >CSU GPA calculator</a
-          >: grades after 9th grade, 8 honours semesters, 2 from 10th.
+          >: grades after 9th grade, 8 honors semesters, 2 from 10th.
         </li>
         <li>
           <a class="text-brand hover:underline" href="https://www.nacacnet.org/factors-in-the-admission-decision/" target="_blank" rel="noopener"
@@ -368,6 +368,11 @@ const jsonld = [
 </Base>
 
 <style is:global>
+  /* WCAG AA: on paper, --color-muted is 4.06:1 and --color-mint 3.24:1 at body size, below the 4.5:1 threshold. */
+  main {
+    --color-muted: #5f6675;
+    --color-mint: #0b7a55;
+  }
   .c8-chip {
     display: none;
     align-items: center;
@@ -633,9 +638,9 @@ const jsonld = [
 
   const LEVERS = {
     9: [
-      ["open", "Course level from next year: honours, AP, IB or a college course where your school offers it"],
+      ["open", "Course level from next year: honors, AP, IB or a college course where your school offers it"],
       ["open", "Retake policy: read your school's rule and the UC and CSU rules before assuming a retake erases anything"],
-      ["open", "The 10th-grade sub-cap: only 4 honours points from 10th grade can count for UC"],
+      ["open", "The 10th-grade sub-cap: only 4 honors points from 10th grade can count for UC"],
       ["open", "Term planning: the credits you take decide how much each grade moves the average"],
     ],
     10: [
