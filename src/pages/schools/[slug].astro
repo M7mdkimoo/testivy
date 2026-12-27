@@ -23,8 +23,11 @@ const { school } = Astro.props;
 const rate = acceptanceRate(school);
 const others = SCHOOLS_CDS.filter((entry) => entry.slug !== school.slug);
 
-const title = `${school.name} acceptance rate, GPA and test scores | testivy`;
-const description = `${school.name} acceptance rate ${rate.toFixed(2)}%, plus the average high school GPA and middle-50% SAT and ACT scores in its own ${school.cdsYear} Common Data Set, linked on the page.`;
+const ratePct = `${rate.toFixed(2)}%`;
+const title = school.gpaAverage === null
+  ? `${school.name} acceptance rate ${ratePct} for ${school.cdsYear} | testivy`
+  : `${school.name} acceptance rate ${ratePct}, average GPA ${school.gpaAverage.toFixed(2)} | testivy`;
+const description = `${school.name} acceptance rate ${ratePct}, plus ${school.gpaAverage === null ? "the GPA and test scores" : "the average high school GPA and middle-50% SAT and ACT scores"} its own ${school.cdsYear} Common Data Set reports, linked on the page.`;
 
 const stats = [
   { label: "Acceptance rate", value: `${rate.toFixed(2)}%`, note: `${school.admitted.toLocaleString("en-US")} admitted of ${school.applied.toLocaleString("en-US")} applicants` },
