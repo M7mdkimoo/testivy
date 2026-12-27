@@ -332,7 +332,8 @@ That is the 10-point scale, which is what the tool starts with. Schools that use
     if (exportBtn) exportBtn.addEventListener('click', () => {
       const head = 'paper,student,percent,letter\n';
       const body = rows.map((r, i) => (i + 1) + ',"' + (r.name || 'Paper ' + (i + 1)).replace(/"/g, '""') + '",' + r.pct + ',' + r.letter).join('\n');
-      const blob = new Blob([head + body + '\n'], { type: 'text/csv' });
+      // The BOM is what makes Excel open the file as UTF-8, so Arabic names do not turn into gibberish.
+      const blob = new Blob(['\uFEFF' + head + body + '\n'], { type: 'text/csv;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
