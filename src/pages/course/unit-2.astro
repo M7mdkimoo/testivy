@@ -80,7 +80,7 @@ const jsonld = [
         <p class="mt-1 text-sm leading-relaxed text-ink-soft">Replace, first attempt, or average, on the same transcript.</p>
       </div>
       <div class="card p-4">
-        <p class="text-sm font-semibold text-ink">Do the honest maths</p>
+        <p class="text-sm font-semibold text-ink">Do the honest math</p>
         <p class="mt-1 text-sm leading-relaxed text-ink-soft">The term GPA you need next, including when it is impossible.</p>
       </div>
     </div>
@@ -351,7 +351,7 @@ const jsonld = [
             <label class="c2-opt"><input type="radio" name="q4" value="d" /><span>3.80</span></label>
           </div>
           <p class="c2-fb" data-fb="4">
-            (3.40 × 75 − 3.20 × 60) ÷ 15 = (255 − 192) ÷ 15 = 4.20. The maths is the answer, and it says the target needs more
+            (3.40 × 75 − 3.20 × 60) ÷ 15 = (255 − 192) ÷ 15 = 4.20. The math is the answer, and it says the target needs more
             than one term.
           </p>
         </fieldset>
@@ -437,6 +437,11 @@ const jsonld = [
 </Base>
 
 <style is:global>
+  /* WCAG AA: on paper, --color-muted is 4.06:1 and --color-mint 3.24:1 at body size, below the 4.5:1 threshold. */
+  main {
+    --color-muted: #5f6675;
+    --color-mint: #0b7a55;
+  }
   .c2-chip {
     display: none;
     align-items: center;
@@ -911,7 +916,7 @@ const jsonld = [
         fmt(best) +
         ", which leaves " +
         fmt(target - best) +
-        " to close over more terms. The maths is the answer, not a verdict on you.";
+        " to close over more terms. The math is the answer, not a verdict on you.";
     }
     ledger.innerHTML =
       `<div class="c2-ledger-row"><span>Grade points you have now</span><span>${(cur * cred).toFixed(1)}</span></div>` +
