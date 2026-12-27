@@ -17,7 +17,7 @@ const faq = [
   },
   {
     q: "Is a flat GPA with hard courses worse than a rising GPA with easy ones?",
-    a: "That is a judgement, not a formula, and no published source reduces it to a number. The University of California lists both the number and performance in honours, AP, IB and college courses as separate review factors, and separately lists the quality of the senior-year programme. The honest answer is that both are read, and that a page claiming to convert one into the other is inventing the conversion.",
+    a: "That is a judgement, not a formula, and no published source reduces it to a number. The University of California lists both the number and performance in honors, AP, IB and college courses as separate review factors, and separately lists the quality of the senior-year program. The honest answer is that both are read, and that a page claiming to convert one into the other is inventing the conversion.",
   },
 ];
 
@@ -140,12 +140,12 @@ const jsonld = [
           <polyline id="c5-line" fill="none" stroke="#6d5efc" stroke-width="2.5" points="" />
           <polyline id="c5-cum" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 4" points="" />
           <g id="c5-dots"></g>
-          <text x="2" y="23" font-size="8" fill="#8b8b8b">4.5</text>
-          <text x="2" y="121" font-size="8" fill="#8b8b8b">2.0</text>
-          <text x="30" y="140" font-size="9" fill="#8b8b8b">9th</text>
-          <text x="120" y="140" font-size="9" fill="#8b8b8b">10th</text>
-          <text x="210" y="140" font-size="9" fill="#8b8b8b">11th</text>
-          <text x="300" y="140" font-size="9" fill="#8b8b8b">12th</text>
+          <text x="2" y="23" font-size="8" fill="#5f6675">4.5</text>
+          <text x="2" y="121" font-size="8" fill="#5f6675">2.0</text>
+          <text x="30" y="140" font-size="9" fill="#5f6675">9th</text>
+          <text x="120" y="140" font-size="9" fill="#5f6675">10th</text>
+          <text x="210" y="140" font-size="9" fill="#5f6675">11th</text>
+          <text x="300" y="140" font-size="9" fill="#5f6675">12th</text>
         </svg>
         <p class="mt-1 text-xs text-muted">Solid: the yearly GPA. Dashed: the cumulative after that year.</p>
       </div>
@@ -184,7 +184,7 @@ const jsonld = [
       </p>
       <p class="text-sm leading-relaxed text-ink-soft">
         This is the honest arithmetic behind "senior year matters": it matters to the reader, and it barely moves the
-        calculated number. Unit 1 made the same point about late-term GPA targets.
+        calculated number. Unit 2 made the same point about late-term GPA targets.
       </p>
     </div>
 
@@ -232,7 +232,7 @@ const jsonld = [
           performance, as shown by the academic GPA and the quality of coursework completed or in progress.
         </li>
         <li>
-          <span class="font-semibold text-ink">UC review factor 5</span> names the quality of the senior-year programme, by
+          <span class="font-semibold text-ink">UC review factor 5</span> names the quality of the senior-year program, by
           the type and number of A-G courses in progress or planned.
         </li>
         <li>
@@ -400,7 +400,7 @@ const jsonld = [
           </div>
           <p class="c5-fb" data-fb="5">
             The GPA window and the review factors are different things. The number stops at 11th grade; the senior-year
-            programme is a separate review factor and a condition of the offer.
+            program is a separate review factor and a condition of the offer.
           </p>
         </fieldset>
 
@@ -443,7 +443,7 @@ const jsonld = [
             href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-freshman/how-applications-are-reviewed.html"
             target="_blank"
             rel="noopener">University of California, how applications are reviewed</a
-          >: the published review factors, including recent marked improvement and the quality of the senior-year programme.
+          >: the published review factors, including recent marked improvement and the quality of the senior-year program.
         </li>
         <li>
           <a class="text-brand hover:underline" href="https://admissions.sa.ucsb.edu/freshman-conditions" target="_blank" rel="noopener"
@@ -467,6 +467,11 @@ const jsonld = [
 </Base>
 
 <style is:global>
+  /* WCAG AA: on paper, --color-muted is 4.06:1 and --color-mint 3.24:1 at body size, below the 4.5:1 threshold. */
+  main {
+    --color-muted: #5f6675;
+    --color-mint: #0b7a55;
+  }
   .c5-chip {
     display: none;
     align-items: center;
