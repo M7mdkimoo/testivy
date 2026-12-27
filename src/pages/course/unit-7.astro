@@ -98,7 +98,7 @@ const jsonld = [
   <section class="container-x mt-14 max-w-3xl" id="lesson-1">
     <div class="flex flex-wrap items-baseline gap-3">
       <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Lesson 1</span>
-      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Two windows, and they are not the same window</h2>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Two windows, and the same dates do not mean the same thing</h2>
       <span class="c7-chip" id="c7-chip-1">Done</span>
     </div>
 
@@ -380,6 +380,11 @@ const jsonld = [
 </Base>
 
 <style is:global>
+  /* WCAG AA: on paper, --color-muted is 4.06:1 and --color-mint 3.24:1 at body size, below the 4.5:1 threshold. */
+  main {
+    --color-muted: #5f6675;
+    --color-mint: #0b7a55;
+  }
   .c7-chip {
     display: none;
     align-items: center;
@@ -630,9 +635,12 @@ const jsonld = [
     document.getElementById("c7-uc-status").textContent =
       "For a " + grad + " graduation: " + statusFor(c.open, c.close) + ".";
     document.getElementById("c7-csu-status").textContent =
-      "For a " + grad + " graduation: " + statusFor(c.work, c.close) + ".";
+      "For a " + grad + " graduation: " + statusFor(c.open, c.close) + ".";
     document.getElementById("c7-l1-note").textContent =
-      "Today is " + fmtDate(TODAY) + ". In this cycle both systems let you start work on 1 August, open submission on 1 October and close on 30 November. The difference is in the wording: the CSU calls 30 November a priority deadline and says many campuses and majors still accept applications after it, while UC states 30 November as the filing deadline.";
+      "Today is " + fmtDate(TODAY) + ". In this cycle both systems let you start work on 1 August, open submission on 1 October and close on 30 November. The difference is in the wording: the CSU calls 30 November a priority deadline and says many campuses and majors still accept applications after it, while UC states 30 November as the filing deadline." +
+      (c.applyYear === 2027
+        ? " The CSU period shown is the one it publishes for Fall 2027."
+        : " The CSU has published this period for Fall 2027 only; for Fall " + c.applyYear + " it is not published yet, so the dates above follow the same pattern rather than a published page.");
   }
 
   function renderLedger() {
