@@ -22,7 +22,7 @@ const faq = [
   },
   {
     q: "Who is it for?",
-    a: "Students in US high schools and the parents helping them, especially anyone who has been told a GPA number without being told how it was built. The maths is explained from the start, so no prior knowledge is assumed.",
+    a: "Students in US high schools and the parents helping them, especially anyone who has been told a GPA number without being told how it was built. The math is explained from the start, so no prior knowledge is assumed.",
   },
   {
     q: "Does the course promise admission anywhere?",
@@ -159,7 +159,7 @@ const jsonld = [
         what a college does with the transcript when it arrives.
       </p>
       <p class="text-sm leading-relaxed text-ink-soft">
-        So each unit pairs the maths with the reason it exists. Every figure on the page carries its source and its year, every
+        So each unit pairs the math with the reason it exists. Every figure on the page carries its source and its year, every
         conversion is labelled an estimate, and nothing here gives admission odds. Where a college publishes its method, the
         unit uses that method and links to it.
       </p>
@@ -167,4 +167,11 @@ const jsonld = [
   </section>
 
   <Faq items={faq} />
+  <style is:global>
+    /* WCAG AA: on paper, --color-muted is 4.06:1 and --color-mint 3.24:1 at body size, below the 4.5:1 threshold. */
+    main {
+      --color-muted: #5f6675;
+      --color-mint: #0b7a55;
+    }
+  </style>
 </Base>
