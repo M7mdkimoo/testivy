@@ -1,0 +1,785 @@
+---
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+
+const title = "Unit 8: the honest lever, what you can still change | testivy course";
+const description =
+  "Free interactive unit: which years still count, which levers are still open at your grade level, and the arithmetic of the best possible finish from where you are.";
+
+const faq = [
+  {
+    q: "Is it too late in 12th grade?",
+    a: "For the UC GPA calculation, yes: its window runs from the summer after 9th grade through the summer after 11th, so a 12th-grade grade cannot enter it. That does not make senior year pointless. Senior-year coursework is a published review factor, and senior grades are a condition of the offer you may already hold.",
+  },
+  {
+    q: "What is the single biggest lever left in 11th grade?",
+    a: "The courses, not the effort. Grades in college preparatory courses were rated of considerable importance by 77% of the 185 four-year colleges in NACAC's Fall 2023 survey, and strength of curriculum by 63.8%. In the UC and CSU calculations, an honours, AP, IB or college semester in 11th grade also carries a bonus point that is not subject to the 10th-grade sub-cap, so a strong 11th-grade schedule is doing two jobs at once.",
+  },
+  {
+    q: "Can a perfect final year fix a weak start?",
+    a: "Arithmetic says only partly. A cumulative GPA is a weighted average of everything banked, so the more semesters already recorded, the less a perfect run can move it. The calculator in this unit shows the ceiling: the best number reachable if every remaining semester were an A. It is worth knowing before you promise yourself a target you cannot reach.",
+  },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: "The honest lever, what you can still change",
+    description,
+    url: "https://testivy.com/course/unit-8/",
+    learningResourceType: "Interactive course unit",
+    educationalLevel: "High school",
+    isAccessibleForFree: true,
+    inLanguage: "en",
+    teaches: [
+      "Which years still count in each calculation",
+      "Which levers remain at each grade level",
+      "How to compute the best possible finish from a current GPA",
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <a href="/course/" class="transition-colors hover:text-ink">Course</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">Unit 8</span>
+    </nav>
+
+    <span class="eyebrow mt-6">Course · Unit 8 of 8 · 20 minutes</span>
+    <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">
+      The honest lever
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft">
+      Seven units of arithmetic come down to one question: from where you are standing now, what can you still change?
+      This unit answers it by grade level, with the same published rules the rest of the course used, and no encouragement
+      that the numbers do not support.
+    </p>
+
+    <div class="mt-8 grid gap-3 sm:grid-cols-3">
+      <div class="card p-4">
+        <p class="text-sm font-semibold text-ink">Find your window</p>
+        <p class="mt-1 text-sm leading-relaxed text-ink-soft">Which years still count, by grade and by calculation.</p>
+      </div>
+      <div class="card p-4">
+        <p class="text-sm font-semibold text-ink">List the open levers</p>
+        <p class="mt-1 text-sm leading-relaxed text-ink-soft">What is still yours to change, and what is already banked.</p>
+      </div>
+      <div class="card p-4">
+        <p class="text-sm font-semibold text-ink">Compute the ceiling</p>
+        <p class="mt-1 text-sm leading-relaxed text-ink-soft">The best number reachable from here, if everything went right.</p>
+      </div>
+    </div>
+
+    <div class="card mt-6 flex items-center gap-4 p-4">
+      <strong class="font-display text-base tabular-nums" id="c8-count">0 of 5</strong>
+      <div class="h-2 flex-1 overflow-hidden rounded-full bg-[#f2f0ea]" aria-hidden="true">
+        <span id="c8-bar" class="block h-full w-0 rounded-full bg-brand transition-[width] duration-300"></span>
+      </div>
+      <span class="text-sm text-muted tabular-nums" id="c8-pct">0%</span>
+    </div>
+  </section>
+
+  <!-- LESSON 1 -->
+  <section class="container-x mt-14 max-w-3xl" id="lesson-1">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Lesson 1</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">The window, by grade</h2>
+      <span class="c8-chip" id="c8-chip-1">Done</span>
+    </div>
+
+    <div class="card mt-4 space-y-3 p-5 sm:p-6">
+      <p class="text-sm leading-relaxed text-ink-soft">
+        The UC calculation reads from the summer after 9th grade through the summer after 11th. The CSU calculation reads
+        grades after 9th grade, which reaches into 12th. Your school's own transcript number usually includes everything so
+        far.
+      </p>
+      <p class="text-sm leading-relaxed text-ink-soft">
+        Pick your grade below. The bar shows which years are still inside each window.
+      </p>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Your grade">
+        <button type="button" class="btn btn-primary" data-c8-grade="9" aria-pressed="true">9th</button>
+        <button type="button" class="btn btn-ghost" data-c8-grade="10" aria-pressed="false">10th</button>
+        <button type="button" class="btn btn-ghost" data-c8-grade="11" aria-pressed="false">11th</button>
+        <button type="button" class="btn btn-ghost" data-c8-grade="12" aria-pressed="false">12th</button>
+      </div>
+
+      <div class="mt-4 space-y-3" id="c8-windows"></div>
+      <p class="mt-4 text-sm leading-relaxed text-ink-soft" id="c8-l1-note"></p>
+      <button type="button" class="btn btn-primary mt-4" data-c8-done="1">Mark lesson done</button>
+    </div>
+  </section>
+
+  <!-- LESSON 2 -->
+  <section class="container-x mt-14 max-w-3xl" id="lesson-2">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Lesson 2</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">What is still yours to change</h2>
+      <span class="c8-chip" id="c8-chip-2">Done</span>
+    </div>
+
+    <div class="card mt-4 space-y-3 p-5 sm:p-6">
+      <p class="text-sm leading-relaxed text-ink-soft">
+        Each lever below is one the earlier units proved with a published rule. The list changes with your grade, because a
+        lever that has closed is not advice, it is decoration.
+      </p>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <div class="space-y-2" id="c8-levers"></div>
+      <p class="mt-4 text-sm leading-relaxed text-ink-soft" id="c8-l2-note"></p>
+      <button type="button" class="btn btn-primary mt-4" data-c8-done="2">Mark lesson done</button>
+    </div>
+  </section>
+
+  <!-- LESSON 3 -->
+  <section class="container-x mt-14 max-w-3xl" id="lesson-3">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Lesson 3</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">The ceiling, honestly</h2>
+      <span class="c8-chip" id="c8-chip-3">Done</span>
+    </div>
+
+    <div class="card mt-4 space-y-3 p-5 sm:p-6">
+      <p class="text-sm leading-relaxed text-ink-soft">
+        Before promising yourself a target, compute the ceiling: the best cumulative you could reach if every remaining
+        semester were an A. It is a weighted average, so the answer depends as much on how many credits you have banked as on
+        how well you do next.
+      </p>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <div class="grid gap-4 sm:grid-cols-3">
+        <label class="block">
+          <span class="mb-1.5 block text-xs text-muted">Cumulative GPA now</span>
+          <input class="field" id="c8-gpa" type="number" inputmode="decimal" step="0.01" min="0" max="5" value="3.20" />
+        </label>
+        <label class="block">
+          <span class="mb-1.5 block text-xs text-muted">Credits completed</span>
+          <input class="field" id="c8-done" type="number" inputmode="numeric" step="1" min="0" value="60" />
+        </label>
+        <label class="block">
+          <span class="mb-1.5 block text-xs text-muted">Credits remaining</span>
+          <input class="field" id="c8-left" type="number" inputmode="numeric" step="1" min="0" value="30" />
+        </label>
+      </div>
+
+      <div class="mt-4 rounded-2xl border border-[#c9c5f6] bg-[linear-gradient(180deg,#fbfaff,#fff)] p-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.04em] text-muted">Best possible finish</p>
+        <p class="num mt-1 text-5xl text-brand" id="c8-ceiling">0.00</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-soft" id="c8-ceiling-note"></p>
+      </div>
+
+      <div class="mt-4 overflow-hidden rounded-2xl border border-line" id="c8-ledger"></div>
+      <button type="button" class="btn btn-primary mt-4" data-c8-done="3">Mark lesson done</button>
+    </div>
+  </section>
+
+  <!-- LESSON 4 -->
+  <section class="container-x mt-14 max-w-3xl" id="lesson-4">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Lesson 4</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">What is true whatever the number says</h2>
+      <span class="c8-chip" id="c8-chip-4">Done</span>
+    </div>
+
+    <div class="card mt-4 space-y-3 p-5 sm:p-6">
+      <p class="text-sm leading-relaxed text-ink-soft">
+        The course ends where the evidence does. Five things hold regardless of which unit you are in.
+      </p>
+      <ul class="space-y-2 text-sm leading-relaxed text-ink-soft">
+        <li>Grades in college preparatory courses are the most weighted factor colleges report, at 77% considerable importance in NACAC's Fall 2023 survey.</li>
+        <li>Every calculation in this course is published by the system that uses it, so you can always check the rule rather than take a page's word for it.</li>
+        <li>The bonus points are capped, and the caps are published: 8 points for UC with at most 4 from 10th grade, 8 semesters for CSU with only 2 from 10th grade.</li>
+        <li>Filing windows are published by term, and they change: a page from three years ago is not a deadline.</li>
+        <li>An offer is conditional. Senior grades and the courses you listed can still undo it.</li>
+      </ul>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <p class="text-sm font-semibold text-ink">Your list, in one place</p>
+      <div class="mt-3 space-y-2" id="c8-final"></div>
+      <p class="mt-4 text-sm leading-relaxed text-ink-soft">
+        Nothing here is sent anywhere and nothing is saved outside this browser.
+      </p>
+      <button type="button" class="btn btn-primary mt-4" data-c8-done="4">Mark lesson done</button>
+    </div>
+  </section>
+
+  <!-- CHECK -->
+  <section class="container-x mt-14 max-w-3xl" id="check">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Check</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Six questions</h2>
+      <span class="c8-chip" id="c8-chip-5">Done</span>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <form id="c8-quiz" novalidate>
+        <fieldset class="c8-q" data-q="1">
+          <legend>You are in 12th grade. Which calculation can a new grade still enter?</legend>
+          <div class="c8-opts">
+            <label class="c8-opt"><input type="radio" name="q1" value="a" /><span>The UC GPA</span></label>
+            <label class="c8-opt"><input type="radio" name="q1" value="b" /><span>The CSU GPA and your school's transcript GPA, but not the UC one</span></label>
+            <label class="c8-opt"><input type="radio" name="q1" value="c" /><span>None of them</span></label>
+            <label class="c8-opt"><input type="radio" name="q1" value="d" /><span>Only the weighted UC GPA</span></label>
+          </div>
+          <p class="c8-fb" data-fb="1">
+            UC's window stops at the summer after 11th grade. CSU counts grades after 9th, which includes 12th, and your
+            school's own number normally includes everything.
+          </p>
+        </fieldset>
+
+        <fieldset class="c8-q" data-q="2">
+          <legend>Which lever is strongest in 11th grade?</legend>
+          <div class="c8-opts">
+            <label class="c8-opt"><input type="radio" name="q2" value="a" /><span>Retaking a 9th-grade course</span></label>
+            <label class="c8-opt"><input type="radio" name="q2" value="b" /><span>The courses you take: an 11th-grade honours or AP semester earns a bonus point that the 10th-grade sub-cap does not touch</span></label>
+            <label class="c8-opt"><input type="radio" name="q2" value="c" /><span>Joining more clubs</span></label>
+            <label class="c8-opt"><input type="radio" name="q2" value="d" /><span>Nothing, the record is set by then</span></label>
+          </div>
+          <p class="c8-fb" data-fb="2">
+            The 10th-grade sub-cap limits only 10th-grade bonus points, so an 11th-grade honours semester is worth its full
+            point as long as the overall cap has room.
+          </p>
+        </fieldset>
+
+        <fieldset class="c8-q" data-q="3">
+          <legend>You have 60 credits at 3.20 and 30 credits left. If every remaining credit were an A, what is the ceiling?</legend>
+          <div class="c8-opts">
+            <label class="c8-opt"><input type="radio" name="q3" value="a" /><span>4.00</span></label>
+            <label class="c8-opt"><input type="radio" name="q3" value="b" /><span>3.47</span></label>
+            <label class="c8-opt"><input type="radio" name="q3" value="c" /><span>3.20</span></label>
+            <label class="c8-opt"><input type="radio" name="q3" value="d" /><span>3.80</span></label>
+          </div>
+          <p class="c8-fb" data-fb="3">
+            (3.20 × 60 + 4.00 × 30) ÷ 90 = (192 + 120) ÷ 90 = 3.47. A perfect finish from that position is a 3.47, not a 4.00.
+          </p>
+        </fieldset>
+
+        <fieldset class="c8-q" data-q="4">
+          <legend>What happens to the ceiling as you bank more credits?</legend>
+          <div class="c8-opts">
+            <label class="c8-opt"><input type="radio" name="q4" value="a" /><span>It rises, because there is more history</span></label>
+            <label class="c8-opt"><input type="radio" name="q4" value="b" /><span>It falls toward your current GPA, because the new grades weigh less</span></label>
+            <label class="c8-opt"><input type="radio" name="q4" value="c" /><span>It stays the same</span></label>
+            <label class="c8-opt"><input type="radio" name="q4" value="d" /><span>It becomes unlimited</span></label>
+          </div>
+          <p class="c8-fb" data-fb="4">
+            The more is banked, the smaller the share each remaining credit holds, so the ceiling converges on the number you
+            already have.
+          </p>
+        </fieldset>
+
+        <fieldset class="c8-q" data-q="5">
+          <legend>Which of these can still affect an offer you already hold?</legend>
+          <div class="c8-opts">
+            <label class="c8-opt"><input type="radio" name="q5" value="a" /><span>Nothing at all</span></label>
+            <label class="c8-opt"><input type="radio" name="q5" value="b" /><span>Senior-year grades and whether you completed the courses you listed</span></label>
+            <label class="c8-opt"><input type="radio" name="q5" value="c" /><span>Only your final GPA</span></label>
+            <label class="c8-opt"><input type="radio" name="q5" value="d" /><span>Your class rank in 9th grade</span></label>
+          </div>
+          <p class="c8-fb" data-fb="5">
+            Published conditions cover planned coursework, senior-year GPA, no senior grade below C, transcripts and
+            graduation.
+          </p>
+        </fieldset>
+
+        <fieldset class="c8-q" data-q="6">
+          <legend>What is the right response to a page that promises "we raise your GPA by 0.3"?</legend>
+          <div class="c8-opts">
+            <label class="c8-opt"><input type="radio" name="q6" value="a" /><span>Book a call</span></label>
+            <label class="c8-opt"><input type="radio" name="q6" value="b" /><span>Compute it yourself: the arithmetic is published and the answer depends on your credits and your grades</span></label>
+            <label class="c8-opt"><input type="radio" name="q6" value="c" /><span>Assume it is true if the page looks professional</span></label>
+            <label class="c8-opt"><input type="radio" name="q6" value="d" /><span>Ask them for a discount</span></label>
+          </div>
+          <p class="c8-fb" data-fb="6">
+            Every unit in this course exists so that you can do that calculation yourself in a minute, and check the rule
+            behind it.
+          </p>
+        </fieldset>
+
+        <div class="mt-5 flex flex-wrap gap-3">
+          <button type="submit" class="btn btn-primary">Check answers</button>
+          <button type="button" class="btn btn-ghost" id="c8-reset">Try again</button>
+        </div>
+      </form>
+      <div class="c8-score" id="c8-score" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="container-x mt-14 max-w-3xl">
+    <div class="card p-5 sm:p-6">
+      <p class="text-sm font-semibold text-ink">What this unit does not claim</p>
+      <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+        No ceiling in this unit is a prediction of an admission decision, and no lever here is a promise. What the course
+        does claim is narrower and checkable: the calculations are published, the caps are published, the windows are
+        published, and every figure in these eight units carries the source it came from.
+      </p>
+      <p class="mt-4 text-sm font-semibold text-ink">The sources behind the course</p>
+      <ul class="mt-2 space-y-2 text-sm leading-relaxed text-ink-soft">
+        <li>
+          <a class="text-brand hover:underline" href="https://admission.universityofcalifornia.edu/admission-requirements/first-year-requirements/gpa-requirement.html" target="_blank" rel="noopener"
+            >UC GPA requirement</a
+          >: the window, the caps, the no plus or minus rule.
+        </li>
+        <li>
+          <a class="text-brand hover:underline" href="https://www.calstate.edu/apply/gpa-calculator/" target="_blank" rel="noopener"
+            >CSU GPA calculator</a
+          >: grades after 9th grade, 8 honours semesters, 2 from 10th.
+        </li>
+        <li>
+          <a class="text-brand hover:underline" href="https://www.nacacnet.org/factors-in-the-admission-decision/" target="_blank" rel="noopener"
+            >NACAC, Factors in the Admission Decision</a
+          >: Fall 2023, 185 four-year colleges.
+        </li>
+        <li>
+          <a class="text-brand hover:underline" href="https://admissions.sa.ucsb.edu/freshman-conditions" target="_blank" rel="noopener"
+            >UC Santa Barbara, first-year conditions</a
+          >: what an offer still requires.
+        </li>
+      </ul>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="/course/unit-7/">Back to unit 7</a>
+        <a class="btn btn-ghost" href="/course/">Back to the course</a>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} />
+</Base>
+
+<style is:global>
+  .c8-chip {
+    display: none;
+    align-items: center;
+    border-radius: 999px;
+    background: #e8f7f1;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-mint);
+  }
+  .c8-chip.on {
+    display: inline-flex;
+  }
+  .c8-win {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .c8-win-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.875rem;
+  }
+  .c8-segs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.3rem;
+  }
+  .c8-seg {
+    border-radius: 0.4rem;
+    background: #f2f0ea;
+    padding: 0.3rem 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+  .c8-seg.on {
+    background: #ddd8fb;
+    color: #4b3fd6;
+    font-weight: 600;
+  }
+  .c8-lever {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+  }
+  .c8-lever.closed {
+    opacity: 0.55;
+    border-style: dashed;
+  }
+  .c8-tag {
+    flex: none;
+    border-radius: 999px;
+    padding: 0.05rem 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .c8-tag.open {
+    background: #e8f7f1;
+    color: var(--color-mint);
+  }
+  .c8-tag.shut {
+    background: #f2f0ea;
+    color: var(--color-muted);
+  }
+  .c8-ledger-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.875rem;
+    border-bottom: 1px solid #f2f0ea;
+  }
+  .c8-ledger-row:last-child {
+    border-bottom: 0;
+  }
+  .c8-q {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.25rem;
+  }
+  .c8-q legend {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    padding: 0;
+  }
+  .c8-opts {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+  .c8-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+    cursor: pointer;
+  }
+  .c8-opt:hover {
+    border-color: #c9c5f6;
+  }
+  .c8-opt.correct {
+    border-color: var(--color-mint);
+    background: #f2fbf7;
+  }
+  .c8-opt.wrong {
+    border-color: var(--color-rose);
+    background: #fdf4f4;
+  }
+  .c8-opt input {
+    margin-top: 0.15rem;
+    accent-color: var(--color-brand);
+  }
+  .c8-fb {
+    display: none;
+    margin-top: 0.5rem;
+    border-left: 3px solid var(--color-line);
+    padding-left: 0.625rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+  }
+  .c8-fb.on {
+    display: block;
+  }
+  .c8-fb.ok {
+    border-color: var(--color-mint);
+  }
+  .c8-fb.no {
+    border-color: var(--color-rose);
+  }
+  .c8-score {
+    display: none;
+    margin-top: 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: #fbfaff;
+    padding: 1rem;
+  }
+  .c8-score.on {
+    display: block;
+  }
+</style>
+
+<script>
+  const STEPS = 5;
+  const KEY = "tv_unit8_done";
+
+  const store = (() => {
+    let mem = {};
+    let ok = false;
+    try {
+      localStorage.setItem("tv_probe8", "1");
+      localStorage.removeItem("tv_probe8");
+      ok = true;
+    } catch (e) {
+      ok = false;
+    }
+    return {
+      get(k) {
+        try {
+          return ok ? localStorage.getItem(k) : mem[k] || null;
+        } catch (e) {
+          return mem[k] || null;
+        }
+      },
+      set(k, v) {
+        try {
+          if (ok) localStorage.setItem(k, v);
+          else mem[k] = v;
+        } catch (e) {
+          mem[k] = v;
+        }
+      },
+    };
+  })();
+
+  let done = {};
+  try {
+    done = JSON.parse(store.get(KEY) || "{}") || {};
+  } catch (e) {
+    done = {};
+  }
+
+  function paintProgress() {
+    let n = 0;
+    for (let i = 1; i <= STEPS; i++) if (done["l" + i]) n++;
+    const count = document.getElementById("c8-count");
+    const pct = document.getElementById("c8-pct");
+    const bar = document.getElementById("c8-bar");
+    if (count) count.textContent = n + " of " + STEPS;
+    if (pct) pct.textContent = Math.round((n / STEPS) * 100) + "%";
+    if (bar) bar.style.width = (n / STEPS) * 100 + "%";
+    for (let j = 1; j <= STEPS; j++) {
+      const chip = document.getElementById("c8-chip-" + j);
+      if (chip) chip.classList.toggle("on", !!done["l" + j]);
+      const btn = document.querySelector('[data-c8-done="' + j + '"]');
+      if (btn && done["l" + j]) {
+        btn.textContent = "Done ✓";
+        btn.disabled = true;
+        btn.classList.remove("btn-primary");
+        btn.classList.add("btn-ghost");
+      }
+    }
+  }
+
+  function markDone(i) {
+    done["l" + i] = true;
+    store.set(KEY, JSON.stringify(done));
+    paintProgress();
+  }
+
+  document.querySelectorAll("[data-c8-done]").forEach((b) => {
+    b.addEventListener("click", () => markDone(b.getAttribute("data-c8-done")));
+  });
+
+  const fmt = (n) => (Math.round(n * 100) / 100).toFixed(2);
+  let grade = 9;
+
+  const WINDOWS = [
+    { key: "UC", years: [10, 11], note: "Summer after 9th through summer after 11th" },
+    { key: "CSU", years: [10, 11, 12], note: "Grades after 9th grade" },
+    { key: "School", years: [9, 10, 11, 12], note: "Everything on the transcript so far" },
+  ];
+
+  function renderWindows() {
+    document.getElementById("c8-windows").innerHTML = WINDOWS.map((w) => {
+      const left = w.years.filter((y) => y >= grade);
+      const segs = [9, 10, 11, 12]
+        .map((y) => {
+          const on = w.years.indexOf(y) >= 0 && y >= grade;
+          return `<span class="c8-seg${on ? " on" : ""}">${y}</span>`;
+        })
+        .join("");
+      const count = left.length;
+      return (
+        `<div class="c8-win">` +
+        `<div class="c8-win-top"><span class="text-ink-soft">${w.key} · ${w.note}</span><b class="tabular-nums">${count === 0 ? "closed" : count + " year" + (count === 1 ? "" : "s") + " left"}</b></div>` +
+        `<div class="c8-segs">${segs}</div>` +
+        `</div>`
+      );
+    }).join("");
+    const ucLeft = WINDOWS[0].years.filter((y) => y >= grade).length;
+    document.getElementById("c8-l1-note").textContent =
+      grade === 12
+        ? "In 12th grade the UC GPA is closed: no new grade can enter it. The CSU calculation and your school's number still take 12th-grade grades, and the senior year is read as coursework in progress."
+        : "From " + grade + "th grade you still have " + ucLeft + " year" + (ucLeft === 1 ? "" : "s") +
+          " inside the UC window. A bonus semester in 11th grade is worth its full point, while 10th grade is limited to 4 points.";
+  }
+
+  const LEVERS = {
+    9: [
+      ["open", "Course level from next year: honours, AP, IB or a college course where your school offers it"],
+      ["open", "Retake policy: read your school's rule and the UC and CSU rules before assuming a retake erases anything"],
+      ["open", "The 10th-grade sub-cap: only 4 honours points from 10th grade can count for UC"],
+      ["open", "Term planning: the credits you take decide how much each grade moves the average"],
+    ],
+    10: [
+      ["open", "The 11th-grade schedule: its bonus points are not limited by the 10th-grade sub-cap"],
+      ["open", "Retakes under the published rule: UC uses the first C or better after a D or F"],
+      ["open", "The overall 8-point cap: count how many bonus semesters you have already used"],
+      ["shut", "9th-grade grades: banked, and outside the UC window entirely"],
+    ],
+    11: [
+      ["open", "Course level now: this is the last year the UC calculation reads"],
+      ["open", "The cap: check whether you have room for more bonus points before adding a course for its own sake"],
+      ["open", "Retakes before the window closes in the summer"],
+      ["shut", "The 10th-grade record: banked"],
+    ],
+    12: [
+      ["open", "Senior grades as a condition of any offer: no grade below C, and the courses you listed"],
+      ["open", "The CSU calculation, which still counts 12th-grade grades"],
+      ["open", "The next calculation: college GPA starts from zero"],
+      ["shut", "The UC GPA: its window closed after the summer following 11th grade"],
+    ],
+  };
+
+  function renderLevers() {
+    const list = LEVERS[grade] || LEVERS[9];
+    document.getElementById("c8-levers").innerHTML = list
+      .map(
+        (l) =>
+          `<div class="c8-lever${l[0] === "open" ? "" : " closed"}"><span class="c8-tag ${l[0]}">${l[0] === "open" ? "open" : "closed"}</span><span>${l[1]}</span></div>`
+      )
+      .join("");
+    document.getElementById("c8-l2-note").textContent =
+      grade === 12
+        ? "The honest position in 12th grade: the UC number is settled, the CSU number and your transcript are not, and the offer you hold has conditions attached."
+        : "The honest position in " + grade + "th grade: the levers above are still open, and each one is worth a specific amount of arithmetic rather than a general feeling of trying harder.";
+    renderFinal();
+  }
+
+  document.querySelectorAll("[data-c8-grade]").forEach((b) => {
+    b.addEventListener("click", () => {
+      grade = parseInt(b.getAttribute("data-c8-grade"), 10);
+      document.querySelectorAll("[data-c8-grade]").forEach((o) => {
+        const on = o === b;
+        o.classList.toggle("btn-primary", on);
+        o.classList.toggle("btn-ghost", !on);
+        o.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      renderWindows();
+      renderLevers();
+    });
+  });
+
+  function calcCeiling() {
+    const gpa = parseFloat(document.getElementById("c8-gpa").value) || 0;
+    const doneCred = Math.max(0, parseInt(document.getElementById("c8-done").value, 10) || 0);
+    const left = Math.max(0, parseInt(document.getElementById("c8-left").value, 10) || 0);
+    const total = doneCred + left;
+    const ceiling = total ? (gpa * doneCred + 4 * left) / total : gpa;
+    document.getElementById("c8-ceiling").textContent = fmt(ceiling);
+    document.getElementById("c8-ceiling-note").textContent =
+      "Every one of the " + left + " remaining credits at an A would bring " + fmt(gpa) + " to " + fmt(ceiling) +
+      ". That is the ceiling, not a target: it assumes nothing goes wrong.";
+    const rows = [
+      ["Banked", doneCred + " credits at " + fmt(gpa)],
+      ["Remaining", left + " credits, all at 4.00"],
+      ["Ceiling", fmt(ceiling)],
+      ["Possible gain", "+" + fmt(ceiling - gpa)],
+    ];
+    document.getElementById("c8-ledger").innerHTML = rows
+      .map(
+        (r) =>
+          `<div class="c8-ledger-row"><span class="text-ink-soft">${r[0]}</span><b class="tabular-nums">${r[1]}</b></div>`
+      )
+      .join("");
+    renderFinal();
+  }
+
+  ["c8-gpa", "c8-done", "c8-left"].forEach((id) => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", calcCeiling);
+    el.addEventListener("change", calcCeiling);
+  });
+
+  function renderFinal() {
+    const box = document.getElementById("c8-final");
+    if (!box) return;
+    const gpa = document.getElementById("c8-gpa").value;
+    const ceiling = document.getElementById("c8-ceiling").textContent;
+    box.innerHTML = [
+      ["Your grade now", grade + "th"],
+      ["Current cumulative", gpa],
+      ["Best possible finish", ceiling],
+      ["Next step", grade === 12 ? "Read the conditions attached to your offers" : "Choose next year's courses with the caps in mind"],
+    ]
+      .map(
+        (r) =>
+          `<div class="c8-ledger-row"><span class="text-ink-soft">${r[0]}</span><b class="tabular-nums">${r[1]}</b></div>`
+      )
+      .join("");
+  }
+
+  const ANSWERS = { q1: "b", q2: "b", q3: "b", q4: "b", q5: "b", q6: "b" };
+
+  function gradeQuiz(e) {
+    if (e) e.preventDefault();
+    let right = 0;
+    let answered = 0;
+    Object.keys(ANSWERS).forEach((q) => {
+      const fs = document.querySelector('[data-q="' + q.slice(1) + '"]');
+      const picked = document.querySelector('input[name="' + q + '"]:checked');
+      const fb = document.querySelector('[data-fb="' + q.slice(1) + '"]');
+      fs.querySelectorAll(".c8-opt").forEach((o) => o.classList.remove("correct", "wrong"));
+      fb.classList.remove("ok", "no");
+      if (picked) answered++;
+      fs.querySelector('input[value="' + ANSWERS[q] + '"]').closest(".c8-opt").classList.add("correct");
+      if (picked && picked.value === ANSWERS[q]) right++;
+      else if (picked) picked.closest(".c8-opt").classList.add("wrong");
+      fb.classList.add("on", picked && picked.value === ANSWERS[q] ? "ok" : "no");
+    });
+    const box = document.getElementById("c8-score");
+    box.classList.add("on");
+    const msg =
+      right === 6
+        ? "Full marks. That is the course: eight units, every number with a source."
+        : right >= 4
+          ? "Solid. Read the explanations on the ones you missed, then try again."
+          : "Go back through lessons 1 to 4, then try again. Nothing here is timed.";
+    box.innerHTML =
+      `<b class="font-display text-lg">${right} of 6 correct</b>` +
+      `<p class="mt-1 text-sm text-ink-soft">${msg}</p>` +
+      (answered < 6
+        ? `<p class="mt-1 text-sm text-muted">You left ${6 - answered} unanswered; the right answer is shown for those.</p>`
+        : "");
+    if (right >= 4) markDone(5);
+  }
+
+  renderWindows();
+  renderLevers();
+  calcCeiling();
+  paintProgress();
+  document.getElementById("c8-quiz").addEventListener("submit", gradeQuiz);
+  document.getElementById("c8-reset").addEventListener("click", () => {
+    document.getElementById("c8-quiz").reset();
+    document.querySelectorAll(".c8-opt").forEach((o) => o.classList.remove("correct", "wrong"));
+    document.querySelectorAll(".c8-fb").forEach((f) => f.classList.remove("on", "ok", "no"));
+    document.getElementById("c8-score").classList.remove("on");
+  });
+</script>
