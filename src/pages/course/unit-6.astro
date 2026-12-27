@@ -1,0 +1,831 @@
+---
+import Base from "../../layouts/Base.astro";
+import Faq from "../../components/Faq.astro";
+
+const title = "Unit 6: the list, and what a published profile measures | testivy course";
+const description =
+  "Free interactive unit: what an admit rate is a ratio of, what an enrolled class's GPA distribution does and does not say, and how to build a balanced college list from published figures.";
+
+const faq = [
+  {
+    q: "What do reach, target and likely actually mean?",
+    a: "They describe where your record sits against a published profile of a college's own class, usually the 25th and 75th percentile of reported GPAs. A likely college is one where your GPA sits above the published 75th percentile; a target where it sits inside the middle range; a reach where it sits below the 25th. None of these is a probability, and no college publishes your individual odds.",
+  },
+  {
+    q: "Is the middle 50% a cutoff?",
+    a: "No. It is a description of the class that enrolled, by definition a quarter of that class reported a GPA below the 25th percentile. A GPA under the range is not an automatic no, and a GPA over it is not an automatic yes. The range tells you how unusual your record is compared with the class, nothing more.",
+  },
+  {
+    q: "Where do the numbers on this page come from?",
+    a: "One published source: the University of California, Davis Common Data Set for 2024-25, which reports 98,869 first-time first-year applicants and 41,353 admits for Fall 2024, and the GPA distribution of the class that enrolled. A Common Data Set is the standard annual disclosure most US colleges publish, so you can run the same exercise for any college on your list.",
+  },
+];
+
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: "The list, and what a published profile measures",
+    description,
+    url: "https://testivy.com/course/unit-6/",
+    learningResourceType: "Interactive course unit",
+    educationalLevel: "High school",
+    isAccessibleForFree: true,
+    inLanguage: "en",
+    teaches: [
+      "What an admit rate is a ratio of",
+      "How to read an enrolled class's GPA distribution",
+      "Why the middle 50% is not a cutoff",
+      "How to build a balanced list from published figures",
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  },
+];
+---
+
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="container-x pt-8 sm:pt-12">
+    <nav class="text-xs text-muted" aria-label="Breadcrumb">
+      <a href="/" class="transition-colors hover:text-ink">testivy</a>
+      <span class="mx-2">/</span>
+      <a href="/course/" class="transition-colors hover:text-ink">Course</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-soft">Unit 6</span>
+    </nav>
+
+    <span class="eyebrow mt-6">Course · Unit 6 of 8 · 25 minutes</span>
+    <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl">
+      The list, and the number that is not about you
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-soft">
+      Five units have been about your own number. This one is about theirs: what an admit rate is a ratio of, what a
+      published GPA distribution describes, and how to build a list from figures a college publishes rather than from a
+      guess about your chances.
+    </p>
+
+    <div class="mt-8 grid gap-3 sm:grid-cols-3">
+      <div class="card p-4">
+        <p class="text-sm font-semibold text-ink">Take the rate apart</p>
+        <p class="mt-1 text-sm leading-relaxed text-ink-soft">Two published counts, one ratio, and your own application inside it.</p>
+      </div>
+      <div class="card p-4">
+        <p class="text-sm font-semibold text-ink">Read the distribution</p>
+        <p class="mt-1 text-sm leading-relaxed text-ink-soft">A real enrolled class, band by band, against your GPA.</p>
+      </div>
+      <div class="card p-4">
+        <p class="text-sm font-semibold text-ink">Build the list</p>
+        <p class="mt-1 text-sm leading-relaxed text-ink-soft">Reach, target, likely, and a check on the balance.</p>
+      </div>
+    </div>
+
+    <div class="card mt-6 flex items-center gap-4 p-4">
+      <strong class="font-display text-base tabular-nums" id="c6-count">0 of 5</strong>
+      <div class="h-2 flex-1 overflow-hidden rounded-full bg-[#f2f0ea]" aria-hidden="true">
+        <span id="c6-bar" class="block h-full w-0 rounded-full bg-brand transition-[width] duration-300"></span>
+      </div>
+      <span class="text-sm text-muted tabular-nums" id="c6-pct">0%</span>
+    </div>
+  </section>
+
+  <!-- LESSON 1 -->
+  <section class="container-x mt-14 max-w-3xl" id="lesson-1">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Lesson 1</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">An admit rate is a ratio you are not in</h2>
+      <span class="c6-chip" id="c6-chip-1">Done</span>
+    </div>
+
+    <div class="card mt-4 space-y-3 p-5 sm:p-6">
+      <p class="text-sm leading-relaxed text-ink-soft">
+        Every published admit rate is one number divided by another. For Fall 2024, UC Davis reported 98,869 first-time
+        first-year applicants and 41,353 admits. That is 41.8%. Both counts describe a pool that already closed.
+      </p>
+      <p class="text-sm leading-relaxed text-ink-soft">
+        The two fields below start at those published counts. Add your own application to them and watch what happens to the
+        rate: one row cannot move a pool of a hundred thousand.
+      </p>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="block">
+          <span class="mb-1.5 block text-xs text-muted">Applicants</span>
+          <input class="field" id="c6-apps" type="number" inputmode="numeric" step="1" min="1" value="98869" />
+        </label>
+        <label class="block">
+          <span class="mb-1.5 block text-xs text-muted">Admits</span>
+          <input class="field" id="c6-admits" type="number" inputmode="numeric" step="1" min="0" value="41353" />
+        </label>
+      </div>
+
+      <div class="mt-4 rounded-2xl border border-[#c9c5f6] bg-[linear-gradient(180deg,#fbfaff,#fff)] p-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.04em] text-muted">Admit rate</p>
+        <p class="num mt-1 text-5xl text-brand" id="c6-rate">0.0%</p>
+        <p class="mt-1 text-xs text-muted" id="c6-rate-note"></p>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button type="button" class="btn btn-ghost" data-c6-add="admit">Add your application, admitted</button>
+        <button type="button" class="btn btn-ghost" data-c6-add="deny">Add your application, not admitted</button>
+        <button type="button" class="btn btn-ghost" data-c6-add="reset">Reset to the published counts</button>
+      </div>
+      <p class="mt-3 text-sm leading-relaxed text-ink-soft" id="c6-l1-note"></p>
+      <button type="button" class="btn btn-primary mt-4" data-c6-done="1">Mark lesson done</button>
+    </div>
+  </section>
+
+  <!-- LESSON 2 -->
+  <section class="container-x mt-14 max-w-3xl" id="lesson-2">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Lesson 2</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">The class that enrolled, band by band</h2>
+      <span class="c6-chip" id="c6-chip-2">Done</span>
+    </div>
+
+    <div class="card mt-4 space-y-3 p-5 sm:p-6">
+      <p class="text-sm leading-relaxed text-ink-soft">
+        The Common Data Set also reports the high school GPA of the students who enrolled, in bands. At UC Davis in Fall 2024,
+        68.53% of the enrolled first-time class reported a 4.0, 21.92% reported 3.75 to 3.99, and the rest spread down
+        through 3.50 to 3.74 (7.55%), 3.25 to 3.49 (1.55%), 3.00 to 3.24 (0.41%) and 2.50 to 2.99 (0.04%). The average was 4.04.
+      </p>
+      <p class="text-sm leading-relaxed text-ink-soft">
+        Move the slider to a GPA and read the share of that class that reported a band at or above it. This is a description
+        of a class, not a threshold.
+      </p>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <label class="block">
+        <span class="mb-1.5 flex items-baseline justify-between text-xs text-muted">
+          <span>Your GPA</span>
+          <b class="tabular-nums text-ink" id="c6-gpa-out">3.75</b>
+        </span>
+        <input class="c6-range" id="c6-gpa" type="range" min="2.5" max="4.0" step="0.05" value="3.75" />
+      </label>
+
+      <div class="mt-4 space-y-2" id="c6-bands"></div>
+
+      <div class="mt-4 rounded-2xl border border-line p-4">
+        <p class="text-sm leading-relaxed text-ink-soft" id="c6-share"></p>
+      </div>
+      <button type="button" class="btn btn-primary mt-4" data-c6-done="2">Mark lesson done</button>
+    </div>
+  </section>
+
+  <!-- LESSON 3 -->
+  <section class="container-x mt-14 max-w-3xl" id="lesson-3">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Lesson 3</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Three buckets, defined so they cannot lie</h2>
+      <span class="c6-chip" id="c6-chip-3">Done</span>
+    </div>
+
+    <div class="card mt-4 space-y-3 p-5 sm:p-6">
+      <p class="text-sm leading-relaxed text-ink-soft">
+        A bucket is only honest if it is defined by something published. Use the 25th and 75th percentile of a college's
+        reported GPA distribution: above the 75th is a likely, inside the range is a target, below the 25th is a reach.
+      </p>
+      <p class="text-sm leading-relaxed text-ink-soft">
+        The defaults are the enrolled class above, where the 25th percentile sits inside the 3.75 to 3.99 band and the 75th
+        is 4.0. Change any of the three numbers.
+      </p>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <div class="grid gap-4 sm:grid-cols-3">
+        <label class="block">
+          <span class="mb-1.5 block text-xs text-muted">Your GPA</span>
+          <input class="field" id="c6-me" type="number" inputmode="decimal" step="0.01" min="0" max="5" value="3.85" />
+        </label>
+        <label class="block">
+          <span class="mb-1.5 block text-xs text-muted">College 25th percentile</span>
+          <input class="field" id="c6-p25" type="number" inputmode="decimal" step="0.01" min="0" max="5" value="3.75" />
+        </label>
+        <label class="block">
+          <span class="mb-1.5 block text-xs text-muted">College 75th percentile</span>
+          <input class="field" id="c6-p75" type="number" inputmode="decimal" step="0.01" min="0" max="5" value="4.00" />
+        </label>
+      </div>
+
+      <div class="mt-4 rounded-2xl border border-[#c9c5f6] bg-[linear-gradient(180deg,#fbfaff,#fff)] p-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.04em] text-muted">Bucket</p>
+        <p class="mt-1 font-display text-3xl font-semibold text-brand" id="c6-bucket">Target</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-soft" id="c6-bucket-note"></p>
+      </div>
+      <button type="button" class="btn btn-primary mt-4" data-c6-done="3">Mark lesson done</button>
+    </div>
+  </section>
+
+  <!-- LESSON 4 -->
+  <section class="container-x mt-14 max-w-3xl" id="lesson-4">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Lesson 4</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">The balance of the list</h2>
+      <span class="c6-chip" id="c6-chip-4">Done</span>
+    </div>
+
+    <div class="card mt-4 space-y-3 p-5 sm:p-6">
+      <p class="text-sm leading-relaxed text-ink-soft">
+        A list of eight reaches is a wish, not a plan. Add colleges below and watch the count in each bucket. The check is
+        mechanical: at least one likely, at least two targets, and reaches that you would be glad to attend rather than
+        reaches you picked for the name.
+      </p>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="btn btn-ghost" data-c6-add-row="reach">Add a reach</button>
+        <button type="button" class="btn btn-ghost" data-c6-add-row="target">Add a target</button>
+        <button type="button" class="btn btn-ghost" data-c6-add-row="likely">Add a likely</button>
+      </div>
+
+      <div class="mt-4 space-y-2" id="c6-list"></div>
+
+      <div class="mt-4 grid gap-3 sm:grid-cols-3">
+        <div class="card p-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.04em] text-muted">Reach</p>
+          <p class="num mt-1 text-3xl" id="c6-n-reach">0</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.04em] text-muted">Target</p>
+          <p class="num mt-1 text-3xl" id="c6-n-target">0</p>
+        </div>
+        <div class="card p-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.04em] text-muted">Likely</p>
+          <p class="num mt-1 text-3xl" id="c6-n-likely">0</p>
+        </div>
+      </div>
+      <p class="mt-4 text-sm leading-relaxed text-ink-soft" id="c6-balance"></p>
+      <button type="button" class="btn btn-primary mt-4" data-c6-done="4">Mark lesson done</button>
+    </div>
+  </section>
+
+  <!-- CHECK -->
+  <section class="container-x mt-14 max-w-3xl" id="check">
+    <div class="flex flex-wrap items-baseline gap-3">
+      <span class="text-xs font-semibold uppercase tracking-[0.08em] text-brand">Check</span>
+      <h2 class="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">Six questions</h2>
+      <span class="c6-chip" id="c6-chip-5">Done</span>
+    </div>
+
+    <div class="card mt-4 p-5 sm:p-6">
+      <form id="c6-quiz" novalidate>
+        <fieldset class="c6-q" data-q="1">
+          <legend>An admit rate is which ratio?</legend>
+          <div class="c6-opts">
+            <label class="c6-opt"><input type="radio" name="q1" value="a" /><span>Enrolled ÷ admitted</span></label>
+            <label class="c6-opt"><input type="radio" name="q1" value="b" /><span>Admitted ÷ applicants</span></label>
+            <label class="c6-opt"><input type="radio" name="q1" value="c" /><span>Applicants ÷ admitted</span></label>
+            <label class="c6-opt"><input type="radio" name="q1" value="d" /><span>Enrolled ÷ applicants</span></label>
+          </div>
+          <p class="c6-fb" data-fb="1">
+            Admitted divided by applicants. Enrolled divided by admitted is the yield rate, which is a different number and
+            is often much lower.
+          </p>
+        </fieldset>
+
+        <fieldset class="c6-q" data-q="2">
+          <legend>UC Davis reported 98,869 applicants and 41,353 admits for Fall 2024. What is the rate?</legend>
+          <div class="c6-opts">
+            <label class="c6-opt"><input type="radio" name="q2" value="a" /><span>About 24%</span></label>
+            <label class="c6-opt"><input type="radio" name="q2" value="b" /><span>About 60%</span></label>
+            <label class="c6-opt"><input type="radio" name="q2" value="c" /><span>About 42%</span></label>
+            <label class="c6-opt"><input type="radio" name="q2" value="d" /><span>About 80%</span></label>
+          </div>
+          <p class="c6-fb" data-fb="2">
+            41,353 ÷ 98,869 = 41.8%.
+          </p>
+        </fieldset>
+
+        <fieldset class="c6-q" data-q="3">
+          <legend>68.53% of the enrolled class reported a 4.0. What does that tell you?</legend>
+          <div class="c6-opts">
+            <label class="c6-opt"><input type="radio" name="q3" value="a" /><span>The class is concentrated at the top of the scale, so a 3.9 is below most of it</span></label>
+            <label class="c6-opt"><input type="radio" name="q3" value="b" /><span>A 4.0 guarantees admission</span></label>
+            <label class="c6-opt"><input type="radio" name="q3" value="c" /><span>Nobody below a 4.0 was admitted</span></label>
+            <label class="c6-opt"><input type="radio" name="q3" value="d" /><span>The GPA scale is out of 5</span></label>
+          </div>
+          <p class="c6-fb" data-fb="3">
+            It describes where the enrolled class sits, not who was admitted. Almost a third of the class reported below 4.0.
+          </p>
+        </fieldset>
+
+        <fieldset class="c6-q" data-q="4">
+          <legend>Your GPA is below the 25th percentile of a college's enrolled class. What is true?</legend>
+          <div class="c6-opts">
+            <label class="c6-opt"><input type="radio" name="q4" value="a" /><span>You will be rejected</span></label>
+            <label class="c6-opt"><input type="radio" name="q4" value="b" /><span>At least a quarter of that class reported a lower GPA, so this is a reach rather than a wall</span></label>
+            <label class="c6-opt"><input type="radio" name="q4" value="c" /><span>The published rate no longer applies to anyone</span></label>
+            <label class="c6-opt"><input type="radio" name="q4" value="d" /><span>You should not apply</span></label>
+          </div>
+          <p class="c6-fb" data-fb="4">
+            By definition a quarter of the class is below the 25th percentile. It is unusual, which is what a reach means,
+            and it is not a decision.
+          </p>
+        </fieldset>
+
+        <fieldset class="c6-q" data-q="5">
+          <legend>You add your own application to a pool of 98,869. How much can it move the published rate?</legend>
+          <div class="c6-opts">
+            <label class="c6-opt"><input type="radio" name="q5" value="a" /><span>Several points</span></label>
+            <label class="c6-opt"><input type="radio" name="q5" value="b" /><span>One point</span></label>
+            <label class="c6-opt"><input type="radio" name="q5" value="c" /><span>It depends on your GPA</span></label>
+            <label class="c6-opt"><input type="radio" name="q5" value="d" /><span>Less than a hundredth of a point</span></label>
+          </div>
+          <p class="c6-fb" data-fb="5">
+            One application in a hundred thousand moves the ratio by a fraction of a hundredth of a percentage point. The
+            rate describes the pool; your application is a row in it.
+          </p>
+        </fieldset>
+
+        <fieldset class="c6-q" data-q="6">
+          <legend>A college sits in your "likely" bucket. What does that mean?</legend>
+          <div class="c6-opts">
+            <label class="c6-opt"><input type="radio" name="q6" value="a" /><span>Admission is guaranteed</span></label>
+            <label class="c6-opt"><input type="radio" name="q6" value="b" /><span>Your GPA sits above the published 75th percentile of its class, which is a description, not a promise</span></label>
+            <label class="c6-opt"><input type="radio" name="q6" value="c" /><span>The admit rate no longer matters</span></label>
+            <label class="c6-opt"><input type="radio" name="q6" value="d" /><span>You should not apply anywhere else</span></label>
+          </div>
+          <p class="c6-fb" data-fb="6">
+            It says where you sit against a published profile. Colleges read essays, coursework and context as well, and no
+            bucket converts into a probability.
+          </p>
+        </fieldset>
+
+        <div class="mt-5 flex flex-wrap gap-3">
+          <button type="submit" class="btn btn-primary">Check answers</button>
+          <button type="button" class="btn btn-ghost" id="c6-reset">Try again</button>
+        </div>
+      </form>
+      <div class="c6-score" id="c6-score" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="container-x mt-14 max-w-3xl">
+    <div class="card p-5 sm:p-6">
+      <p class="text-sm font-semibold text-ink">What this unit does not claim</p>
+      <p class="mt-2 text-sm leading-relaxed text-ink-soft">
+        Nothing here estimates your chance of admission, and no bucket on this page is a probability. A Common Data Set
+        describes a class that has already enrolled: it says nothing about the essays, coursework, context or institutional
+        priorities that decide individual applications. The one number this unit does give you is arithmetic.
+      </p>
+      <p class="mt-4 text-sm font-semibold text-ink">Where these numbers come from</p>
+      <ul class="mt-2 space-y-2 text-sm leading-relaxed text-ink-soft">
+        <li>
+          <a
+            class="text-brand hover:underline"
+            href="https://aggiedata.ucdavis.edu/sites/g/files/dgvnsk1841/files/media/documents/CDS_2024_2025_UCD.pdf"
+            target="_blank"
+            rel="noopener">UC Davis Common Data Set 2024-25</a
+          >: 98,869 first-time first-year applicants and 41,353 admits for Fall 2024 (section C1), the GPA bands of the
+          enrolled class (C11), and the 4.04 average (C12).
+        </li>
+        <li>
+          <a class="text-brand hover:underline" href="https://www.nacacnet.org/factors-in-the-admission-decision/" target="_blank" rel="noopener"
+            >NACAC, Factors in the Admission Decision</a
+          >: Fall 2023, 185 four-year colleges, for what colleges say they weigh beyond the number.
+        </li>
+      </ul>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="/course/unit-5/">Back to unit 5</a>
+        <a class="btn btn-ghost" href="/gpa-calculator/">Open the GPA calculator</a>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} />
+</Base>
+
+<style is:global>
+  .c6-chip {
+    display: none;
+    align-items: center;
+    border-radius: 999px;
+    background: #e8f7f1;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-mint);
+  }
+  .c6-chip.on {
+    display: inline-flex;
+  }
+  .c6-range {
+    width: 100%;
+    accent-color: var(--color-brand);
+  }
+  .c6-band {
+    display: grid;
+    grid-template-columns: 7rem 1fr 4rem;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--color-ink-soft);
+  }
+  .c6-track {
+    height: 0.55rem;
+    border-radius: 999px;
+    background: #f2f0ea;
+    overflow: hidden;
+  }
+  .c6-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--color-brand);
+  }
+  .c6-fill.dim {
+    background: #cfc9f7;
+  }
+  .c6-row {
+    display: grid;
+    grid-template-columns: 1fr 7rem 2.5rem;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .c6-row select {
+    padding: 0.3rem 0.35rem;
+    font-size: 0.8125rem;
+  }
+  .c6-q {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1.25rem;
+  }
+  .c6-q legend {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    padding: 0;
+  }
+  .c6-opts {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+  .c6-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+    cursor: pointer;
+  }
+  .c6-opt:hover {
+    border-color: #c9c5f6;
+  }
+  .c6-opt.correct {
+    border-color: var(--color-mint);
+    background: #f2fbf7;
+  }
+  .c6-opt.wrong {
+    border-color: var(--color-rose);
+    background: #fdf4f4;
+  }
+  .c6-opt input {
+    margin-top: 0.15rem;
+    accent-color: var(--color-brand);
+  }
+  .c6-fb {
+    display: none;
+    margin-top: 0.5rem;
+    border-left: 3px solid var(--color-line);
+    padding-left: 0.625rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-soft);
+  }
+  .c6-fb.on {
+    display: block;
+  }
+  .c6-fb.ok {
+    border-color: var(--color-mint);
+  }
+  .c6-fb.no {
+    border-color: var(--color-rose);
+  }
+  .c6-score {
+    display: none;
+    margin-top: 1.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: #fbfaff;
+    padding: 1rem;
+  }
+  .c6-score.on {
+    display: block;
+  }
+</style>
+
+<script>
+  const STEPS = 5;
+  const KEY = "tv_unit6_done";
+  const PUB_APPS = 98869;
+  const PUB_ADMITS = 41353;
+
+  const store = (() => {
+    let mem = {};
+    let ok = false;
+    try {
+      localStorage.setItem("tv_probe6", "1");
+      localStorage.removeItem("tv_probe6");
+      ok = true;
+    } catch (e) {
+      ok = false;
+    }
+    return {
+      get(k) {
+        try {
+          return ok ? localStorage.getItem(k) : mem[k] || null;
+        } catch (e) {
+          return mem[k] || null;
+        }
+      },
+      set(k, v) {
+        try {
+          if (ok) localStorage.setItem(k, v);
+          else mem[k] = v;
+        } catch (e) {
+          mem[k] = v;
+        }
+      },
+    };
+  })();
+
+  let done = {};
+  try {
+    done = JSON.parse(store.get(KEY) || "{}") || {};
+  } catch (e) {
+    done = {};
+  }
+
+  function paintProgress() {
+    let n = 0;
+    for (let i = 1; i <= STEPS; i++) if (done["l" + i]) n++;
+    const count = document.getElementById("c6-count");
+    const pct = document.getElementById("c6-pct");
+    const bar = document.getElementById("c6-bar");
+    if (count) count.textContent = n + " of " + STEPS;
+    if (pct) pct.textContent = Math.round((n / STEPS) * 100) + "%";
+    if (bar) bar.style.width = (n / STEPS) * 100 + "%";
+    for (let j = 1; j <= STEPS; j++) {
+      const chip = document.getElementById("c6-chip-" + j);
+      if (chip) chip.classList.toggle("on", !!done["l" + j]);
+      const btn = document.querySelector('[data-c6-done="' + j + '"]');
+      if (btn && done["l" + j]) {
+        btn.textContent = "Done ✓";
+        btn.disabled = true;
+        btn.classList.remove("btn-primary");
+        btn.classList.add("btn-ghost");
+      }
+    }
+  }
+
+  function markDone(i) {
+    done["l" + i] = true;
+    store.set(KEY, JSON.stringify(done));
+    paintProgress();
+  }
+
+  document.querySelectorAll("[data-c6-done]").forEach((b) => {
+    b.addEventListener("click", () => markDone(b.getAttribute("data-c6-done")));
+  });
+
+  const fmt = (n) => (Math.round(n * 100) / 100).toFixed(2);
+  const pct = (n) => (Math.round(n * 1000) / 10).toFixed(1) + "%";
+
+  function calcRate() {
+    const apps = Math.max(1, parseInt(document.getElementById("c6-apps").value, 10) || 1);
+    const admits = Math.max(0, parseInt(document.getElementById("c6-admits").value, 10) || 0);
+    const rate = admits / apps;
+    document.getElementById("c6-rate").textContent = pct(rate);
+    document.getElementById("c6-rate-note").textContent = admits.toLocaleString() + " admits ÷ " + apps.toLocaleString() + " applicants";
+    return rate;
+  }
+
+  document.querySelectorAll("[data-c6-add]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const k = b.getAttribute("data-c6-add");
+      const a = document.getElementById("c6-apps");
+      const d = document.getElementById("c6-admits");
+      if (k === "reset") {
+        a.value = PUB_APPS;
+        d.value = PUB_ADMITS;
+        document.getElementById("c6-l1-note").textContent = "";
+        calcRate();
+        return;
+      }
+      const before = calcRate();
+      a.value = (parseInt(a.value, 10) || 0) + 1;
+      if (k === "admit") d.value = (parseInt(d.value, 10) || 0) + 1;
+      const after = calcRate();
+      const diff = Math.abs(after - before) * 100;
+      document.getElementById("c6-l1-note").textContent =
+        "One application " + (k === "admit" ? "that was admitted" : "that was not admitted") +
+        " moved the rate by " + diff.toFixed(4) + " of a percentage point. That is the whole relationship between your application and a published rate.";
+    });
+  });
+
+  const BANDS = [
+    { label: "4.00", pct: 68.53, low: 4.0 },
+    { label: "3.75 – 3.99", pct: 21.92, low: 3.75 },
+    { label: "3.50 – 3.74", pct: 7.55, low: 3.5 },
+    { label: "3.25 – 3.49", pct: 1.55, low: 3.25 },
+    { label: "3.00 – 3.24", pct: 0.41, low: 3.0 },
+    { label: "2.50 – 2.99", pct: 0.04, low: 2.5 },
+  ];
+
+  function renderBands() {
+    const g = parseFloat(document.getElementById("c6-gpa").value);
+    document.getElementById("c6-gpa-out").textContent = g.toFixed(2);
+    let idx = BANDS.findIndex((b) => g >= b.low);
+    if (idx < 0) idx = BANDS.length - 1;
+    const box = document.getElementById("c6-bands");
+    box.innerHTML = BANDS.map((b, i) => {
+      const w = Math.max(b.pct, 0.6);
+      return (
+        `<div class="c6-band">` +
+        `<span>${b.label}</span>` +
+        `<span class="c6-track"><span class="c6-fill${i > idx ? " dim" : ""}" style="width:${w}%"></span></span>` +
+        `<b class="tabular-nums text-right">${b.pct.toFixed(2)}%</b>` +
+        `</div>`
+      );
+    }).join("");
+    const above = BANDS.slice(0, idx + 1).reduce((a, b) => a + b.pct, 0);
+    const below = 100 - above;
+    document.getElementById("c6-share").textContent =
+      "At a GPA of " + g.toFixed(2) + ", " + above.toFixed(2) + "% of this enrolled class reported a band at or above yours, and " +
+      below.toFixed(2) + "% reported a lower band. That is a description of a class, not a threshold and not a forecast.";
+  }
+
+  document.getElementById("c6-gpa").addEventListener("input", renderBands);
+
+  function calcBucket() {
+    const me = parseFloat(document.getElementById("c6-me").value);
+    const p25 = parseFloat(document.getElementById("c6-p25").value);
+    const p75 = parseFloat(document.getElementById("c6-p75").value);
+    const el = document.getElementById("c6-bucket");
+    const note = document.getElementById("c6-bucket-note");
+    if (!isFinite(me) || !isFinite(p25) || !isFinite(p75) || p75 < p25) {
+      el.textContent = "Check the numbers";
+      note.textContent = "The 75th percentile has to be at or above the 25th.";
+      return;
+    }
+    let label;
+    let text;
+    if (me >= p75) {
+      label = "Likely";
+      text = "Your " + fmt(me) + " is at or above the published 75th percentile of " + fmt(p75) +
+        ", which puts you above three quarters of that class. It describes your position; it does not promise a decision.";
+    } else if (me >= p25) {
+      label = "Target";
+      text = "Your " + fmt(me) + " sits inside the published middle range of " + fmt(p25) + " to " + fmt(p75) +
+        ", alongside the middle half of that class. This is where most lists should live.";
+    } else {
+      label = "Reach";
+      text = "Your " + fmt(me) + " is below the published 25th percentile of " + fmt(p25) +
+        ". A quarter of that class reported a lower GPA, so this is unusual rather than impossible, and it is the bucket to keep honest.";
+    }
+    el.textContent = label;
+    note.textContent = text;
+  }
+
+  ["c6-me", "c6-p25", "c6-p75"].forEach((id) => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", calcBucket);
+    el.addEventListener("change", calcBucket);
+  });
+
+  let rows = [];
+
+  function renderList() {
+    const box = document.getElementById("c6-list");
+    box.innerHTML = rows
+      .map((r, i) => {
+        const opts = ["reach", "target", "likely"]
+          .map((k) => `<option value="${k}"${k === r.bucket ? " selected" : ""}>${k}</option>`)
+          .join("");
+        return (
+          `<div class="c6-row">` +
+          `<input class="field" data-i="${i}" data-k="name" value="${r.name}" placeholder="College name" />` +
+          `<select class="field" data-i="${i}" data-k="bucket">${opts}</select>` +
+          `<button type="button" class="btn btn-ghost" data-remove="${i}" aria-label="Remove">×</button>` +
+          `</div>`
+        );
+      })
+      .join("");
+    box.querySelectorAll("input, select").forEach((el) => {
+      el.addEventListener("input", () => {
+        rows[+el.getAttribute("data-i")][el.getAttribute("data-k")] = el.value;
+        updateCounts();
+      });
+      el.addEventListener("change", () => {
+        rows[+el.getAttribute("data-i")][el.getAttribute("data-k")] = el.value;
+        updateCounts();
+      });
+    });
+    box.querySelectorAll("[data-remove]").forEach((el) => {
+      el.addEventListener("click", () => {
+        rows.splice(+el.getAttribute("data-remove"), 1);
+        renderList();
+      });
+    });
+    updateCounts();
+  }
+
+  function updateCounts() {
+    const c = { reach: 0, target: 0, likely: 0 };
+    rows.forEach((r) => {
+      c[r.bucket] = (c[r.bucket] || 0) + 1;
+    });
+    document.getElementById("c6-n-reach").textContent = c.reach;
+    document.getElementById("c6-n-target").textContent = c.target;
+    document.getElementById("c6-n-likely").textContent = c.likely;
+    const total = rows.length;
+    const msg = document.getElementById("c6-balance");
+    if (!total) {
+      msg.textContent = "Add colleges with the buttons above. The check runs on the counts, not on the names.";
+      return;
+    }
+    const missing = [];
+    if (!c.likely) missing.push("no likely");
+    if (c.target < 2) missing.push("fewer than two targets");
+    if (c.reach > 4) missing.push("more than four reaches");
+    msg.textContent = missing.length
+      ? "This list has " + total + " colleges and " + missing.join(", ") + ". Fix that before adding another reach."
+      : "This list has " + total + " colleges: " + c.reach + " reach, " + c.target + " target and " + c.likely +
+        " likely. That is a list you can compare rather than a wish list.";
+  }
+
+  document.querySelectorAll("[data-c6-add-row]").forEach((b) => {
+    b.addEventListener("click", () => {
+      if (rows.length >= 10) return;
+      rows.push({ name: "", bucket: b.getAttribute("data-c6-add-row") });
+      renderList();
+    });
+  });
+
+  const ANSWERS = { q1: "b", q2: "c", q3: "a", q4: "b", q5: "d", q6: "b" };
+
+  function gradeQuiz(e) {
+    if (e) e.preventDefault();
+    let right = 0;
+    let answered = 0;
+    Object.keys(ANSWERS).forEach((q) => {
+      const fs = document.querySelector('[data-q="' + q.slice(1) + '"]');
+      const picked = document.querySelector('input[name="' + q + '"]:checked');
+      const fb = document.querySelector('[data-fb="' + q.slice(1) + '"]');
+      fs.querySelectorAll(".c6-opt").forEach((o) => o.classList.remove("correct", "wrong"));
+      fb.classList.remove("ok", "no");
+      if (picked) answered++;
+      fs.querySelector('input[value="' + ANSWERS[q] + '"]').closest(".c6-opt").classList.add("correct");
+      if (picked && picked.value === ANSWERS[q]) right++;
+      else if (picked) picked.closest(".c6-opt").classList.add("wrong");
+      fb.classList.add("on", picked && picked.value === ANSWERS[q] ? "ok" : "no");
+    });
+    const box = document.getElementById("c6-score");
+    box.classList.add("on");
+    const msg =
+      right === 6
+        ? "Full marks. Unit 6 is done: unit 7 puts the deadlines and the application itself on one timeline."
+        : right >= 4
+          ? "Solid. Read the explanations on the ones you missed, then try again."
+          : "Go back through lessons 1 to 4, then try again. Nothing here is timed.";
+    box.innerHTML =
+      `<b class="font-display text-lg">${right} of 6 correct</b>` +
+      `<p class="mt-1 text-sm text-ink-soft">${msg}</p>` +
+      (answered < 6
+        ? `<p class="mt-1 text-sm text-muted">You left ${6 - answered} unanswered; the right answer is shown for those.</p>`
+        : "");
+    if (right >= 4) markDone(5);
+  }
+
+  calcRate();
+  renderBands();
+  calcBucket();
+  renderList();
+  paintProgress();
+  ["c6-apps", "c6-admits"].forEach((id) => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", calcRate);
+    el.addEventListener("change", calcRate);
+  });
+  document.getElementById("c6-quiz").addEventListener("submit", gradeQuiz);
+  document.getElementById("c6-reset").addEventListener("click", () => {
+    document.getElementById("c6-quiz").reset();
+    document.querySelectorAll(".c6-opt").forEach((o) => o.classList.remove("correct", "wrong"));
+    document.querySelectorAll(".c6-fb").forEach((f) => f.classList.remove("on", "ok", "no"));
+    document.getElementById("c6-score").classList.remove("on");
+  });
+</script>
