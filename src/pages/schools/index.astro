@@ -74,7 +74,7 @@ const jsonld = [
     <div class="mt-8 grid gap-3 sm:hidden" data-reveal data-reveal-delay="0.08">
       {
         rows.map((row) => (
-          <a href={`/schools/${row.slug}/`} class="card card-hover p-4">
+          <a href={`/${row.slug}-gpa-requirements/`} class="card card-hover p-4">
             <div class="flex items-baseline justify-between gap-3">
               <span class="font-display text-lg font-semibold tracking-[-0.01em]">{row.name}</span>
               <span class="num text-sm font-semibold text-brand">{row.rate.toFixed(2)}%</span>
@@ -109,7 +109,7 @@ const jsonld = [
               rows.map((row) => (
                 <tr class="align-top">
                   <td class="px-5 py-3">
-                    <a href={`/schools/${row.slug}/`} class="font-semibold text-ink hover:text-brand">
+                    <a href={`/${row.slug}-gpa-requirements/`} class="font-semibold text-ink hover:text-brand">
                       {row.name}
                     </a>
                   </td>
