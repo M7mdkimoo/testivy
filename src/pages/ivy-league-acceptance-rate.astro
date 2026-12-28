@@ -94,7 +94,7 @@ const jsonld = [
         rows.map((row) => (
           <li class="card p-4 sm:p-5">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <a href={`/schools/${row.slug}/`} class="font-display text-lg font-semibold tracking-[-0.01em] hover:text-brand">
+              <a href={`/${row.slug}-gpa-requirements/`} class="font-display text-lg font-semibold tracking-[-0.01em] hover:text-brand">
                 {row.name}
               </a>
               <p class="num text-xl font-semibold text-brand">{row.rate.toFixed(2)}%</p>

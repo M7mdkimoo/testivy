@@ -77,7 +77,7 @@ const jsonld = [
           {
             sorted.map((school) => (
               <li>
-                <a href={`/schools/${school.slug}/`} class="font-medium text-ink underline decoration-line underline-offset-2 hover:text-brand">
+                <a href={`/${school.slug}-gpa-requirements/`} class="font-medium text-ink underline decoration-line underline-offset-2 hover:text-brand">
                   {school.name}
                 </a>
                 : {school.gpaAverage?.toFixed(2)}, {school.gpaFourZero}% with a 4.0, {acceptanceRate(school).toFixed(2)}% admitted
