@@ -14,10 +14,12 @@ interface Props {
 const { school, lede, extraFaq = [] } = Astro.props;
 const rate = acceptanceRate(school);
 
-const title = `${school.name} GPA requirements: what it publishes | testivy`;
-const description = `${school.name} publishes no minimum GPA. What its own ${school.cdsYear} Common Data Set reports: ${
-  school.gpaAverage === null ? "no average GPA, plus the test scores it does publish" : `average GPA ${school.gpaAverage.toFixed(2)}, ${school.gpaFourZero}% with a 4.0`
-}, with the file linked.`;
+const title = `${school.name} GPA requirements and acceptance rate | testivy`;
+const description = `${school.name} publishes no minimum GPA. Its own ${school.cdsYear} Common Data Set reports ${
+  school.gpaAverage === null
+    ? "no average GPA, plus the test scores it does publish"
+    : `an average high school GPA of ${school.gpaAverage.toFixed(2)}${school.gpaFourZero === null ? "" : `, ${school.gpaFourZero}% with a 4.0`}`
+}, and a ${rate.toFixed(2)}% acceptance rate, with the file linked.`;
 
 const stats = [
   {
@@ -158,7 +160,7 @@ const jsonld = [
     <section class="mt-12">
       <h2 class="text-sm font-semibold uppercase tracking-wide text-muted">Next</h2>
       <div class="mt-4 flex flex-wrap gap-3">
-        <a href={`/schools/${school.slug}/`} class="btn btn-ghost">{school.name}, the full page</a>
+        <a href="/schools/" class="btn btn-ghost">All eight, one table</a>
         <a href="/compare/" class="btn btn-ghost">Your GPA next to all eight</a>
         <a href="/ivy-league-gpa-requirements/" class="btn btn-ghost">All eight: GPA requirements</a>
       </div>
